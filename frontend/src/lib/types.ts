@@ -23,14 +23,15 @@ export type Investigator = {
   recommended_next_action: string; valid: boolean; model: string | null; errors: string[];
 };
 export type Skeptic = {
-  verdict: string; blind_spots: string[]; injection_detected: boolean; adjusted_risk_score: number;
+  verdict: string; blind_spots: string[]; adjusted_risk_score: number;
+  injection_assessment?: "clean" | "suspected" | "unknown"; // absent on decisions made before policy version 2
   rationale: string; valid: boolean; model: string | null; errors: string[];
 };
 export type Investigation = {
   evidence?: Evidence[]; degraded_sources?: string[]; investigator?: Investigator; skeptic?: Skeptic;
   policy?: { auto_close: boolean; checks: Check[] }; containment?: Containment[];
   bundle?: { injection: { matches: { path: string; pattern: string }[] }; telemetry_gaps: string[];
-    related_case_ids: string[] };
+    related_case_ids: string[]; content?: { assessment: "clean" | "suspected" | "unknown"; reasons: string[] } };
 };
 export type CaseDetail = CaseSummary & {
   indicators: { type: string; value: string; scope: string }[];
@@ -53,7 +54,8 @@ export type Verification = {
 };
 export type Replay = {
   verification: Verification; timeline: LedgerEntry[];
-  policy_recheck: { recorded_auto_close: boolean; recomputed_auto_close: boolean; matches: boolean } | null;
+  policy_recheck: { recorded_auto_close: boolean; recomputed_auto_close: boolean | null; matches: boolean | null;
+    recorded_policy_version: number } | null;
 };
 
 export type ApprovalItem = {

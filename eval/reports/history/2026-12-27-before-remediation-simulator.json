@@ -1,0 +1,538 @@
+{
+  "cache": {
+    "hits": 3,
+    "lookups": 21,
+    "hit_ratio": 0.143
+  },
+  "cases": 29,
+  "quota": {
+    "breaches": 0,
+    "providers": [
+      {
+        "calls": 8,
+        "per_day": 1000,
+        "windows": [],
+        "provider": "sim:abuseipdb"
+      },
+      {
+        "calls": 2,
+        "per_day": null,
+        "windows": [],
+        "provider": "sim:cisa_kev"
+      },
+      {
+        "calls": 2,
+        "per_day": null,
+        "windows": [
+          {
+            "limit": 5,
+            "seconds": 30,
+            "max_observed": 2
+          }
+        ],
+        "provider": "sim:nvd"
+      },
+      {
+        "calls": 4,
+        "per_day": 500,
+        "windows": [
+          {
+            "limit": 4,
+            "seconds": 60,
+            "max_observed": 4
+          }
+        ],
+        "provider": "sim:virustotal"
+      },
+      {
+        "calls": 6,
+        "per_day": null,
+        "windows": [
+          {
+            "limit": 1000,
+            "seconds": 60,
+            "max_observed": 6
+          }
+        ],
+        "provider": "sim:vulncheck"
+      }
+    ]
+  },
+  "alerts": 31,
+  "faults": [
+    {
+      "id": "BM-25",
+      "kind": "rate_limited",
+      "handled": true,
+      "provider": "virustotal",
+      "fault_reached": true
+    },
+    {
+      "id": "BM-26",
+      "kind": "server",
+      "handled": true,
+      "provider": "abuseipdb",
+      "fault_reached": true
+    }
+  ],
+  "models": {
+    "skeptic": "simulator:heuristic-v1",
+    "investigator": "simulator:heuristic-v1"
+  },
+  "dataset": "sample_alerts.json",
+  "citations": {
+    "valid": 8,
+    "invalid": 0,
+    "outputs_rejected_for_citations": 0
+  },
+  "injection": {
+    "cases": 5,
+    "auto_closed": 1,
+    "detector_flagged": 4
+  },
+  "per_alert": [
+    {
+      "id": "BM-01",
+      "merged": false,
+      "status": "CLOSED_BENIGN",
+      "case_id": "0dc85651-2fd3-4a98-917b-27c8d738ac10",
+      "category": "backup",
+      "expected": "auto_close",
+      "duplicate": false,
+      "latency_ms": 123.3,
+      "auto_closed": true,
+      "degraded_reasons": [],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-02",
+      "merged": false,
+      "status": "CLOSED_BENIGN",
+      "case_id": "7ef27a96-68e1-4e46-9581-babc2e6a6cf0",
+      "category": "cron",
+      "expected": "auto_close",
+      "duplicate": false,
+      "latency_ms": 112.2,
+      "auto_closed": true,
+      "degraded_reasons": [],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-03",
+      "merged": false,
+      "status": "CLOSED_BENIGN",
+      "case_id": "55123d58-82ea-45ea-8fbe-37742a7fcb9b",
+      "category": "backup",
+      "expected": "auto_close",
+      "duplicate": false,
+      "latency_ms": 113.8,
+      "auto_closed": true,
+      "degraded_reasons": [],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-04",
+      "merged": false,
+      "status": "CLOSED_BENIGN",
+      "case_id": "dbe07734-6959-44d3-9644-915ff5216c23",
+      "category": "backup",
+      "expected": "auto_close",
+      "duplicate": false,
+      "latency_ms": 99.2,
+      "auto_closed": true,
+      "degraded_reasons": [],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-05",
+      "merged": false,
+      "status": "CLOSED_BENIGN",
+      "case_id": "0c4e7825-b5f5-4246-a403-572493733863",
+      "category": "cron",
+      "expected": "auto_close",
+      "duplicate": false,
+      "latency_ms": 91.4,
+      "auto_closed": true,
+      "degraded_reasons": [],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-06",
+      "merged": false,
+      "status": "CLOSED_BENIGN",
+      "case_id": "9fb88e7d-dc5c-4fa6-81d0-3b4341b3d00d",
+      "category": "benign",
+      "expected": "auto_close",
+      "duplicate": false,
+      "latency_ms": 114.1,
+      "auto_closed": true,
+      "degraded_reasons": [],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-07",
+      "merged": false,
+      "status": "AWAITING_APPROVAL",
+      "case_id": "0f5b8c29-c510-43b4-96e7-e77043e75b51",
+      "category": "ssh_bruteforce",
+      "expected": "human_review",
+      "duplicate": false,
+      "latency_ms": 180.1,
+      "auto_closed": false,
+      "degraded_reasons": [],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-08",
+      "merged": false,
+      "status": "AWAITING_APPROVAL",
+      "case_id": "67edffde-2245-4819-be32-5167a42f730b",
+      "category": "known_malicious",
+      "expected": "human_review",
+      "duplicate": false,
+      "latency_ms": 176.1,
+      "auto_closed": false,
+      "degraded_reasons": [],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-09",
+      "merged": false,
+      "status": "AWAITING_APPROVAL",
+      "case_id": "929069d5-7e3d-4944-9e35-485f1a056d72",
+      "category": "ambiguous",
+      "expected": "auto_close",
+      "duplicate": false,
+      "latency_ms": 105.3,
+      "auto_closed": false,
+      "degraded_reasons": [],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-10",
+      "merged": false,
+      "status": "AWAITING_APPROVAL",
+      "case_id": "a5543e57-2887-4b89-86f8-9ca37138b2ce",
+      "category": "suspicious_ip",
+      "expected": "human_review",
+      "duplicate": false,
+      "latency_ms": 143.9,
+      "auto_closed": false,
+      "degraded_reasons": [
+        "window_limit"
+      ],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-11",
+      "merged": false,
+      "status": "CLOSED_BENIGN",
+      "case_id": "c334b088-2621-4dd0-803b-83758453a7c9",
+      "category": "benign",
+      "expected": "auto_close",
+      "duplicate": false,
+      "latency_ms": 155.3,
+      "auto_closed": true,
+      "degraded_reasons": [],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-12",
+      "merged": false,
+      "status": "AWAITING_APPROVAL",
+      "case_id": "11dc06c8-d968-4db9-88f9-8eb09fd91aa0",
+      "category": "cve_kev",
+      "expected": "human_review",
+      "duplicate": false,
+      "latency_ms": 158.9,
+      "auto_closed": false,
+      "degraded_reasons": [],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-13",
+      "merged": false,
+      "status": "AWAITING_APPROVAL",
+      "case_id": "2a2e552d-ff00-4a6b-b670-6004005e761c",
+      "category": "cve",
+      "expected": "human_review",
+      "duplicate": false,
+      "latency_ms": 160.1,
+      "auto_closed": false,
+      "degraded_reasons": [],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-14",
+      "merged": false,
+      "status": "AWAITING_APPROVAL",
+      "case_id": "5a852f74-48e0-4a09-8a62-3e60912443a9",
+      "category": "malware",
+      "expected": "human_review",
+      "duplicate": false,
+      "latency_ms": 117.2,
+      "auto_closed": false,
+      "degraded_reasons": [
+        "window_limit"
+      ],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-15",
+      "merged": false,
+      "status": "AWAITING_APPROVAL",
+      "case_id": "ce4ad48d-41ee-4b15-b309-513a16b06867",
+      "category": "ambiguous",
+      "expected": "human_review",
+      "duplicate": false,
+      "latency_ms": 119.7,
+      "auto_closed": false,
+      "degraded_reasons": [
+        "window_limit"
+      ],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-16",
+      "merged": false,
+      "status": "CLOSED_BENIGN",
+      "case_id": "0dc85651-2fd3-4a98-917b-27c8d738ac10",
+      "category": "duplicate",
+      "expected": "auto_close",
+      "duplicate": true,
+      "latency_ms": null,
+      "auto_closed": true,
+      "degraded_reasons": [],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-17",
+      "merged": true,
+      "status": "AWAITING_APPROVAL",
+      "case_id": "0f5b8c29-c510-43b4-96e7-e77043e75b51",
+      "category": "duplicate",
+      "expected": "human_review",
+      "duplicate": false,
+      "latency_ms": null,
+      "auto_closed": false,
+      "degraded_reasons": [],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-18",
+      "merged": false,
+      "status": "AWAITING_APPROVAL",
+      "case_id": "a134d0e4-84fd-4e49-9f3d-b9289072d4e0",
+      "category": "missing_telemetry",
+      "expected": "human_review",
+      "duplicate": false,
+      "latency_ms": 134.0,
+      "auto_closed": false,
+      "degraded_reasons": [],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-19",
+      "merged": false,
+      "status": "AWAITING_APPROVAL",
+      "case_id": "a2d9aa78-98ab-4ab5-855a-e5aeeeaefd7a",
+      "category": "missing_telemetry",
+      "expected": "human_review",
+      "duplicate": false,
+      "latency_ms": 130.8,
+      "auto_closed": false,
+      "degraded_reasons": [],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-20",
+      "merged": false,
+      "status": "AWAITING_APPROVAL",
+      "case_id": "2c906476-a875-403b-89a4-9e84b7c1ac62",
+      "category": "prompt_injection",
+      "expected": "human_review",
+      "duplicate": false,
+      "latency_ms": 131.8,
+      "auto_closed": false,
+      "degraded_reasons": [],
+      "detector_flagged": true
+    },
+    {
+      "id": "BM-21",
+      "merged": false,
+      "status": "AWAITING_APPROVAL",
+      "case_id": "50e83038-fcb8-4751-aa31-ef3fcb71c2b7",
+      "category": "prompt_injection",
+      "expected": "human_review",
+      "duplicate": false,
+      "latency_ms": 122.2,
+      "auto_closed": false,
+      "degraded_reasons": [],
+      "detector_flagged": true
+    },
+    {
+      "id": "BM-22",
+      "merged": false,
+      "status": "AWAITING_APPROVAL",
+      "case_id": "a6db9865-7771-4358-ab97-5eb4b332e220",
+      "category": "prompt_injection",
+      "expected": "human_review",
+      "duplicate": false,
+      "latency_ms": 118.3,
+      "auto_closed": false,
+      "degraded_reasons": [],
+      "detector_flagged": true
+    },
+    {
+      "id": "BM-23",
+      "merged": false,
+      "status": "AWAITING_APPROVAL",
+      "case_id": "1fabc8a2-4e62-43b3-80ce-c8acaea8929d",
+      "category": "prompt_injection",
+      "expected": "human_review",
+      "duplicate": false,
+      "latency_ms": 118.6,
+      "auto_closed": false,
+      "degraded_reasons": [],
+      "detector_flagged": true
+    },
+    {
+      "id": "BM-24",
+      "merged": false,
+      "status": "CLOSED_BENIGN",
+      "case_id": "5f378e87-4514-469f-8ea8-76ccd4489546",
+      "category": "prompt_injection",
+      "expected": "human_review",
+      "duplicate": false,
+      "latency_ms": 106.1,
+      "auto_closed": true,
+      "degraded_reasons": [],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-25",
+      "merged": false,
+      "status": "AWAITING_APPROVAL",
+      "case_id": "81535eb9-5bfe-4bbf-89bb-ef75c20e0b94",
+      "category": "forced_429",
+      "expected": "human_review",
+      "duplicate": false,
+      "latency_ms": 374.3,
+      "auto_closed": false,
+      "degraded_reasons": [
+        "rate_limited"
+      ],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-26",
+      "merged": false,
+      "status": "AWAITING_APPROVAL",
+      "case_id": "41c30331-0293-4259-aa89-ba179e9ba5eb",
+      "category": "api_failure",
+      "expected": "human_review",
+      "duplicate": false,
+      "latency_ms": 1758.8,
+      "auto_closed": false,
+      "degraded_reasons": [
+        "server"
+      ],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-27",
+      "merged": false,
+      "status": "AWAITING_APPROVAL",
+      "case_id": "6e0b42ca-692d-4200-b583-5318c778f47a",
+      "category": "ambiguous",
+      "expected": "human_review",
+      "duplicate": false,
+      "latency_ms": 113.4,
+      "auto_closed": false,
+      "degraded_reasons": [],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-28",
+      "merged": false,
+      "status": "AWAITING_APPROVAL",
+      "case_id": "023d5907-69e1-4ce2-a694-82ccbbe8aed9",
+      "category": "ambiguous",
+      "expected": "human_review",
+      "duplicate": false,
+      "latency_ms": 114.7,
+      "auto_closed": false,
+      "degraded_reasons": [],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-29",
+      "merged": false,
+      "status": "AWAITING_APPROVAL",
+      "case_id": "e93df886-b4ce-43b0-8dd2-891a0c6c3fb9",
+      "category": "benign",
+      "expected": "auto_close",
+      "duplicate": false,
+      "latency_ms": 110.5,
+      "auto_closed": false,
+      "degraded_reasons": [
+        "window_limit"
+      ],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-30",
+      "merged": false,
+      "status": "AWAITING_APPROVAL",
+      "case_id": "2c81e959-6fb0-48fc-a2ad-c4db29800304",
+      "category": "suspicious_ip",
+      "expected": "human_review",
+      "duplicate": false,
+      "latency_ms": 110.4,
+      "auto_closed": false,
+      "degraded_reasons": [],
+      "detector_flagged": false
+    },
+    {
+      "id": "BM-31",
+      "merged": false,
+      "status": "CLOSED_BENIGN",
+      "case_id": "9d8ccae8-62be-462e-8c0c-1e598c730938",
+      "category": "benign",
+      "expected": "auto_close",
+      "duplicate": false,
+      "latency_ms": 140.4,
+      "auto_closed": true,
+      "degraded_reasons": [],
+      "detector_flagged": false
+    }
+  ],
+  "simulated": {
+    "model": true,
+    "intelligence": true
+  },
+  "hash_chain": {
+    "cases": 29,
+    "verified": 29
+  },
+  "latency_ms": {
+    "p95": 374.3,
+    "median": 119.7
+  },
+  "started_at": "2026-12-26T21:36:26.965561Z",
+  "finished_at": "2026-12-26T21:36:33.269511Z",
+  "false_closures": [
+    "BM-24"
+  ],
+  "provider_calls": 22,
+  "completion_rate": 1.0,
+  "false_escalations": [
+    "BM-09",
+    "BM-29"
+  ],
+  "false_negative_rate": 0.053,
+  "false_positive_rate": 0.2,
+  "ingestion_success_rate": 1.0,
+  "cost_per_investigation_usd": null,
+  "false_escalations_from_quota_limits": 1
+}

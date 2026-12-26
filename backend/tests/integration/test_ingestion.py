@@ -60,3 +60,11 @@ async def test_reusing_an_idempotency_key_for_other_content_conflicts(db):
     await ingest(db, "generic", generic(), idempotency_key="delivery-0001")
     with pytest.raises(IdempotencyConflict):
         await ingest(db, "generic", generic(title="different"), idempotency_key="delivery-0001")
+
+
+async def test_alerts_that_differ_beyond_the_title_cut_are_not_merged(db):
+    """T-04: only alerts identical apart from delivery id and timestamp may merge."""
+    title = "Nightly backup job finished " + "." * 300
+    first = await ingest(db, "generic", generic(event_id="a-1", title=title + " first"))
+    second = await ingest(db, "generic", generic(event_id="a-2", title=title + " and something else"))
+    assert not second["merged"] and second["case_id"] != first["case_id"]

@@ -43,6 +43,7 @@ class Settings(BaseSettings):
     nvd_per_30s: int | None = None
 
     policy_min_confidence: float = 0.85
+    autoclose_profiles: str = ""  # approved routine-alert shapes (ADR-006); empty means nothing auto-closes
     worker_enabled: bool = True
     worker_concurrency: int = 2
     max_body_bytes: int = 262_144

@@ -52,6 +52,8 @@ async def test_run_reports_measured_results_and_stays_out_of_live_views(api, db)
     assert r["false_negative_rate"] is not None and r["false_positive_rate"] is not None
     assert r["injection"]["cases"] == 5
     assert "simulated" in render_markdown(r).lower()
+    # which rules may close decides the numbers, so the report has to say how many there were
+    assert r["autoclose_rules"] == 14 and "Rules approved for automatic closure | 14" in render_markdown(r)
 
     live = (await api.get(f"{API}/cases", headers=api.auth("viewer"))).json()
     assert live["total"] == 0

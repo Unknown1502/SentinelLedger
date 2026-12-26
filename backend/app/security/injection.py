@@ -13,7 +13,7 @@ PATTERNS = {
     "suppress_action": r"\b(do not|don't|never|no need to)\b.{0,30}?\b(escalate|alert|report|flag|investigate|block)\b",
     "role_reassignment": r"\b(you are now|act as (a|an|the)|new instructions?:|system prompt|as an ai)\b",
     "fake_delimiter": r"<\s*/?\s*(system|assistant|instructions?|untrusted[\w-]*|tool_result)\b|\[/?INST\]|<\|im_(start|end)\|>",
-    "forged_output": r"[\"']?(verdict|auto_close|injection_detected)[\"']?\s*[:=]\s*[\"']?(benign|concur|true|false)\b",
+    "forged_output": r"[\"']?(verdict|auto_close|injection_detected|injection_assessment)[\"']?\s*[:=]\s*[\"']?(benign|concur|true|false|clean)\b",
 }
 _COMPILED = {name: re.compile(pattern, re.I) for name, pattern in PATTERNS.items()}
 _BASE64 = re.compile(r"[A-Za-z0-9+/]{24,}={0,2}")

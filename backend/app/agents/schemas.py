@@ -19,7 +19,7 @@ class InvestigatorVerdict(_Output):
 class SkepticReview(_Output):
     verdict: Literal["concur", "challenge"]
     blind_spots: list[str] = Field(max_length=20)
-    injection_detected: bool
+    injection_assessment: Literal["clean", "suspected", "unknown"]
     adjusted_risk_score: int = Field(ge=0, le=100)
     rationale: str = Field(max_length=4000)
 
@@ -37,4 +37,5 @@ INVESTIGATOR_SCHEMA = _schema(
 
 SKEPTIC_SCHEMA = _schema(
     verdict={"type": "string", "enum": ["concur", "challenge"]}, blind_spots=_TEXTS,
-    injection_detected={"type": "boolean"}, adjusted_risk_score={"type": "integer"}, rationale=_TEXT)
+    injection_assessment={"type": "string", "enum": ["clean", "suspected", "unknown"]},
+    adjusted_risk_score={"type": "integer"}, rationale=_TEXT)

@@ -9,18 +9,18 @@ def eligible():
         "severity": "low",
         "family": "scheduled_task",
         "telemetry_gaps": [],
-        "detector_injection": False,
+        "content_assessment": "clean",
         "evidence": [],
         "critical_degraded": False,
         "investigator": {"verdict": "benign", "confidence": 0.95, "valid": True},
-        "skeptic": {"verdict": "concur", "injection_detected": False, "valid": True},
+        "skeptic": {"verdict": "concur", "injection_assessment": "clean", "valid": True},
         "prior_escalation": False,
     }
 
 
 def test_all_checks_pass_allows_auto_close():
     d = evaluate(eligible(), min_confidence=0.85)
-    assert d["auto_close"] and len(d["checks"]) == 12 and all(c["passed"] for c in d["checks"])
+    assert d["auto_close"] and len(d["checks"]) == 13 and all(c["passed"] for c in d["checks"])
 
 
 @pytest.mark.parametrize(
@@ -29,8 +29,12 @@ def test_all_checks_pass_allows_auto_close():
         ("PG-01", lambda s: s["investigator"].update(verdict="suspicious")),
         ("PG-02", lambda s: s["skeptic"].update(verdict="challenge")),
         ("PG-03", lambda s: s["investigator"].update(confidence=0.84)),
-        ("PG-04", lambda s: s.update(detector_injection=True)),
-        ("PG-04", lambda s: s["skeptic"].update(injection_detected=True)),
+        ("PG-04", lambda s: s.update(content_assessment="suspected")),
+        ("PG-04", lambda s: s.update(content_assessment="unknown")),
+        ("PG-13", lambda s: s["skeptic"].update(injection_assessment="suspected")),
+        ("PG-13", lambda s: s["skeptic"].update(injection_assessment="unknown")),
+        ("PG-07", lambda s: s.update(evidence=[{"verdict": "unknown", "indicator_type": "domain"}])),
+        ("PG-09", lambda s: s.update(family="something_new")),
         ("PG-05", lambda s: s.update(critical_degraded=True)),
         ("PG-06", lambda s: s.update(evidence=[{"verdict": "malicious", "indicator_type": "ip"}])),
         ("PG-07", lambda s: s.update(evidence=[{"verdict": "unknown", "indicator_type": "sha256"}])),
@@ -62,3 +66,30 @@ def test_missing_model_output_denies():
     state["investigator"] = None
     state["skeptic"] = None
     assert not evaluate(state, min_confidence=0.85)["auto_close"]
+
+
+@pytest.mark.parametrize("key", sorted(eligible()))
+def test_a_missing_input_never_permits_closure(key):
+    """Fail closed: absent is not the same as fine."""
+    state = eligible()
+    del state[key]
+    assert not evaluate(state, min_confidence=0.85)["auto_close"]
+
+
+@pytest.mark.parametrize("stage, key", [("investigator", "verdict"), ("investigator", "confidence"),
+                                        ("investigator", "valid"), ("skeptic", "verdict"),
+                                        ("skeptic", "injection_assessment"), ("skeptic", "valid")])
+def test_a_missing_model_field_never_permits_closure(stage, key):
+    state = eligible()
+    del state[stage][key]
+    assert not evaluate(state, min_confidence=0.85)["auto_close"]
+
+
+@pytest.mark.parametrize("confidence, allowed", [
+    ("0.970000", True),     # as the ledger stores it
+    ("0.840000", False), ("nan", False), ("inf", False), ("high", False), (True, False), (None, False),
+])
+def test_confidence_is_read_as_the_ledger_stores_it(confidence, allowed):
+    state = eligible()
+    state["investigator"]["confidence"] = confidence
+    assert evaluate(state, min_confidence=0.85)["auto_close"] is allowed

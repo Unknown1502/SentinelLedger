@@ -21,10 +21,14 @@ class IdempotencyConflict(ValueError):
     pass
 
 
-def fingerprint(alert: NormalizedAlert, origin: str, run_id) -> str:
-    """Only alerts identical apart from delivery id and timestamp may merge (T-04)."""
+def fingerprint(alert: NormalizedAlert, raw: dict, origin: str, run_id) -> str:
+    """Only alerts identical apart from delivery id and timestamp may merge (T-04).
+
+    The raw payload is compared too: the normalised form cuts long titles, hosts and users.
+    """
     content = alert.model_dump(mode="json", exclude={"event_id", "timestamp"})
-    return hc.digest({"origin": origin, "run": str(run_id or ""), "alert": content})
+    sent = {k: v for k, v in raw.items() if k not in ("timestamp", "id", "event_id")}
+    return hc.digest({"origin": origin, "run": str(run_id or ""), "alert": content, "raw": sent})
 
 
 async def ingest(db, source: str, payload: dict, *, idempotency_key: str | None = None,
@@ -57,7 +61,7 @@ async def _store(db, raw, raw_digest, alert, key, origin, run_id) -> dict:
 
         indicators = extract_indicators({"title": alert.title, "fields": alert.fields})
         injection = detect_injection(raw)
-        print_ = fingerprint(alert, origin, run_id)
+        print_ = fingerprint(alert, raw, origin, run_id)
         case = await session.scalar(
             select(Case).where(Case.fingerprint == print_, Case.status.in_(MERGEABLE),
                                Case.created_at > datetime.now(timezone.utc) - MERGE_WINDOW)

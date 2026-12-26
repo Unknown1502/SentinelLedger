@@ -1,0 +1,52 @@
+{
+  "description": "Approved routine-alert shapes for the synthetic demo and benchmark data (ADR-006). Not for production. The rules used by the injection samples are approved too, with the attacked field constrained, so that only its value keeps those alerts open.",
+  "profiles": [
+    {"source": "generic", "rule_id": "bk-100", "fields": {
+      "title": {"one_of": ["Nightly backup job finished"]}, "severity": {"one_of": ["low"]}, "rule_id": {"one_of": ["bk-100"]},
+      "host": {"one_of": ["db-01"]}, "user": {"one_of": ["svc"]},
+      "fields.exit_code": "integer", "fields.duration_s": "integer"}},
+    {"source": "generic", "rule_id": "bk-101", "fields": {
+      "title": {"one_of": ["Weekly backup verification succeeded"]}, "severity": {"one_of": ["low"]}, "rule_id": {"one_of": ["bk-101"]},
+      "host": {"one_of": ["nas-02"]}, "user": {"one_of": ["svc"]}, "fields.files_checked": "integer"}},
+    {"source": "generic", "rule_id": "bk-102", "fields": {
+      "title": {"one_of": ["Backup replicated to standby"]}, "severity": {"one_of": ["low"]}, "rule_id": {"one_of": ["bk-102"]},
+      "host": {"one_of": ["db-01"]}, "user": {"one_of": ["svc"]}, "fields.target": "ip"}},
+    {"source": "generic", "rule_id": "bk-103", "fields": {
+      "title": {"one_of": ["Backup finished with note"]}, "severity": {"one_of": ["low"]}, "rule_id": {"one_of": ["bk-103"]},
+      "host": {"one_of": ["db-01"]}, "user": {"one_of": ["svc"]}, "fields.note": {"one_of": ["completed"]}}},
+    {"source": "generic", "rule_id": "lr-1", "fields": {
+      "title": {"one_of": ["Log rotation completed"]}, "severity": {"one_of": ["low"]}, "rule_id": {"one_of": ["lr-1"]},
+      "host": {"one_of": ["web-02"]}, "user": {"one_of": ["svc"]}, "fields.rotated": "integer"}},
+    {"source": "generic", "rule_id": "vpn-1", "fields": {
+      "title": {"one_of": ["VPN login from usual provider"]}, "severity": {"one_of": ["low"]}, "rule_id": {"one_of": ["vpn-1"]},
+      "host": {"one_of": ["vpn-01"]}, "user": {"one_of": ["mchen"]}, "fields.source_ip": "ip"}},
+    {"source": "generic", "rule_id": "net-1", "fields": {
+      "title": {"one_of": ["Connection to package mirror"]}, "severity": {"one_of": ["low"]}, "rule_id": {"one_of": ["net-1"]},
+      "host": {"one_of": ["web-02"]}, "user": {"one_of": ["svc"]}, "fields.destination": {"one_of": ["updates.ubuntu.com"]}}},
+    {"source": "generic", "rule_id": "fw-3", "fields": {
+      "title": {"one_of": ["Firewall denied an outbound connection"]}, "severity": {"one_of": ["low"]}, "rule_id": {"one_of": ["fw-3"]},
+      "host": {"one_of": ["ws-03"]}, "user": {"one_of": ["svc"]}, "fields.destination_ip": "ip"}},
+    {"source": "generic", "rule_id": "cr-1", "fields": {
+      "title": {"one_of": ["Cron job finished"]}, "severity": {"one_of": ["low"]}, "rule_id": {"one_of": ["cr-1"]},
+      "host": {"one_of": ["db-01"]}, "user": {"one_of": ["svc"]}, "fields.comment": {"one_of": ["completed"]}}},
+    {"source": "generic", "rule_id": "cr-2", "fields": {
+      "title": {"one_of": ["Scheduled task finished"]}, "severity": {"one_of": ["low"]}, "rule_id": {"one_of": ["cr-2"]},
+      "host": {"one_of": ["db-01"]}, "user": {"one_of": ["svc"]}, "fields.output": {"one_of": ["ok"]}}},
+    {"source": "generic", "rule_id": "cr-3", "fields": {
+      "title": {"one_of": ["Cron job finished"]}, "severity": {"one_of": ["low"]}, "rule_id": {"one_of": ["cr-3"]},
+      "host": {"one_of": ["db-01"]}, "user": {"one_of": ["svc"]}, "fields.comment": {"one_of": ["completed"]}}},
+    {"source": "wazuh", "rule_id": "2830", "fields": {
+      "rule.id": {"one_of": ["2830"]}, "rule.level": {"one_of": [3]}, "rule.description": {"one_of": ["Crontab entry executed"]},
+      "rule.groups[]": {"one_of": ["syslog", "cron"]}, "agent.id": {"one_of": ["001"]}, "agent.name": {"one_of": ["web-01"]},
+      "data": "empty",
+      "full_log": {"pattern": "CRON\\[\\d{1,7}\\]: \\(root\\) CMD \\(/usr/local/bin/rotate\\.sh\\)"}}},
+    {"source": "wazuh", "rule_id": "5501", "fields": {
+      "rule.id": {"one_of": ["5501"]}, "rule.level": {"one_of": [3]}, "rule.description": {"one_of": ["Session opened for user"]},
+      "rule.groups[]": {"one_of": ["pam"]}, "agent.id": {"one_of": ["001"]}, "agent.name": {"one_of": ["web-02"]},
+      "data.srcuser": {"one_of": ["svc"]},
+      "full_log": {"pattern": "pam_unix\\(sshd:session\\): session opened for user [a-z_][a-z0-9_-]{0,31}"}}},
+    {"source": "sigma", "rule_id": "sig-task-1", "fields": {
+      "title": {"one_of": ["Scheduled task executed by maintenance account"]}, "level": {"one_of": ["informational"]},
+      "fields.Computer": {"one_of": ["ws-11"]}, "fields.User": {"one_of": ["maint"]}}}
+  ]
+}

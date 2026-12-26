@@ -10,7 +10,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEMO = {"APP_ENV": "demo", "PROVIDER_MODE": "sim", "LLM_PROVIDER": "simulator", "SIMULATE_VT_429": "true"}
+DEMO = {"APP_ENV": "demo", "PROVIDER_MODE": "sim", "LLM_PROVIDER": "simulator", "SIMULATE_VT_429": "true",
+        # approvals for the synthetic demonstration alerts only
+        "AUTOCLOSE_PROFILES": "eval/autoclose_profiles.json"}
 USERS = (("collector", "ingest"), ("vic", "viewer"), ("ana", "analyst"), ("adam", "admin"))
 
 

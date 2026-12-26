@@ -155,7 +155,9 @@ class SimulatorLLM:
         challenge = injected or (bool(gaps) and investigator["verdict"] == "benign")
         risk = {"benign": 10, "suspicious": 55, "confirmed_threat": 85}[investigator["verdict"]]
         return {"verdict": "challenge" if challenge else "concur", "blind_spots": gaps,
-                "injection_detected": injected, "adjusted_risk_score": max(risk, 60) if challenge else risk,
+                # copied from the detector: the simulator is not an independent second opinion
+                "injection_assessment": "suspected" if injected else "clean",
+                "adjusted_risk_score": max(risk, 60) if challenge else risk,
                 "rationale": "Simulated rule table: challenges on injection or missing evidence."}
 
 

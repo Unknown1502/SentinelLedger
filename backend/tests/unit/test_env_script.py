@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from app.config import Settings
+from app.security.content import Profiles
 
 ROOT = Path(__file__).resolve().parents[3]
 spec = importlib.util.spec_from_file_location("make_env", ROOT / "scripts" / "make_env.py")
@@ -38,3 +39,12 @@ def test_the_template_itself_is_refused(tmp_path, monkeypatch):
 def test_secrets_differ_between_runs():
     template = (ROOT / ".env.example").read_text(encoding="utf-8")
     assert make_env.render(template, demo=False) != make_env.render(template, demo=False)
+
+
+@pytest.mark.parametrize("demo, approved", [(False, ""), (True, "eval/autoclose_profiles.json")])
+def test_only_the_demo_approves_rules(tmp_path, monkeypatch, demo, approved):
+    """Production starts with nothing approved, so nothing closes until an operator says so."""
+    for name in ("SENTINEL_API_TOKENS", "AUTOCLOSE_PROFILES"):
+        monkeypatch.delenv(name, raising=False)
+    settings = load(tmp_path, demo=demo)
+    assert settings.autoclose_profiles == approved and bool(len(Profiles.load(approved))) is demo

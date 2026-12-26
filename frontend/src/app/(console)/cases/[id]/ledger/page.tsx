@@ -56,9 +56,11 @@ export default function LedgerPage() {
       {replay && (
         <p className="notice mt-4" role="status">
           Historical replay of {replay.timeline.length} stored entries. No provider and no model was called.
-          {replay.policy_recheck && (replay.policy_recheck.matches
-            ? " Re-running the policy on the stored inputs gives the same decision."
-            : " Re-running the policy on the stored inputs gives a different decision: the policy has changed since.")}
+          {replay.policy_recheck && (replay.policy_recheck.matches === null
+            ? ` The decision was made under policy version ${replay.policy_recheck.recorded_policy_version}, so it is not re-run under the current rules.`
+            : replay.policy_recheck.matches
+              ? " Re-running the policy on the stored inputs gives the same decision."
+              : " Re-running the policy on the stored inputs gives a different decision. Treat this record as suspect.")}
         </p>
       )}
 

@@ -24,6 +24,7 @@ from app.config import Settings, get_settings
 from app.db.migrate import checkpoint_dsn
 from app.db.session import make_engine, make_sessionmaker
 from app.logging_setup import configure
+from app.security.content import Profiles
 from app.services import benchmark
 from app.services.llm import make_llm
 from app.services.worker import Worker
@@ -88,6 +89,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 raise RuntimeError(f"{problem}; run: python -m app.db.migrate")
             await pool.open(wait=True, timeout=10)
             broker = build_broker(db, settings, client)
+            profiles = Profiles.load(settings.autoclose_profiles)  # a wrong file stops startup
             investigator = make_llm(settings.llm_provider, settings.investigator_model, settings, client)
             skeptic = make_llm(settings.skeptic_provider or settings.llm_provider,
                                settings.skeptic_model or settings.investigator_model, settings, client)
@@ -97,7 +99,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 return Worker(db, checkpointer, broker, investigator, skeptic,
                               min_confidence=settings.policy_min_confidence,
                               input_usd_per_mtok=settings.llm_input_usd_per_mtok,
-                              output_usd_per_mtok=settings.llm_output_usd_per_mtok)
+                              output_usd_per_mtok=settings.llm_output_usd_per_mtok, profiles=profiles)
 
             workers = [new_worker() for _ in range(max(1, settings.worker_concurrency))]
             app.state.sentinel = AppState(
@@ -110,7 +112,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 "env": settings.app_env, "provider_mode": settings.provider_mode,
                 "providers_configured": sorted(n for n, p in broker.providers.items() if p.configured),
                 "investigator": getattr(investigator, "name", None), "skeptic": getattr(skeptic, "name", None),
-                "workers": len(tasks)})
+                "autoclose_profiles": len(profiles), "workers": len(tasks)})
             if settings.provider_mode == "sim" or "simulator" in (settings.llm_provider, settings.skeptic_provider):
                 log.warning("simulation_active: results are not real intelligence or model output")
             yield

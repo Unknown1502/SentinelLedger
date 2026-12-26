@@ -21,12 +21,12 @@ AFTER_FAILURE_SECONDS = 5.0
 class Worker:
     def __init__(self, db, checkpointer, broker, investigator, skeptic, *, min_confidence: float,
                  input_usd_per_mtok: float | None = None, output_usd_per_mtok: float | None = None,
-                 origin: str | None = None, run_id: uuid.UUID | None = None):
+                 origin: str | None = None, run_id: uuid.UUID | None = None, profiles=None):
         """`origin`/`run_id` restrict the worker to one benchmark run."""
         self.db, self.origin, self.run_id = db, origin, run_id
         self.pipeline = Pipeline(
             db, broker, investigator, skeptic, min_confidence=min_confidence,
-            input_usd_per_mtok=input_usd_per_mtok, output_usd_per_mtok=output_usd_per_mtok)
+            input_usd_per_mtok=input_usd_per_mtok, output_usd_per_mtok=output_usd_per_mtok, profiles=profiles)
         self.graph = self.pipeline.graph().compile(checkpointer=checkpointer)
         self.failed_last = False
 

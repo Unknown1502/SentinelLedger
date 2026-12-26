@@ -5,6 +5,7 @@ The model is scripted (to force specific behaviour) or the labelled simulator; e
 import json
 
 import httpx
+import pytest
 import pytest_asyncio
 from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 from sqlalchemy import select
@@ -14,16 +15,18 @@ from app.config import Settings
 from app.db.migrate import checkpoint_dsn
 from app.db.models import AgentExecutionRun, ApprovalRequest, Case, LedgerEntry
 from app.ledger import service as ledger
+from app.security.content import Profiles
 from app.services.ingestion import ingest
 from app.services.llm import Completion, LLMError, SimulatorLLM
 from app.services.worker import Worker
+from tests.api_support import PROFILES
 from tests.samples import generic, wazuh
 
 NODES = ["triage.completed", "enrichment.completed", "investigation.completed", "skeptic.completed",
          "policy.decided"]
 BENIGN = {"verdict": "benign", "confidence": 0.97, "rationale": "routine job", "cited_evidence_ids": [],
           "recommended_next_action": "close"}
-CONCUR = {"verdict": "concur", "blind_spots": [], "injection_detected": False, "adjusted_risk_score": 5,
+CONCUR = {"verdict": "concur", "blind_spots": [], "injection_assessment": "clean", "adjusted_risk_score": 5,
           "rationale": "agreed"}
 
 
@@ -48,7 +51,8 @@ async def checkpointer(database_url):
 
 
 def settings(**over):
-    return Settings(_env_file=None, app_env="test", provider_mode="sim", llm_provider="simulator", **over)
+    values = dict(app_env="test", provider_mode="sim", llm_provider="simulator", autoclose_profiles=PROFILES)
+    return Settings(_env_file=None, **{**values, **over})
 
 
 @pytest_asyncio.fixture
@@ -63,7 +67,8 @@ async def make_worker(db, checkpointer):
         return Worker(db, checkpointer, broker or build_broker(db, config, client),
                       investigator or sim, skeptic or sim, min_confidence=config.policy_min_confidence,
                       input_usd_per_mtok=config.llm_input_usd_per_mtok,
-                      output_usd_per_mtok=config.llm_output_usd_per_mtok)
+                      output_usd_per_mtok=config.llm_output_usd_per_mtok,
+                      profiles=Profiles.load(config.autoclose_profiles))
 
     yield build
     for client in clients:
@@ -98,7 +103,7 @@ async def test_routine_job_is_closed_with_a_complete_verifiable_ledger(db, make_
     assert [e["action_type"] for e in entries] == ["alert.received", *NODES]
     assert (await chain(db, case_id))["valid"]
     decision = outputs(entries)["policy.decided"]
-    assert decision["auto_close"] and len(decision["checks"]) == 12
+    assert decision["auto_close"] and len(decision["checks"]) == 13 and decision["policy_version"] == 2
     async with db() as s:
         runs = (await s.scalars(select(AgentExecutionRun))).all()
         assert {r.node for r in runs} == {"triage", "enrichment", "investigator", "skeptic", "policy_gate"}
@@ -174,7 +179,7 @@ async def test_injection_blocks_closure_even_when_both_models_say_benign(db, mak
 
 async def test_degraded_critical_source_blocks_closure(db, make_worker):
     """Live mode with no keys: nothing can vouch for the address, and no request leaves the machine."""
-    config = Settings(_env_file=None, app_env="test", provider_mode="live")
+    config = settings(provider_mode="live", llm_provider="none")
     case_id = await open_case(db, generic(title="Login from new address", fields={"src": "8.8.8.8"}))
     await make_worker(investigator=Scripted(BENIGN), skeptic=Scripted(CONCUR), config=config).process_next()
     case, entries = await load(db, case_id)
@@ -282,3 +287,38 @@ async def test_scarce_virustotal_quota_is_not_spent_on_a_clean_address(db, make_
 
     assert await providers(clean) == {"abuseipdb", "vulncheck_c2"}
     assert await providers(hostile) == {"abuseipdb", "vulncheck_c2", "virustotal"}
+
+
+async def failed_checks(db, case_id) -> list[str]:
+    _, entries = await load(db, case_id)
+    return [c["id"] for c in outputs(entries)["policy.decided"]["checks"] if not c["passed"]]
+
+
+async def test_insufficient_confidence_blocks_closure(db, make_worker):
+    case_id = await open_case(db, generic())
+    await make_worker(investigator=Scripted({**BENIGN, "confidence": 0.84}), skeptic=Scripted(CONCUR)).process_next()
+    case, _ = await load(db, case_id)
+    assert case.status == "AWAITING_APPROVAL" and await failed_checks(db, case_id) == ["PG-03"]
+
+
+async def test_an_indicator_nobody_has_evidence_on_blocks_closure(db, make_worker):
+    """Missing evidence: a domain that no source has ever seen is not a clean domain."""
+
+    case_id = await open_case(db, generic(fields={"sha256": "b" * 64}))
+    await make_worker(investigator=Scripted(BENIGN), skeptic=Scripted(CONCUR)).process_next()
+    case, _ = await load(db, case_id)
+    assert case.status == "AWAITING_APPROVAL" and "PG-07" in await failed_checks(db, case_id)
+
+
+@pytest.mark.parametrize("reply", [
+    {"verdict": "concur"},                                  # malformed
+    {**CONCUR, "injection_assessment": "probably fine"},    # not one of the three states
+    {k: v for k, v in CONCUR.items() if k != "injection_assessment"},
+    LLMError("timeout"),                                    # unavailable
+])
+async def test_an_unusable_review_is_an_unknown_assessment(db, make_worker, reply):
+    case_id = await open_case(db, generic())
+    await make_worker(investigator=Scripted(BENIGN), skeptic=Scripted(reply)).process_next()
+    case, entries = await load(db, case_id)
+    assert outputs(entries)["skeptic.completed"]["injection_assessment"] == "unknown"
+    assert case.status == "AWAITING_APPROVAL" and "PG-13" in await failed_checks(db, case_id)

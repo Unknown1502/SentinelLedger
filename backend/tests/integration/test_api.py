@@ -79,7 +79,7 @@ async def test_replay_uses_only_stored_records(api, db):
         assert await s.scalar(select(func.count()).select_from(ProviderRequestLog)) == before and before > 0
     assert replay["mode"] == "historical_replay" and replay["verification"]["valid"]
     assert replay["policy_recheck"] == {"recorded_auto_close": False, "recomputed_auto_close": False,
-                                        "matches": True}
+                                        "matches": True, "recorded_policy_version": 2}
     assert [step["action_type"] for step in replay["timeline"]][-1] == "policy.decided"
 
 
@@ -179,3 +179,12 @@ async def test_openapi_documents_every_endpoint(api):
                  "/api/v1/cases/{case_id}/approve", "/api/v1/quota-health", "/api/v1/providers/health",
                  "/api/v1/stats", "/api/v1/approvals", "/api/v1/me"):
         assert path in paths, path
+
+
+async def test_replay_does_not_judge_an_older_policy_by_the_current_one(api, db, monkeypatch):
+    """A recorded decision is history. Only the same policy version can confirm or contradict it."""
+    case_id = await investigated(api, generic(host=None))
+    monkeypatch.setattr("app.cases.replay.POLICY_VERSION", 3)
+    replay = (await api.get(f"{API}/cases/{case_id}/replay", headers=api.auth("viewer"))).json()
+    assert replay["policy_recheck"] == {"recorded_auto_close": False, "recomputed_auto_close": None,
+                                        "matches": None, "recorded_policy_version": 2}

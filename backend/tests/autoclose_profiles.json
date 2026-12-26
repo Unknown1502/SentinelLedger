@@ -1,0 +1,43 @@
+{
+  "description": "Approved shape of tests.samples.generic(), used by the test suite only.",
+  "profiles": [
+    {
+      "source": "generic",
+      "rule_id": "bk-1",
+      "fields": {
+        "title": {
+          "one_of": [
+            "Nightly backup job finished"
+          ]
+        },
+        "severity": {
+          "one_of": [
+            "low"
+          ]
+        },
+        "rule_id": {
+          "one_of": [
+            "bk-1"
+          ]
+        },
+        "host": {
+          "one_of": [
+            "db-01"
+          ]
+        },
+        "user": {
+          "one_of": [
+            "backup"
+          ]
+        },
+        "fields.exit": "integer",
+        "fields.src": "ip",
+        "fields.host": {
+          "one_of": [
+            "nas.internal"
+          ]
+        }
+      }
+    }
+  ]
+}

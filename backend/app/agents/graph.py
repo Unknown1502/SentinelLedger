@@ -14,9 +14,10 @@ from sqlalchemy import select
 
 from app.agents import containment, model_stages, triage
 from app.agents.enrichment import enrich
-from app.agents.policy_gate import evaluate
+from app.agents.policy_gate import POLICY_VERSION, evaluate
 from app.db.models import AgentExecutionRun, ApprovalRequest, Case, LedgerEntry
 from app.ledger import service as ledger
+from app.security.content import UNKNOWN, Profiles
 
 
 class State(TypedDict, total=False):
@@ -38,8 +39,10 @@ class Step:
 
 class Pipeline:
     def __init__(self, db, broker, investigator, skeptic, *, min_confidence: float,
-                 input_usd_per_mtok: float | None = None, output_usd_per_mtok: float | None = None):
+                 input_usd_per_mtok: float | None = None, output_usd_per_mtok: float | None = None,
+                 profiles: Profiles | None = None):
         self.db, self.broker = db, broker
+        self.profiles = profiles or Profiles({})  # no approvals: nothing closes automatically
         self.investigator, self.skeptic = investigator, skeptic
         self.min_confidence = min_confidence
         self.prices = (input_usd_per_mtok, output_usd_per_mtok)
@@ -92,6 +95,7 @@ class Pipeline:
                 case = await s.get(Case, uuid.UUID(state["case_id"]))
                 bundle = await triage.build_bundle(s, case)
                 alert = await triage.first_alert(s, case.id)
+            bundle["content"] = self.profiles.assess(alert.source, case.rule_id, alert.raw_payload)
             return Step(bundle, alert.raw_payload)
 
         return {"bundle": await self._step(state["case_id"], "triage", "triage", "triage.completed", compute)}
@@ -136,16 +140,19 @@ class Pipeline:
                 prior_escalation = case.prior_escalation
             inputs = {
                 "severity": bundle["severity"], "family": bundle["family"],
-                "telemetry_gaps": bundle["telemetry_gaps"], "detector_injection": bundle["injection"]["detected"],
+                "telemetry_gaps": bundle["telemetry_gaps"],
+                # .get: a stage recorded before this version has no assessment, which the gate refuses
+                "content_assessment": bundle.get("content", {}).get("assessment", UNKNOWN),
                 "evidence": [{"verdict": r["verdict"], "indicator_type": r["indicator_type"]} for r in pack["records"]],
                 "critical_degraded": pack["critical_degraded"],
                 "investigator": {k: investigation[k] for k in ("verdict", "confidence", "valid")},
-                "skeptic": {k: review[k] for k in ("verdict", "injection_detected", "valid")},
+                "skeptic": {k: review.get(k) for k in ("verdict", "injection_assessment", "valid")},
                 "prior_escalation": prior_escalation,
             }
             decision = evaluate(inputs, min_confidence=self.min_confidence)
             actions = [] if decision["auto_close"] else containment.draft(bundle, pack, investigation)
-            output = {**decision, "inputs": inputs, "min_confidence": self.min_confidence, "containment": actions}
+            output = {**decision, "policy_version": POLICY_VERSION, "inputs": inputs,
+                      "min_confidence": self.min_confidence, "containment": actions}
             return Step(output, inputs)
 
         def apply(session, case: Case, decision: dict) -> None:

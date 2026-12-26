@@ -51,6 +51,11 @@ export default function CasePage() {
                     </li>
                   ))}
                 </ul>
+                {inv.bundle?.content && inv.bundle.content.assessment !== "clean" && (
+                  <p className="muted mt-3">
+                    Alert content is {inv.bundle.content.assessment}: {inv.bundle.content.reasons.join("; ")}.
+                  </p>
+                )}
               </Section>
             )}
 
@@ -73,7 +78,8 @@ export default function CasePage() {
                 {!inv.skeptic ? <Empty>Not run yet.</Empty> : (
                   <>
                     <p><strong><Verdict value={inv.skeptic.verdict} /></strong>
-                      {inv.skeptic.injection_detected && <> <Tag tone="threat">sees injection</Tag></>}
+                      {inv.skeptic.injection_assessment === "suspected" && <> <Tag tone="threat">sees injection</Tag></>}
+                      {inv.skeptic.injection_assessment === "unknown" && <> <Tag>cannot rule out manipulation</Tag></>}
                       {!inv.skeptic.valid && <> <Tag>no usable model answer</Tag></>}</p>
                     <p className="mt-2">{inv.skeptic.rationale}</p>
                     {inv.skeptic.blind_spots.length > 0 && (

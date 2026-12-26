@@ -9,7 +9,7 @@ API = "/api/v1"
 async def test_six_alert_demonstration(api_factory):
     alerts = json.loads(DEMO.read_text(encoding="utf-8"))
     assert len(alerts) == 6
-    async with api_factory(simulate_vt_429=True) as api:
+    async with api_factory(simulate_vt_429=True, autoclose_profiles="eval/autoclose_profiles.json") as api:
         results = {}
         for item in alerts:
             sent = await api.post(f"{API}/ingest", json={"source": item["source"], "alert": item["alert"]},

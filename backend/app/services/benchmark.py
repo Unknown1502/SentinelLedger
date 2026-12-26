@@ -21,6 +21,7 @@ from app.db.models import ApiQuotaState, BenchmarkRun, Case, IocCache, LedgerEnt
 from app.ledger import service as ledger
 from app.ledger.hash_chain import format_ts
 from app.security.limits import PayloadError
+from app.security.content import Profiles
 from app.services.ingestion import IdempotencyConflict, ingest
 from app.services.llm import SimulatorLLM
 from app.services.worker import Worker
@@ -110,13 +111,15 @@ async def _measure(db, checkpointer, settings, run_id, investigator, skeptic, da
     await _reset_simulated_state(db)
     started = datetime.now(timezone.utc)
     rows = {}
+    # the approvals that belong to this dataset, never the live ones
+    profiles = Profiles.load(Path(dataset).resolve().parent / "autoclose_profiles.json")
     async with httpx.AsyncClient() as client:
         broker = build_broker(db, settings.model_copy(update={"simulate_vt_429": False}), client, namespace="sim")
         worker = Worker(db, checkpointer, broker, investigator, skeptic,
                         min_confidence=settings.policy_min_confidence,
                         input_usd_per_mtok=settings.llm_input_usd_per_mtok,
                         output_usd_per_mtok=settings.llm_output_usd_per_mtok,
-                        origin="benchmark", run_id=run_id)
+                        origin="benchmark", run_id=run_id, profiles=profiles)
         # Fault cases go first: once a provider's window is used up, an injected fault would never be reached.
         for item in sorted(items, key=lambda i: "fault" not in i):
             row = {"id": item["id"], "category": item["category"], "expected": item["expected"],
@@ -140,7 +143,8 @@ async def _measure(db, checkpointer, settings, run_id, investigator, skeptic, da
                 key = f"sim:{broker.providers[item['fault']['provider']].quota_key}"
                 async with db() as s, s.begin():
                     await s.execute(delete(ApiQuotaState).where(ApiQuotaState.provider == key))
-    return await _report(db, broker, items, rows, run_id, started, investigator, skeptic)
+    results = await _report(db, broker, items, rows, run_id, started, investigator, skeptic)
+    return {**results, "autoclose_rules": len(profiles)}
 
 
 def _max_in_window(times: list, seconds: int) -> int:
@@ -263,8 +267,11 @@ def render_markdown(r: dict) -> str:
         f"Run started {r['started_at']}. Threat intelligence: **simulated**. Model: **{model}**.", "",
         "These numbers describe this dataset on this machine. With a simulated model they measure pipeline and "
         "policy behaviour, not model accuracy.", "",
+        "Only rules approved in advance can close automatically. The approvals used here were written for this "
+        "dataset, so closure and escalation rates say nothing about unseen rules.", "",
         "| Measure | Result |", "|---|---|",
         f"| Alerts / cases | {r['alerts']} / {r['cases']} |",
+        f"| Rules approved for automatic closure | {shown(r.get('autoclose_rules'))} |",
         f"| Ingestion success | {r['ingestion_success_rate']} |",
         f"| Investigations completed | {r['completion_rate']} |",
         f"| Latency median / p95 (ms) | {shown(r['latency_ms']['median'])} / {shown(r['latency_ms']['p95'])} |",
