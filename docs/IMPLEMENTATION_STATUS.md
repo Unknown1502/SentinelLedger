@@ -1,0 +1,120 @@
+# Implementation status
+
+Last updated 2026-12-27. Evidence IDs refer to [TEST_EVIDENCE](TEST_EVIDENCE.md).
+
+**Overall:** the application is built and tested outside containers. It is **not** fully accepted: AC-06 is not met with the simulated model, AC-11 is blocked, and four live integrations are unverified. See [KNOWN_LIMITATIONS](KNOWN_LIMITATIONS.md).
+
+| Phase | Deliverable | State |
+|---|---|---|
+| 0 | Reconnaissance | Done |
+| 1 | Specifications and review | Done |
+| 2 | Database | Done |
+| 3 | Core backend | Done |
+| 4 | Quota broker | Done; 4 live providers blocked |
+| 5 | Ledger | Done |
+| 6 | Agents and policy gate | Done |
+| 7 | Approvals | Done |
+| 8 | Dashboard | Done |
+| 9 | Evaluation | Done; AC-06 not met with the simulated model |
+| 10 | Deployment | **Partly: containers never built or run** |
+| 11 | Security audit | Done as a self-review, **not independent** |
+| 12 | Final acceptance | Done for everything runnable here |
+
+## Phase 0 · Reconnaissance
+
+- **Found:** an empty project apart from the idea document. Windows 11; Python 3.12; Node 26; PostgreSQL 17 installed locally; Ollama with `qwen2.5:7b-instruct`; Docker Desktop installed but its engine cannot start; no provider or model API keys.
+- **Blockers found later:** Docker (Phase 10), credentials (Phase 4).
+
+## Phase 1 · Specifications
+
+- **Files:** `docs/00`–`15`, `docs/adr/`, `docs/ARCHITECTURE_REVIEW.md`.
+- **Results:** internal review resolved before code was written. Specifications 06, 07, 08, 10, 13 and ADR-001 were later brought in line with the implementation.
+
+## Phase 2 · Database
+
+- **Files:** `backend/app/db/`, `backend/alembic/`.
+- **Requirements:** NFR-002, NFR-005, SEC-009.
+- **Results:** E5.
+- **Defect fixed:** the settings had a default database address with a guessed password; one migration command tried it against a local PostgreSQL server, the connection was refused and nothing changed. There is now no default.
+
+## Phase 3 · Core backend
+
+- **Files:** `backend/app/api/`, `services/ingestion.py`, `adapters.py`, `ioc.py`, `security/`, `config.py`, `main.py`, `serve.py`.
+- **Requirements:** FR-001–005, NFR-001, NFR-008, SEC-001–004, SEC-012. TEST-001–004.
+- **Results:** E1.
+
+## Phase 4 · Quota broker
+
+- **Files:** `backend/app/broker/`.
+- **Requirements:** FR-007–010, FR-020, SEC-008. TEST-005–011.
+- **Results:** E1, E2.
+- **Change:** VirusTotal is consulted for an IP only when another source flags it or cannot answer.
+- **Blocked:** live AbuseIPDB, VulnCheck and VirusTotal (no keys).
+
+## Phase 5 · Ledger
+
+- **Files:** `backend/app/ledger/`, `cases/replay.py`.
+- **Requirements:** FR-015–017. TEST-022–025.
+- **Results:** E1.
+- **Security:** detects edits without database-administrator rights only.
+
+## Phase 6 · Agents and policy gate
+
+- **Files:** `backend/app/agents/`, `services/llm.py`, `worker.py`.
+- **Requirements:** FR-006, FR-011–014, FR-023, FR-024, SEC-005–007, SEC-013. TEST-012–019.
+- **Results:** E1, E2.
+- **Blocked:** live Claude calls (no key). The request shape is tested against a faked transport.
+
+## Phase 7 · Approvals
+
+- **Files:** `backend/app/cases/approvals.py`, `agents/containment.py`.
+- **Requirements:** FR-018, FR-019. TEST-020, TEST-021.
+- **Results:** E1, E3. Containment is text only; nothing is executed.
+
+## Phase 8 · Dashboard
+
+- **Files:** `frontend/`.
+- **Requirements:** FR-022, SEC-011. TEST-026.
+- **Results:** E3. All seven pages exist. The Settings page is read-only.
+
+## Phase 9 · Evaluation
+
+- **Files:** `eval/`, `backend/app/services/benchmark.py`.
+- **Requirements:** FR-021. TEST-027.
+- **Results:** E4.
+- **Defect open:** BM-24 closes automatically with the simulated model (AC-06).
+
+## Phase 10 · Deployment
+
+- **Files:** `backend/Dockerfile`, `frontend/Dockerfile`, `docker-compose.yml`, `.env.example`, `scripts/make_env.py`, `README.md`.
+- **Results:** E6, E7.
+- **Blocked:** `docker compose up --build`. `wsl --status` reports that virtualisation is unavailable; system settings were not changed. To unblock: enable virtualisation in the BIOS and the Windows "Virtual Machine Platform" feature, or run the command on another machine.
+
+## Phase 11 · Security audit
+
+The review was done by the same AI assistant that wrote the code. **It is not the independent audit the build directive asked for.** No source code was sent to a third-party auditor, because that was not authorised.
+
+Each finding was reproduced by a failing test before it was fixed, except where noted.
+
+| # | Severity | Finding | State |
+|---|---|---|---|
+| S-1 | Medium | Redaction patterns took about 0.5 s on one crafted 8 KB string, on the event loop; a full-size alert could stall the service for seconds | Fixed |
+| S-2 | High | A password inside a URL became part of an indicator: stored in the ledger, shown to viewers and eligible to be sent to VirusTotal | Fixed |
+| S-3 | Medium | The dashboard server buffered sign-in bodies of any size before checking them, without authentication | Fixed |
+| S-4 | Low | A decision reason could contain characters PostgreSQL cannot store | Fixed |
+| S-5 | Test quality | The benchmark browser test could pass on an earlier run's results | Fixed |
+| S-6 | Medium | The compose file connects the application as the database superuser | **Open**, documented |
+| S-7 | Low | The dashboard cookie holds the long-lived API token | **Open**, documented |
+| S-8 | Low | Base images are not pinned by digest | **Open**, documented |
+
+No finding from the dependency or static scans (E9).
+
+## Phase 12 · Acceptance
+
+Criteria and their state are in the [traceability matrix](TRACEABILITY_MATRIX.md).
+
+**Next, in order:** run the compose stack on a machine that can; add provider and model keys and run each live integration; decide what to do about AC-06; get an independent security review.
+
+## Differences from the proposed repository layout
+
+`frontend/src/features` and `hooks`, `eval/datasets` and `benchmarks`, and `infrastructure/` were not created: there was nothing to put in them that did not fit a plainer place.

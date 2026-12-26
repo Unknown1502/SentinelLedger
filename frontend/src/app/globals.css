@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* Bound-ledger palette: petrol cloth, paper-white ink, one colour per meaning. */
+@theme {
+  --color-cloth: #0f1a1c;
+  --color-leaf: #16262a;
+  --color-rule: #2c4247;
+  --color-ink: #e7e9e4;
+  --color-faded: #9db0ae;
+  --color-wait: #e3a84b;
+  --color-threat: #ee8672;
+  --color-clear: #8cc79b;
+  --font-serif: "Sitka Text", Charter, "Bitstream Charter", Cambria, Georgia, serif;
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Mono", ui-monospace, "SF Mono", Consolas, monospace;
+}
+
+@layer base {
+  :root { color-scheme: dark; }
+  body { background: var(--color-cloth); color: var(--color-ink); font-family: var(--font-sans);
+    font-size: 0.9375rem; line-height: 1.55; font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.25; text-wrap: balance; }
+  h1 { font-size: 1.9rem; }
+  h2 { font-size: 1.25rem; }
+  h3 { font-size: 1.05rem; }
+  a { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-faded);
+    text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-wait); outline-offset: 2px; }
+  p { max-width: 75ch; text-wrap: pretty; }
+}
+
+@layer components {
+  .section { border-top: 1px solid var(--color-rule); padding-top: 1rem; margin-top: 2.25rem; }
+  .section > header { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between;
+    align-items: baseline; margin-bottom: 0.75rem; }
+  .muted { color: var(--color-faded); }
+  .mono { font-family: var(--font-mono); font-size: 0.82em; overflow-wrap: anywhere; }
+
+  .tone-wait { color: var(--color-wait); }
+  .tone-threat { color: var(--color-threat); }
+  .tone-clear { color: var(--color-clear); }
+  .tone-plain { color: var(--color-faded); }
+  .status { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; font-weight: 600; }
+  .tag { display: inline-block; border: 1px solid currentColor; border-radius: 3px; padding: 0 0.4rem;
+    font-size: 0.75rem; margin-right: 0.35rem; white-space: nowrap; }
+
+  button, .button { border: 1px solid var(--color-faded); border-radius: 4px; padding: 0.4rem 0.9rem;
+    background: transparent; color: var(--color-ink); cursor: pointer; font: inherit; }
+  button:hover:not(:disabled) { background: var(--color-leaf); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.primary { background: var(--color-ink); color: var(--color-cloth); border-color: var(--color-ink); }
+  button.primary:hover:not(:disabled) { background: #fff; }
+  button.sort { border: 0; padding: 0; font-weight: 600; color: var(--color-faded); }
+
+  input, textarea, select { background: var(--color-leaf); color: var(--color-ink); border: 1px solid var(--color-rule);
+    border-radius: 4px; padding: 0.45rem 0.6rem; font: inherit; }
+  textarea { width: 100%; min-height: 5rem; field-sizing: content; }
+  textarea:user-invalid, input:user-invalid { border-color: var(--color-threat); }
+  label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  caption { text-align: left; color: var(--color-faded); padding-bottom: 0.4rem; }
+  th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.9rem 0.45rem 0; border-bottom: 1px solid var(--color-rule); }
+  th { color: var(--color-faded); font-weight: 600; white-space: nowrap; }
+
+  dl.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.75rem 1.5rem; }
+  dl.facts dt { color: var(--color-faded); }
+  dl.facts dd { overflow-wrap: anywhere; }
+
+  pre { background: var(--color-leaf); border-radius: 4px; padding: 0.75rem; overflow: auto; max-height: 22rem;
+    font-family: var(--font-mono); font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  summary { cursor: pointer; color: var(--color-faded); }
+
+  dialog { background: var(--color-leaf); color: var(--color-ink); border: 1px solid var(--color-faded);
+    border-radius: 6px; padding: 1.25rem; margin: auto; max-width: min(32rem, 92vw); }
+  dialog::backdrop { background: rgb(0 0 0 / 0.65); }
+
+  .notice { border-left: 3px solid var(--color-wait); background: var(--color-leaf); padding: 0.6rem 0.9rem; }
+  .notice.bad { border-color: var(--color-threat); }
+  .notice.good { border-color: var(--color-clear); }
+
+  /* The chain: each entry hangs on a spine, and the join above it shows whether the link holds. */
+  ol.chain { list-style: none; padding: 0; }
+  ol.chain > li { position: relative; padding: 0 0 1.5rem 2.25rem; }
+  ol.chain > li::before { content: ""; position: absolute; left: 0.6rem; top: 0; bottom: 0; width: 2px;
+    background: var(--color-clear); }
+  ol.chain > li.broken::before { background: repeating-linear-gradient(var(--color-threat) 0 6px, transparent 6px 11px); }
+  ol.chain > li:last-child::before { bottom: auto; height: 0.9rem; }
+  ol.chain > li > .node { position: absolute; left: 0.15rem; top: 0.25rem; width: 1rem; height: 1rem;
+    border-radius: 50%; border: 2px solid var(--color-clear); background: var(--color-cloth); }
+  ol.chain > li.broken > .node { border-color: var(--color-threat); background: var(--color-threat); }
+}
