@@ -1,6 +1,6 @@
 # Traceability matrix
 
-Requirement → specification → implementation → test → evidence. Module paths are under `backend/app/` unless they start with `frontend/`, `eval/` or `scripts/`. Test paths are under `backend/tests/`. Evidence IDs (E1–E9) are defined in [TEST_EVIDENCE](TEST_EVIDENCE.md).
+Requirement → specification → implementation → test → evidence. Module paths are under `backend/app/` unless they start with `frontend/`, `eval/` or `scripts/`. Test paths are under `backend/tests/`. Evidence IDs are defined in [TEST_EVIDENCE](TEST_EVIDENCE.md): E1–E9 before the 2026-12-27 remediation, E10 onwards after it.
 
 **State:** `Met` = tested and passing · `Partly` = see note · `Not met` · `Blocked`.
 
@@ -59,6 +59,21 @@ Requirement → specification → implementation → test → evidence. Module p
 | SEC-012 | api/auth.py | ::test_each_token_is_rate_limited, ::test_token_guessing_is_throttled | E1 | Met (per process) |
 | SEC-013 | agents/enrichment.py, services/ioc.py | test_workflow.py::test_internal_addresses_are_never_sent_to_providers | E1 | Met |
 
+## Closure safety, added by the 2026-12-27 remediation
+
+| ID | Requirement | Implementation | Tests | Evidence | State |
+|---|---|---|---|---|---|
+| CL-01 | Three-state content assessment; only verified content is `clean` | security/content.py | unit/test_content_assessment.py | E12 | Met |
+| CL-02 | Unknown, failed, unavailable or suspected assessments never close | agents/policy_gate.py (PG-04, PG-13) | unit/test_policy_gate.py; test_workflow.py::test_an_unusable_review_is_an_unknown_assessment | E12 | Met |
+| CL-03 | No benchmark injection sample closes, even with both models fooled | the above | security/test_adversarial.py (all five samples, plus placements and routine-value controls) | E11, E12 | Met |
+| CL-04 | A missing gate input never permits closure | agents/policy_gate.py | test_policy_gate.py::test_a_missing_input_never_permits_closure, ::test_a_missing_model_field_never_permits_closure | E12 | Met |
+| CL-05 | No closure without a policy decision or analyst override | alembic 0003 | security/test_closure_paths.py::test_the_database_refuses_a_closure_without_a_record | E12 | Met (not against a database administrator) |
+| CL-06 | Unauthorised override changes nothing | api/auth.py, routes.py | ::test_an_unauthorised_override_changes_nothing | E12 | Met |
+| CL-07 | Concurrent decisions record exactly one | cases/approvals.py | ::test_concurrent_decisions_record_exactly_one | E12 | Met |
+| CL-08 | Insufficient confidence, missing evidence, skeptic challenge, degraded source block closure | agents/policy_gate.py | test_workflow.py::test_insufficient_confidence_blocks_closure, ::test_an_indicator_nobody_has_evidence_on_blocks_closure, ::test_skeptic_challenge_blocks_closure, ::test_degraded_critical_source_blocks_closure | E12 | Met |
+| CL-09 | Alerts that differ are not merged | services/ingestion.py | test_ingestion.py::test_alerts_that_differ_beyond_the_title_cut_are_not_merged | E12 | Met |
+| CL-10 | Replay does not judge an old decision by new rules | cases/replay.py | test_api.py::test_replay_does_not_judge_an_older_policy_by_the_current_one | E12 | Met (test written before the code, not seen failing) |
+
 ## Mandatory scenarios
 
 | ID | Scenario | Test | State |
@@ -100,7 +115,7 @@ Requirement → specification → implementation → test → evidence. Module p
 | AC-03 | E1 | Met |
 | AC-04 | E1 | Met |
 | AC-05 | E1 | Met |
-| AC-06 | E4 | **Not met with the simulated model**; see E4 for the local-model run |
+| AC-06 | E4, E11, E12, E13 | Met since `2ee3231` for approved rules (E12). **Was not met before**: BM-24 closed (E4, E11) |
 | AC-07 | E1 | Met |
 | AC-08 | E1 | Met |
 | AC-09 | E1 | Met |

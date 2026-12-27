@@ -1,6 +1,6 @@
 # SentinelLedger
 
-Alert triage for a security team that can show its work. Alerts come in, are enriched with threat intelligence under strict quota control, are judged by two model stages, and are closed automatically **only** when a deterministic policy gate (ordinary code, not a model) passes every one of twelve checks. Everything else waits for a person. Each step is written to a per-case SHA-256 hash chain that can be verified and replayed.
+Alert triage for a security team that can show its work. Alerts come in, are enriched with threat intelligence under strict quota control, are judged by two model stages, and are closed automatically **only** when a deterministic policy gate (ordinary code, not a model) passes every one of thirteen checks. Everything else waits for a person. Each step is written to a per-case SHA-256 hash chain that can be verified and replayed.
 
 Containment is **dry-run only**. Nothing in this repository executes an action against any system.
 
@@ -11,7 +11,7 @@ Containment is **dry-run only**. Nothing in this repository executes an action a
 | Backend, ledger, quota broker, policy gate, approvals, dashboard | Implemented, tested against PostgreSQL 17 |
 | `docker compose up --build` | **Not verified.** The development machine cannot run Docker. The compose file passes `docker compose config`; the images have never been built |
 | Live providers | NVD, CISA KEV and a local Ollama model verified. AbuseIPDB, VulnCheck, VirusTotal and Claude are **not verified** (no credentials) |
-| Benchmark with the simulated model | One of five injection cases was auto-closed. See [known limitations](docs/KNOWN_LIMITATIONS.md) |
+| Benchmark with the simulated model | No injection case closes. One of five did before the closure rule was changed ([ADR-006](docs/adr/ADR-006-verified-clean-before-closure.md)); see [known limitations](docs/KNOWN_LIMITATIONS.md) |
 
 Evidence for each claim is in [TEST_EVIDENCE](docs/TEST_EVIDENCE.md).
 
@@ -22,6 +22,19 @@ alert -> validate, normalise, deduplicate -> triage (code) -> enrichment (code, 
       -> investigator (model) -> skeptic (model) -> policy gate (code) -> closed, or approval queue
                               every step appended to the case's hash chain
 ```
+
+## What may close automatically
+
+Nothing, until you approve it. A rule is approved by listing, in the file named by `AUTOCLOSE_PROFILES`, every field it sends and the values each field may hold ([example](eval/autoclose_profiles.json), [ADR-006](docs/adr/ADR-006-verified-clean-before-closure.md)):
+
+```json
+{"profiles": [{"source": "generic", "rule_id": "bk-100", "fields": {
+  "title": {"one_of": ["Nightly backup job finished"]}, "severity": {"one_of": ["low"]},
+  "rule_id": {"one_of": ["bk-100"]}, "host": {"one_of": ["db-01"]}, "user": {"one_of": ["svc"]},
+  "fields.exit_code": "integer", "fields.duration_s": "integer"}}]}
+```
+
+An alert with one extra field, one other value, or text where a number belongs goes to a person, whatever the models say. The case page shows which field did not match. Prefer `one_of`; a loose `pattern` lets text through. The demo setup approves the synthetic demo rules only.
 
 Models get no tools, no credentials and no database access. A model can make the outcome stricter, never looser. With no model or provider configured the system still runs: it marks what is missing and sends cases to a person.
 
@@ -84,7 +97,7 @@ Run `python scripts/make_env.py` without `--demo`, then edit the file. [`.env.ex
 | CISA KEV | none | Public feed |
 | VirusTotal | `VIRUSTOTAL_API_KEY` and `VIRUSTOTAL_TERMS_ACKNOWLEDGED=true` | The public API may not be used commercially or in workflows that contribute no new files. Off by default |
 | Claude | `LLM_PROVIDER=anthropic` | See below |
-| Ollama, vLLM, Groq | `LLM_PROVIDER=openai_compatible`, `LLM_BASE_URL`, `INVESTIGATOR_MODEL` | From a container, the host is `host.docker.internal` |
+| Ollama, vLLM, Groq | `LLM_PROVIDER=openai_compatible`, `LLM_BASE_URL`, `INVESTIGATOR_MODEL` | From a container, the host is `host.docker.internal`. For a 7B model on CPU, set `LLM_TIMEOUT_SECONDS=300` |
 
 For Claude, a container needs `ANTHROPIC_API_KEY` in `.env`. When running without Docker you can instead sign in once:
 

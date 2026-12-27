@@ -2,7 +2,7 @@
 
 Last updated 2026-12-27. Evidence IDs refer to [TEST_EVIDENCE](TEST_EVIDENCE.md).
 
-**Overall:** the application is built and tested outside containers. It is **not** fully accepted: AC-06 is not met with the simulated model, AC-11 is blocked, and four live integrations are unverified. See [KNOWN_LIMITATIONS](KNOWN_LIMITATIONS.md).
+**Overall:** the application is built and tested outside containers. It is **not** fully accepted: AC-11 is blocked and four live integrations are unverified. AC-06, not met at first delivery, is met since `2ee3231` for approved rules. See [KNOWN_LIMITATIONS](KNOWN_LIMITATIONS.md).
 
 | Phase | Deliverable | State |
 |---|---|---|
@@ -15,7 +15,7 @@ Last updated 2026-12-27. Evidence IDs refer to [TEST_EVIDENCE](TEST_EVIDENCE.md)
 | 6 | Agents and policy gate | Done |
 | 7 | Approvals | Done |
 | 8 | Dashboard | Done |
-| 9 | Evaluation | Done; AC-06 not met with the simulated model |
+| 9 | Evaluation | Done; AC-06 met after the remediation (was not met at first delivery) |
 | 10 | Deployment | **Partly: containers never built or run** |
 | 11 | Security audit | Done as a self-review, **not independent** |
 | 12 | Final acceptance | Done for everything runnable here |
@@ -82,7 +82,7 @@ Last updated 2026-12-27. Evidence IDs refer to [TEST_EVIDENCE](TEST_EVIDENCE.md)
 - **Files:** `eval/`, `backend/app/services/benchmark.py`.
 - **Requirements:** FR-021. TEST-027.
 - **Results:** E4.
-- **Defect open:** BM-24 closes automatically with the simulated model (AC-06).
+- **Defect, open at first delivery and closed by `2ee3231`:** BM-24 closed automatically with the simulated model (AC-06).
 
 ## Phase 10 · Deployment
 
@@ -114,6 +114,22 @@ No finding from the dependency or static scans (E9).
 Criteria and their state are in the [traceability matrix](TRACEABILITY_MATRIX.md).
 
 **Next, in order:** run the compose stack on a machine that can; add provider and model keys and run each live integration; decide what to do about AC-06; get an independent security review.
+
+## Release acceptance and remediation · 2026-12-27
+
+| Priority | State | Evidence |
+|---|---|---|
+| 1 Prompt-injection false closure | Fixed: closure now needs verified content (ADR-006) | E11, E12 |
+| 2 BM-24 | Same defect as priority 1; fixed with it | E11 |
+| 3 Policy gate audit | Done: two writers of `CLOSED_BENIGN` (policy stage, analyst decision), now also enforced by the database | E12, traceability CL-01–10 |
+| 4 Local model validation | Done: contracts valid in 30 of 30 cases, 0 of 5 injection cases closed, 9 of 10 routine cases still sent to a person | E13 |
+| 5 Reproducibility | Git history, revision and versions recorded | E10 |
+| 6 Deployment | Docker and Linux **blocked** on this machine | E14 |
+| 7 Final acceptance tests | Run on `2ee3231` from a clean clone | E12 |
+
+Also found and fixed during the audit: alerts differing only past the 300-character title cut were merged; titles of other alerts were passed to the models.
+
+The reviewer was the author of the code. An independent security review is still required.
 
 ## Differences from the proposed repository layout
 

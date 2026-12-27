@@ -28,7 +28,7 @@ flowchart LR
 ## Threats
 | ID | Threat | Control | Residual risk |
 |---|---|---|---|
-| T-01 | Prompt injection in an alert field closes the alert | Deterministic detector, skeptic, PG-05..PG-12 independent of the model | A novel injection on a low-severity alert with clean evidence and complete telemetry could still close if both models agree |
+| T-01 | Prompt injection in an alert field closes the alert | Closure needs a `clean` content assessment against an operator-approved rule profile (PG-04), independent of any model; detector; reviewer must also answer `clean` (PG-13) | A value allowed by a loose `pattern` can carry text; a compromised source sending exactly approved values looks routine |
 | T-02 | Model invents evidence | Evidence-ID validation; rationale is never used by policy | Rationale text can still be wrong |
 | T-03 | Forged alerts flood the queue or burn quota | Token auth, per-token rate limit, size limit, cache, quota limits | A stolen ingest token can exhaust daily quota, which degrades to human review |
 | T-04 | Attacker repeats alerts so a later real one is merged away | Merge only into open cases within 10 minutes with an identical fingerprint; merged alerts stay listed | Same-fingerprint variants in the window share one investigation |

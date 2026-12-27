@@ -40,6 +40,6 @@ The chain detects edits, removals, reordering and truncation by anyone who canno
 ## Replay and re-evaluation
 | Mode | Uses | Contacts providers/models |
 |---|---|---|
-| Historical replay | stored ledger outputs; re-runs the policy function on stored inputs and reports whether it agrees | no |
+| Historical replay | stored ledger outputs; re-runs the policy function on stored inputs and reports whether it agrees. A decision made under another policy version is not re-run | no |
 | New investigation | a new alert | yes |
 | Re-evaluation | not implemented in this release | - |

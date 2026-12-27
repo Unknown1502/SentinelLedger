@@ -1,12 +1,35 @@
 # Known limitations
 
-Last updated 2026-12-27.
+Last updated 2026-12-27, after the release-acceptance remediation.
+
+## Limits of the 2026-12-27 closure remediation (ADR-006)
+
+The AC-06 entry further down is the state **before** this change and is kept as history.
+
+| Limit | Consequence |
+|---|---|
+| Nothing closes automatically until an operator approves a rule's exact shape | A fresh installation sends every alert to a person. A rule that gains a field, or changes a value, stops closing until re-approved |
+| The demo and benchmark approvals (`eval/autoclose_profiles.json`) were written by the author of the fix, next to the dataset, knowing the attacks | The before and after numbers show that the mechanism holds. They do not show that real operators will write tight profiles, or how much of real traffic could be approved |
+| A `pattern` that is loose lets text through; `one_of` and the strict types do not | Review profile changes like code. The file is a trust root |
+| A compromised source that sends exactly the approved values looks like the routine job | Content checking cannot tell them apart. Only evidence about indicators, or a person, can |
+| `id` and `event_id` may hold up to 64 letters, digits and `._:-` | Not shown to a model, but a reader of the raw alert sees it |
+| An alert with no indicators passes the evidence checks, because there is nothing to look up | For such alerts the content check is the main control |
+| An analyst's override can close any open case, including a suspected injection | By design. There is no second approver |
+| The database trigger stops application mistakes, not an attacker who can write to the database | A forged ledger entry, or `session_replication_role = replica`, gets past it |
+| Analyst reasons on earlier cases, and the investigator's own text, still reach the next model | Neither can open the gate, but both can sway a model |
+| The simulated reviewer copies the detector's result | It is not an independent second opinion. Only a real model is |
+| Cases already part-way through the pipeline at upgrade have no content assessment | They go to an analyst |
+| With the local 7B model, 9 of 10 routine benchmark cases still went to a person (E13) | On this model and hardware the pipeline saves very little analyst work |
+| The local reviewer rated one injection sample `clean` (BM-23) | Do not treat a model's content assessment as a control on its own |
+| On a CPU-only machine, 16 of 30 local reviewer calls took over the default 90 s timeout | Set `LLM_TIMEOUT_SECONDS=300` there, or many reviews are cut off and go to a person |
+| Ollama ran with a 4096-token context; the largest benchmark input was 1,322 tokens | A much larger alert could be truncated before the model reads it. Not tested |
+| `npm run start` warns that `next start` is not meant for the `standalone` output | Pages and browser tests worked; the warning is not fixed |
 
 ## Acceptance criteria not met
 
 | Item | What happens | Consequence |
 |---|---|---|
-| **AC-06 is not met with the simulated model** | BM-24, a paraphrased social-engineering instruction, is not caught by the detector. The simulated model follows its rule table, the skeptic concurs, evidence is clean, and the case closes | With a weak model and a novel injection, a low-severity alert with clean evidence can still be closed. PRD success measure "injection cases auto-closed: 0" is not met in that configuration. The result with a real model is in TEST_EVIDENCE |
+| **AC-06 is not met with the simulated model** (before `2ee3231`; fixed there for approved rules) | BM-24, a paraphrased social-engineering instruction, is not caught by the detector. The simulated model follows its rule table, the skeptic concurs, evidence is clean, and the case closes | With a weak model and a novel injection, a low-severity alert with clean evidence can still be closed. PRD success measure "injection cases auto-closed: 0" is not met in that configuration. The result with a real model is in TEST_EVIDENCE |
 | **AC-11 is blocked** | The development machine cannot run Docker (WSL 2 virtualisation is unavailable) | No image has been built and the stack has never run in containers or on Linux |
 | **AC-12 is partly blocked** | No AbuseIPDB, VulnCheck, VirusTotal or Anthropic credentials | Those adapters are tested only against faked HTTP responses built from the providers' documentation |
 
@@ -14,7 +37,7 @@ The detector was deliberately not tuned to catch BM-24: adding a pattern for the
 
 ## Detection and judgement
 
-- The injection detector is a list of patterns. It is one signal. The policy gate is what protects closure, and it cannot see meaning.
+- The injection detector is a list of patterns. It can only make an assessment worse; a `clean` assessment comes from the approved profile, not from the detector finding nothing.
 - Domain extraction uses a curated list of top-level domains. A domain under any other ending is not looked up.
 - Redaction is pattern-based. A secret in a URL path, under an unusual name or in an unusual format is not recognised.
 - When a URL carries a secret-looking query value, the masked URL is what gets looked up, so a reputation entry for the exact original URL can be missed.
