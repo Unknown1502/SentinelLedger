@@ -30,6 +30,13 @@ export default function CasePage() {
                 {c.degraded && <Tag>degraded</Tag>}
                 <Link href={`/cases/${c.id}/ledger`}>Ledger and replay</Link>
               </p>
+              {c.record_mismatches.length > 0 && (
+                <p className="notice bad mt-3" role="alert">
+                  Do not rely on this page. What is stored for this case no longer matches its ledger:{" "}
+                  {c.record_mismatches.join(", ")}. The <Link href={`/cases/${c.id}/ledger`}>ledger</Link> shows what
+                  was recorded.
+                </p>
+              )}
               {c.last_error && <p className="notice bad mt-3">Last attempt failed: {c.last_error}. Attempts: {c.attempts}.</p>}
             </header>
 

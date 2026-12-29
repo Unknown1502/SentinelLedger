@@ -7,7 +7,7 @@ import { useApi } from "@/lib/api";
 import type { ApprovalItem, Me } from "@/lib/types";
 
 export default function Approvals() {
-  const queue = useApi<{ items: ApprovalItem[] }>("approvals", 10_000);
+  const queue = useApi<{ items: ApprovalItem[]; total: number }>("approvals", 10_000);
   const me = useApi<Me>("me");
   const canDecide = me.data?.role === "analyst" || me.data?.role === "admin";
 
@@ -16,8 +16,13 @@ export default function Approvals() {
       <h1>Approval queue</h1>
       <p className="muted mt-2">Highest severity first. Open a case to read its evidence before deciding.</p>
       <Gate {...queue}>
-        {({ items }) => items.length === 0 ? <div className="mt-6"><Empty>Nothing is waiting for a decision.</Empty></div> : (
+        {({ items, total }) => items.length === 0 ? <div className="mt-6"><Empty>Nothing is waiting for a decision.</Empty></div> : (
           <>
+            {total > items.length && (
+              <p className="mt-4" role="status">
+                Showing {items.length} of {total} waiting cases. The others appear here as these are decided.
+              </p>
+            )}
             {items.map((item) => (
               <article key={item.case_id} className="section">
                 <h2><Link href={`/cases/${item.case_id}`}>{item.title}</Link></h2>

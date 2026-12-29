@@ -3,6 +3,7 @@ import uuid
 
 from sqlalchemy import func, select, text
 
+from app.cases import queries
 from app.db.models import AnalystFeedback, ApprovalRequest, ProviderRequestLog
 from tests.samples import generic, wazuh
 
@@ -58,7 +59,8 @@ async def test_detail_ledger_and_verification(api):
     assert len(entries) == 6
     check = (await api.get(f"{API}/cases/{case_id}/verify-chain", headers=api.auth("viewer"))).json()
     assert check == {"valid": True, "broken_at_sequence": None, "expected_hash": None, "actual_hash": None,
-                     "verified_entries": 6, "chain_head": entries[-1]["entry_hash"]}
+                     "verified_entries": 6, "chain_head": entries[-1]["entry_hash"],
+                     "records_match": True, "mismatches": []}
 
 
 async def test_unknown_case_is_404_everywhere(api):
@@ -121,6 +123,15 @@ async def test_escalated_cases_stay_in_the_queue_until_resolved(api, db):
     async with db() as s:
         rows = (await s.scalars(select(ApprovalRequest).order_by(ApprovalRequest.created_at))).all()
         assert [(r.state, r.decision) for r in rows] == [("DECIDED", "escalate"), ("DECIDED", "override_benign")]
+
+
+async def test_a_long_queue_says_how_many_cases_are_waiting(api, monkeypatch):
+    """Found by the 29 December acceptance run: 232 cases waiting, the dashboard said 200."""
+    monkeypatch.setattr(queries, "QUEUE_LIMIT", 2, raising=False)
+    for n in range(3):
+        await investigated(api, wazuh(id=f"q-{n}", agent={"id": "001", "name": f"web-{n}"}), "wazuh")
+    queue = (await api.get(f"{API}/approvals", headers=api.auth("viewer"))).json()
+    assert len(queue["items"]) == 2 and queue["total"] == 3
 
 
 async def test_a_queued_case_cannot_be_decided(api):

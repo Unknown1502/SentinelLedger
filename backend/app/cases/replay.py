@@ -1,11 +1,12 @@
 """Historical replay (FR-017): stored records only. No broker and no model is reachable from here."""
 from app.agents.policy_gate import POLICY_VERSION, evaluate
 from app.api.errors import ApiError
+from app.cases import consistency
 from app.ledger import service as ledger
 
 
 async def replay(session, case_id) -> dict:
-    verification = await ledger.verify(session, case_id)
+    verification = await consistency.check(session, case_id)
     if not verification["valid"]:
         raise ApiError(409, f"ledger verification failed at sequence {verification['broken_at_sequence']}; "
                             "replay of an altered record is refused")

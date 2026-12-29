@@ -4,7 +4,7 @@ import logging
 import uuid
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import and_, or_, select
+from sqlalchemy import and_, or_, select, update
 
 from app.agents.graph import Pipeline
 from app.db.models import Case
@@ -13,7 +13,10 @@ from app.ledger import service as ledger
 log = logging.getLogger("sentinel.worker")
 
 MAX_ATTEMPTS = 3
-LEASE = timedelta(minutes=15)  # longer than two model calls with retries
+# A working worker renews its lease, so the lease only has to outlast a few missed renewals. That is also how
+# long a case waits after its worker dies.
+LEASE = timedelta(seconds=90)
+RENEW_SECONDS = 20.0
 IDLE_SECONDS = 1.0
 AFTER_FAILURE_SECONDS = 5.0
 
@@ -59,6 +62,7 @@ class Worker:
             return None
         self.failed_last = False
         config = {"configurable": {"thread_id": str(case_id)}}
+        renewing = asyncio.create_task(self._keep_lease(case_id))
         try:
             snapshot = await self.graph.aget_state(config)
             await self.graph.ainvoke(None if snapshot.next else {"case_id": str(case_id)}, config)
@@ -66,7 +70,19 @@ class Worker:
             self.failed_last = True
             log.exception("investigation_failed", extra={"case_id": str(case_id)})
             await self._record_failure(case_id, type(exc).__name__)
+        finally:
+            renewing.cancel()
         return str(case_id)
+
+    async def _keep_lease(self, case_id: uuid.UUID) -> None:
+        while True:
+            await asyncio.sleep(RENEW_SECONDS)
+            try:
+                async with self.db() as s, s.begin():
+                    await s.execute(update(Case).where(Case.id == case_id, Case.status == "INVESTIGATING")
+                                    .values(lease_until=datetime.now(timezone.utc) + LEASE))
+            except Exception:  # database outage: keep trying while the investigation is still running
+                log.exception("lease_renewal_failed", extra={"case_id": str(case_id)})
 
     async def _record_failure(self, case_id: uuid.UUID, error: str) -> None:
         # Only the exception type is stored: messages can carry payload fragments or credentials.

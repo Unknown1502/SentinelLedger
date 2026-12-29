@@ -22,9 +22,9 @@ export async function signOut() {
 export function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const me = useApi<Me>("me");
-  const queue = useApi<{ items: ApprovalItem[] }>("approvals", 15_000);
+  const queue = useApi<{ items: ApprovalItem[]; total: number }>("approvals", 15_000);
   const health = useApi<ProviderHealth>("providers/health", 30_000);
-  const pending = queue.data?.items.length ?? 0;
+  const pending = queue.data?.total ?? 0;
   const simulated = [
     health.data?.mode === "sim" && "threat intelligence",
     health.data?.models.simulated && "model verdicts",
@@ -62,7 +62,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <main id="main" className="min-w-0 px-5 py-6 md:px-10">
         {simulated.length > 0 && (
           <p className="notice mb-6" role="note">
-            Simulation is on: {simulated.join(" and ")} come from fixed test rules, not from real services.
+            Simulation is on: {simulated.join(" and ")} {simulated.length === 1 && health.data?.mode === "sim" ? "comes" : "come"} from fixed test rules, not from real services.
           </p>
         )}
         {children}

@@ -41,6 +41,7 @@ export type CaseDetail = CaseSummary & {
   alerts: { id: string; source: string; merged: boolean; received_at: string; raw_payload?: unknown }[];
   approvals: { state: string; decision: string | null; actor: string | null; reason: string | null;
     result_status: string | null; decided_at: string | null }[];
+  record_mismatches: string[];
 };
 
 export type LedgerEntry = {
@@ -50,7 +51,7 @@ export type LedgerEntry = {
 };
 export type Verification = {
   valid: boolean; broken_at_sequence: number | null; expected_hash: string | null; actual_hash: string | null;
-  verified_entries: number; chain_head: string;
+  verified_entries: number; chain_head: string; records_match: boolean; mismatches: string[];
 };
 export type Replay = {
   verification: Verification; timeline: LedgerEntry[];

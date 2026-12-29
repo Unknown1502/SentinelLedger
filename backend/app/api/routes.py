@@ -9,7 +9,7 @@ from sqlalchemy import select
 
 from app.api.auth import Actor, read_access, require
 from app.api.errors import ApiError
-from app.cases import approvals, health, queries, replay
+from app.cases import approvals, consistency, health, queries, replay
 from app.db.models import CASE_STATUSES, BenchmarkRun, Case
 from app.ledger import service as ledger
 from app.security.limits import PayloadError, printable
@@ -52,6 +52,8 @@ class Verification(BaseModel):
     actual_hash: str | None
     verified_entries: int
     chain_head: str
+    records_match: bool  # do the case, alerts and decisions shown still agree with the ledger?
+    mismatches: list[str]
 
 
 def _state(request: Request):
@@ -94,9 +96,11 @@ async def list_cases(
 
 @router.get("/cases/{case_id}")
 async def get_case(case_id: uuid.UUID, request: Request, actor: Actor = Depends(read_access)):
-    async with _state(request).db() as s:
-        case = await _case(s, case_id)
-        return await queries.case_detail(s, case, include_raw=actor.role in ("analyst", "admin"))
+    async with _state(request).db() as s, s.begin():
+        await _case(s, case_id)
+        found = (await consistency.check(s, case_id))["mismatches"]
+        detail = await queries.case_detail(s, await _case(s, case_id), include_raw=actor.role in ("analyst", "admin"))
+        return {**detail, "record_mismatches": found}
 
 
 @router.get("/cases/{case_id}/ledger")
@@ -110,7 +114,7 @@ async def get_ledger(case_id: uuid.UUID, request: Request, actor: Actor = Depend
 async def verify_chain(case_id: uuid.UUID, request: Request, actor: Actor = Depends(read_access)):
     async with _state(request).db() as s, s.begin():
         await _case(s, case_id)
-        return await ledger.verify(s, case_id)
+        return await consistency.check(s, case_id)
 
 
 @router.get("/cases/{case_id}/replay")
@@ -130,7 +134,7 @@ async def approve(case_id: uuid.UUID, body: DecisionRequest, request: Request,
 @router.get("/approvals")
 async def approval_queue(request: Request, actor: Actor = Depends(read_access)):
     async with _state(request).db() as s:
-        return {"items": await queries.approval_queue(s)}
+        return await queries.approval_queue(s)
 
 
 @router.get("/stats")

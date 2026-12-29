@@ -46,18 +46,25 @@ async def case_detail(session, case: Case, *, include_raw: bool) -> dict:
     }
 
 
-async def approval_queue(session) -> list[dict]:
+QUEUE_LIMIT = 200
+
+
+async def approval_queue(session) -> dict:
+    """The first QUEUE_LIMIT waiting cases, and how many are waiting in all."""
+    waiting = (ApprovalRequest.state == "PENDING", Case.origin == "live")
+    total = await session.scalar(
+        select(func.count()).select_from(ApprovalRequest).join(Case, Case.id == ApprovalRequest.case_id).where(*waiting))
     rank = when({name: i for i, name in enumerate(SEVERITIES)}, value=Case.severity)
     rows = await session.execute(
         select(ApprovalRequest, Case).join(Case, Case.id == ApprovalRequest.case_id)
-        .where(ApprovalRequest.state == "PENDING", Case.origin == "live")
-        .order_by(rank.desc(), ApprovalRequest.created_at).limit(200))
-    return [{
+        .where(*waiting)
+        .order_by(rank.desc(), ApprovalRequest.created_at).limit(QUEUE_LIMIT))
+    return {"total": total, "items": [{
         "case_id": str(c.id), "title": c.title, "status": c.status, "severity": c.severity, "verdict": c.verdict,
         "risk_score": c.risk_score, "degraded": c.degraded, "injection_detected": c.injection_detected,
         "waiting_since": _ts(r.created_at), "containment": c.investigation.get("containment", []),
         "recommended_next_action": c.investigation.get("investigator", {}).get("recommended_next_action"),
-    } for r, c in rows]
+    } for r, c in rows]}
 
 
 async def stats(session) -> dict:

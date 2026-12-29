@@ -42,13 +42,20 @@ export default function LedgerPage() {
             </p>
           )}
         </Gate>
+        {chain.data && chain.data.valid && !chain.data.records_match && (
+          <p className="notice bad mt-3" role="alert">
+            The ledger verifies, but what is stored for this case no longer matches it:{" "}
+            {chain.data.mismatches.join(", ")}. Trust the entries below, not the case page.
+          </p>
+        )}
         <div className="mt-3 flex flex-wrap gap-2">
           <button type="button" onClick={verify}>Verify again</button>
           <button type="button" onClick={runReplay}>Replay this case</button>
         </div>
         <p className="muted mt-2">
-          Verification shows the stored entries agree with each other and with the recorded head. Someone with
-          full database access could rewrite both; comparing the head with a copy kept elsewhere detects that.
+          Verification shows the stored entries agree with each other and with the recorded head. It cannot show who
+          wrote them: someone with the application&apos;s database password could add entries, and someone with full
+          database access could rewrite the chain. Comparing the head with a copy kept elsewhere exposes this.
         </p>
       </div>
 
