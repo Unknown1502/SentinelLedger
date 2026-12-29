@@ -9,7 +9,7 @@ Containment is **dry-run only**. Nothing in this repository executes an action a
 | Area | State |
 |---|---|
 | Backend, ledger, quota broker, policy gate, approvals, dashboard | Implemented, tested against PostgreSQL 17 |
-| `docker compose up --build` | **Not verified.** The development machine cannot run Docker. The compose file passes `docker compose config`; the images have never been built. The `verify` workflow is what builds them |
+| `docker compose up --build` | Verified on Linux by the [`verify` workflow](https://github.com/Unknown1502/SentinelLedger/actions/runs/52599211069), in demo mode. Not run on the development machine, which cannot run Docker |
 | Hosted demonstration | Not deployed. Steps in [deploy/DEPLOY.md](deploy/DEPLOY.md) |
 | Live providers | NVD, CISA KEV and a local Ollama model verified. AbuseIPDB, VulnCheck, VirusTotal and Claude are **not verified** (no credentials) |
 | Benchmark with the simulated model | No injection case closes. One of five did before the closure rule was changed ([ADR-006](docs/adr/ADR-006-verified-clean-before-closure.md)); see [known limitations](docs/KNOWN_LIMITATIONS.md) |

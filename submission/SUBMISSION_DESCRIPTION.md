@@ -89,6 +89,7 @@ On Windows 11 with PostgreSQL 17. Commit identifiers in the published repository
 | Forced-benign models: injection samples closed | 0 of 5 |
 | Forced-benign models: manipulative sentences closed | 0 of 30 |
 | Routine control alerts still closed | 3 of 3 |
+| Linux and Docker: [GitHub CI run](https://github.com/Unknown1502/SentinelLedger/actions/runs/52599211069) | 310 tests, Compose stack end to end, 6 browser tests passed |
 | Workflow, restart and recovery checks on an existing PostgreSQL 17 server (on `f1e8406`) | 45 of 45 passed |
 | 150 alerts at once through two API processes (before the audit fixes) | 7 of 7 checks; each investigated once |
 
@@ -124,7 +125,7 @@ Details, including Docker and Linux status: [LIMITATIONS_AND_DISCLOSURES](LIMITA
 
 | Item | Value |
 |---|---|
-| Public repository | PENDING |
+| Public repository | https://github.com/Unknown1502/SentinelLedger |
 | Live demonstration | PENDING |
 | Walkthrough video | PENDING |
 | Team members | PENDING: list every member on Devpost (at most four) |

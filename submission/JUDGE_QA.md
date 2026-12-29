@@ -122,11 +122,11 @@ No. It drafts actions and records approval. No code acts on a firewall, host or 
 
 ### 28. What are the deployment limitations?
 
-Never run in Docker or on Linux. One API instance only, with the workers inside it. The compose file has no TLS; it runs the service as a restricted database role created by `deploy/provision_db.py`. See [LIMITATIONS_AND_DISCLOSURES](LIMITATIONS_AND_DISCLOSURES.md).
+The containers have run only in GitHub CI, on Linux in demo mode. One API instance only, with the workers inside it. The compose file has no TLS; it runs the service as a restricted database role created by `deploy/provision_db.py`. See [LIMITATIONS_AND_DISCLOSURES](LIMITATIONS_AND_DISCLOSURES.md).
 
 ### 29. What remains before production?
 
-1. Build and test the containers on Linux.
+1. Run the containers outside CI, with a real model and live sources.
 2. An independent security review.
 3. Live tests of every provider and the hosted model.
 4. TLS and a secret manager, and the restricted database role on every deployment.

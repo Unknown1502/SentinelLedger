@@ -374,3 +374,18 @@ None of this is Docker or Linux evidence: no image has been built.
 | Application routes without a role check | `/healthz`, `/readyz`, of 17; `/openapi.json` is also public |
 | `pytest -q`, scratch PostgreSQL 17 cluster | **310 passed, 4 skipped** |
 
+## E21 · First CI run on the published repository, 2026-12-30
+
+[`verify` run 52599211069](https://github.com/Unknown1502/SentinelLedger/actions/runs/52599211069) on published commit `730c62e` (source `981425d`), GitHub's `ubuntu-24.04` runner. Both jobs passed on the first run. Checked in the downloaded reports, not only the status.
+
+| Check | Result |
+|---|---|
+| Backend tests on Linux, PostgreSQL 17 service container | **310 passed, 4 skipped** (unit 114, integration 101, security 94, end to end 1) |
+| Forced-benign models | injection samples closed 0 of 5; manipulative sentences 0 of 30; routine controls 3 of 3 |
+| `docker compose up --build`, demo mode | `api`, `migrate` and `web` images built (linux/amd64); stack ready |
+| Database role the service uses | `sentinel_app`: not superuser, cannot create roles or databases or bypass row security; no update, delete or truncate on the ledger |
+| `smoke_test.py` over the network | `every check passed` |
+| API restart, then `smoke_test.py --verify-only` | four stored cases verify and replay |
+| Browser tests (Chromium) | 6 passed |
+
+**Not covered:** any hosted deployment, a real model or live provider in containers, Docker 29, independent review.

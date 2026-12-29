@@ -9,9 +9,9 @@ Never paste a password, token or key into a chat.
 - [x] Run `gh auth login` in your own terminal and sign in as the account that owns `Unknown1502/SentinelLedger`
 - [x] Choose a licence: Apache-2.0
 - [x] Approve publication. It makes the name and personal email address in the commit history public, permanently
-- [ ] If GitHub refuses the push because of email privacy protection, stop and decide; do not just switch it off
+- [x] Push accepted by GitHub on 30 December
 
-After the push: check that the `verify` workflow is green. A failure must be fixed before deploying.
+Done: the [`verify` run](https://github.com/Unknown1502/SentinelLedger/actions/runs/52599211069) passed.
 
 ## 2. Confirm eligibility (before anything is submitted)
 

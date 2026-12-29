@@ -176,7 +176,7 @@ flowchart LR
     p -->|"127.0.0.1:55432"| d[("PostgreSQL 17")]
 ```
 
-### Written but never run: Docker Compose
+### Run in CI: Docker Compose
 
 ```mermaid
 flowchart LR
@@ -186,7 +186,7 @@ flowchart LR
     m["migrate<br/>(runs once)"] --> db
 ```
 
-[docker-compose.yml](../docker-compose.yml) passes `docker compose config`. **No image has been built and nothing has run on Linux.** In this file the application connects as the database superuser, which should be changed before real use.
+[docker-compose.yml](../docker-compose.yml) was built and run on Linux, in demo mode, by the [`verify` workflow](https://github.com/Unknown1502/SentinelLedger/actions/runs/52599211069). The API connects as the restricted role `sentinel_app`; only the one-off `migrate` service uses the database owner. It provides no TLS.
 
 ### Prepared but not deployed: hosted demonstration
 

@@ -2,7 +2,7 @@
 
 A demo-mode deployment with **simulated intelligence and model verdicts** and synthetic alerts only. It is not a production setup.
 
-**Status: not yet deployed.** The steps were written from the source code and the platforms' documentation on 28 December 2026. The database provisioning and the end-to-end check were run on Windows against PostgreSQL 17; on 29 December provisioning was fixed for owners that are not superusers and rerun, including `--wipe-all-data`. Nothing here has run on Railway or Vercel. Plan limits below were checked against the platforms' pages on 29 December 2026.
+**Status: not yet deployed.** The steps were written from the source code and the platforms' documentation on 28 December 2026. The database provisioning and the end-to-end check were run on Windows against PostgreSQL 17; on 29 December provisioning was fixed for owners that are not superusers and rerun, including `--wipe-all-data`. The repository is published and its [`verify` run](https://github.com/Unknown1502/SentinelLedger/actions/runs/52599211069) passed on 30 December. Nothing here has run on Railway or Vercel. Plan limits below were checked against the platforms' pages on 29 December 2026.
 
 ```
 browser ──https──> Vercel: dashboard (frontend/)  ──https + bearer──> Railway: API + workers ──private──> Railway: PostgreSQL

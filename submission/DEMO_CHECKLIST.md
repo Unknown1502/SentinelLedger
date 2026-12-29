@@ -12,7 +12,7 @@ Commands are PowerShell from the repository root, with the presenter variables f
 | `deploy/smoke_test.py`, API running as the restricted database role | Every check passed, on two fresh databases |
 | Browser tests against the same kind of stack | 6 passed |
 
-Not rehearsed: the talk itself against a clock, the hosted deployment (none exists yet), a live provider or model, Docker, Linux. The one-time setup was last run on 2026-12-27.
+Not rehearsed: the talk itself against a clock, the hosted deployment (none exists yet), a live provider or model, Docker on a local machine. The one-time setup was last run on 2026-12-27.
 
 ## Environment (the day before)
 

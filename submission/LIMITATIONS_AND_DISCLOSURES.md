@@ -50,13 +50,11 @@ Measured on an Intel i5-1135G7 laptop, 19.7 GB RAM, no GPU used:
 
 The model is not a dependable injection detector: on one sample (BM-23) it rated the content `clean`. The safety result comes from the deterministic checks. The usefulness of this particular model and machine is low.
 
-## Docker: not verified
+## Docker and Linux: run in CI only
 
-The development machine cannot run Docker (WSL 2 is not supported on its configuration). `docker compose config` passes. **No image has been built and `docker compose up` has never run.** The [verify workflow](../.github/workflows/verify.yml) does both on GitHub's Linux machines; it has not run yet.
+The [`verify` workflow passed](https://github.com/Unknown1502/SentinelLedger/actions/runs/52599211069) on GitHub's `ubuntu-24.04` runner on 30 December 2026: the images were built, `docker compose up` started the stack in demo mode with the API as the restricted role, the end-to-end check and 6 browser tests passed, stored cases verified again after an API restart, and the backend tests passed on Linux (310 passed, 4 skipped).
 
-## Linux: not verified
-
-**Nothing has executed on Linux**, including the database migrations. The locked Python packages resolve to Linux wheels in a dry run, which is not the same as running.
+The development machine cannot run Docker (WSL 2 is not supported on its configuration). The containers have not been run anywhere else, or with a real model or a live provider.
 
 ## Benchmark
 

@@ -1,6 +1,6 @@
 # Final release report
 
-As of 29 December 2026. **Not ready to submit:** the source is not published, nothing is deployed and there is no video.
+As of 30 December 2026. **Not ready to submit:** the source is public and CI passes, but nothing is deployed and there is no video.
 
 Deadline: **31 December 2026, 10:15 EST (20:45 IST)**, confirmed on the [event page](https://zyrelyx-global-ai-hackathon.devpost.com/). Judging 1 to 8 January 2027.
 
@@ -13,10 +13,10 @@ States: **PASS** (run and passed), **FAIL** (run and failed), **BLOCKED** (needs
 | 1 | Eligibility confirmed | PENDING OWNER | Students only, of legal age, at most four, one entry each |
 | 2 | Licence selected | PASS | Apache-2.0, chosen by the owner on 30 December: [LICENSE](../LICENSE) |
 | 3 | GitHub authentication | PASS | `gh` signed in as the repository owner, with `repo` and `workflow` access (30 December) |
-| 4 | Public repository published | NOT TESTED | Approved by the owner on 30 December. The result of the push is recorded in a later commit |
-| 5 | GitHub CI passed | NOT TESTED | Runs on the first push |
-| 6 | Linux build passed | NOT TESTED | Same. Checked beforehand: both Python locks resolve for Linux, frontend import names match, the workflow lints clean |
-| 7 | Docker build and Compose smoke test passed | NOT TESTED | Same. API and dashboard images; there is no worker image |
+| 4 | Public repository published | PASS | https://github.com/Unknown1502/SentinelLedger, `main`; remote history read back after the push: 16 commits, one author, no co-author line |
+| 5 | GitHub CI passed | PASS | [Run 52599211069](https://github.com/Unknown1502/SentinelLedger/actions/runs/52599211069) on `730c62e`, first attempt (E21) |
+| 6 | Linux build passed | PASS | 310 tests passed, 4 skipped; dashboard built (E21) |
+| 7 | Docker build and Compose smoke test passed | PASS | API, migration and dashboard images; smoke test and 6 browser tests (E21). There is no worker image |
 | 8 | Cloud database deployed | BLOCKED | No Railway account connected |
 | 9 | Backend deployed | BLOCKED | Same |
 | 10 | Worker deployed | BLOCKED | Same. Workers run inside the API process |
@@ -54,8 +54,8 @@ Details: [TEST_EVIDENCE](../docs/TEST_EVIDENCE.md) E19 and E20.
 
 | What | URL |
 |---|---|
-| Public repository | PENDING (target above) |
-| CI run | NOT TESTED |
+| Public repository | https://github.com/Unknown1502/SentinelLedger |
+| CI run | https://github.com/Unknown1502/SentinelLedger/actions/runs/52599211069 (passed) |
 | Dashboard | NOT TESTED |
 | API health | NOT TESTED |
 | Video | PENDING |
@@ -65,7 +65,7 @@ Details: [TEST_EVIDENCE](../docs/TEST_EVIDENCE.md) E19 and E20.
 | Requirement on the event page | State |
 |---|---|
 | Working build in a live or inspectable environment | NOT TESTED hosted |
-| Source code or architecture documentation | Ready; publication pending |
+| Source code or architecture documentation | Published |
 | Technical walkthrough video | PENDING OWNER |
 | Architecture and setup summary | Ready: [ARCHITECTURE_PRESENTATION](ARCHITECTURE_PRESENTATION.md), [README](../README.md) |
 | Third-party disclosure (rules page) | Ready: [THIRD_PARTY_NOTICES](../THIRD_PARTY_NOTICES.md), [PROVENANCE](../PROVENANCE.md) |
@@ -103,8 +103,8 @@ Release checks:
 
 - [x] Dependency audits: no known vulnerabilities (28 December; dependencies unchanged since)
 - [x] Third-party components and licences disclosed
-- [ ] Publication copy rebuilt from the final commit, then secret scan and attribution audit, immediately before pushing
-- [ ] `verify` workflow green on GitHub
+- [x] Publication copy rebuilt, then secret scan and attribution audit, immediately before the first push
+- [x] `verify` workflow green on GitHub
 - [ ] Hosted deployment passes `smoke_test.py`
 - [ ] All links checked from a private browser window
 - [ ] Video link plays without signing in

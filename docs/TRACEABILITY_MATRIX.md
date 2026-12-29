@@ -120,5 +120,5 @@ Requirement → specification → implementation → test → evidence. Module p
 | AC-08 | E1 | Met |
 | AC-09 | E1 | Met |
 | AC-10 | E3 | Met |
-| AC-11 | E6 | **Blocked** |
+| AC-11 | E6 | **Met in CI** on 30 December (TEST_EVIDENCE E21); blocked on the development machine |
 | AC-12 | E2 | NVD, CISA KEV and local model verified; AbuseIPDB, VulnCheck, VirusTotal and Claude **blocked** |

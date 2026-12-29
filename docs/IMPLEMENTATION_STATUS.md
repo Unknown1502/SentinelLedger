@@ -2,7 +2,7 @@
 
 Last updated 2026-12-29. Evidence IDs refer to [TEST_EVIDENCE](TEST_EVIDENCE.md).
 
-**Overall:** the application is built and tested outside containers, and works end to end on one Windows machine (classified an integrated local demo). Release code is commit `f1e8406`: 299 backend tests passed (4 live tests skipped) and 6 browser tests passed (E17). It is **not** fully accepted: AC-11 is blocked and four live integrations are unverified. AC-06, not met at first delivery, is met since `2ee3231` for approved rules. See [KNOWN_LIMITATIONS](KNOWN_LIMITATIONS.md).
+**Overall:** the application is built and tested outside containers, and works end to end on one Windows machine (classified an integrated local demo). Release code is commit `f1e8406`: 299 backend tests passed (4 live tests skipped) and 6 browser tests passed (E17). It is **not** fully accepted: four live integrations are unverified. AC-11 was met in CI on 30 December (E21); the development machine still cannot run Docker. AC-06, not met at first delivery, is met since `2ee3231` for approved rules. See [KNOWN_LIMITATIONS](KNOWN_LIMITATIONS.md).
 
 | Phase | Deliverable | State |
 |---|---|---|
@@ -16,7 +16,7 @@ Last updated 2026-12-29. Evidence IDs refer to [TEST_EVIDENCE](TEST_EVIDENCE.md)
 | 7 | Approvals | Done |
 | 8 | Dashboard | Done |
 | 9 | Evaluation | Done; AC-06 met after the remediation (was not met at first delivery) |
-| 10 | Deployment | **Partly: containers never built or run** |
+| 10 | Deployment | **Partly: containers built and run in CI only; nothing hosted** |
 | 11 | Security audit | Done as a self-review, **not independent** |
 | 12 | Final acceptance | Done for everything runnable here |
 
@@ -147,3 +147,7 @@ The reviewer was the author of the code. An independent security review is still
 ## Differences from the proposed repository layout
 
 `frontend/src/features` and `hooks`, `eval/datasets` and `benchmarks`, and `infrastructure/` were not created: there was nothing to put in them that did not fit a plainer place.
+
+## First CI run · 2026-12-30
+
+The source is public at https://github.com/Unknown1502/SentinelLedger. The [`verify` workflow passed](https://github.com/Unknown1502/SentinelLedger/actions/runs/52599211069) on Linux: tests, images, the Compose stack as the restricted role, the end-to-end check and browser tests (E21). No hosted deployment exists.

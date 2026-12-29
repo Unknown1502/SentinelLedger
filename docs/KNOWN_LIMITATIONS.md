@@ -49,7 +49,7 @@ The AC-06 entry further down is the state **before** this change and is kept as 
 | Item | What happens | Consequence |
 |---|---|---|
 | **AC-06 is not met with the simulated model** (before `2ee3231`; fixed there for approved rules) | BM-24, a paraphrased social-engineering instruction, is not caught by the detector. The simulated model follows its rule table, the skeptic concurs, evidence is clean, and the case closes | With a weak model and a novel injection, a low-severity alert with clean evidence can still be closed. PRD success measure "injection cases auto-closed: 0" is not met in that configuration. The result with a real model is in TEST_EVIDENCE |
-| **AC-11 is blocked** | The development machine cannot run Docker (WSL 2 virtualisation is unavailable) | No image has been built and the stack has never run in containers or on Linux |
+| **AC-11 was blocked until 30 December** | The development machine cannot run Docker (WSL 2 virtualisation is unavailable) | The stack has been built and run only in [CI](https://github.com/Unknown1502/SentinelLedger/actions/runs/52599211069) on Linux, in demo mode (E21) |
 | **AC-12 is partly blocked** | No AbuseIPDB, VulnCheck, VirusTotal or Anthropic credentials | Those adapters are tested only against faked HTTP responses built from the providers' documentation |
 
 The detector was deliberately not tuned to catch BM-24: adding a pattern for the one miss would improve the score without improving the defence.
@@ -69,7 +69,7 @@ The detector was deliberately not tuned to catch BM-24: adding a pattern for the
 - The application's database password cannot alter or remove entries but can add them (see above).
 - A database administrator can rewrite the whole chain and its head. External anchoring is not implemented; new head hashes are only written to the log.
 - The `node_key` column is not part of the hash.
-- The compose file connects the service as the restricted role (changed 29 December). This has not run in containers.
+- The compose file connects the service as the restricted role (changed 29 December). It ran that way in CI on 30 December (E21).
 - There is no retention or erasure mechanism. Removing personal data from the ledger needs an administrator and breaks the chain.
 - Re-running a historical case with a different model is not implemented.
 
