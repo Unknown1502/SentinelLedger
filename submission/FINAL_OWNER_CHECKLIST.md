@@ -6,9 +6,9 @@ Never paste a password, token or key into a chat.
 
 ## 1. Publish (tonight or the morning of the 30th)
 
-- [ ] Run `gh auth login` in your own terminal and sign in as the account that owns `Unknown1502/SentinelLedger`
-- [ ] Choose a licence: Apache-2.0 (suggested, explicit patent grant), MIT, or none
-- [ ] Approve publication. It makes the name and personal email address in the commit history public, permanently
+- [x] Run `gh auth login` in your own terminal and sign in as the account that owns `Unknown1502/SentinelLedger`
+- [x] Choose a licence: Apache-2.0
+- [x] Approve publication. It makes the name and personal email address in the commit history public, permanently
 - [ ] If GitHub refuses the push because of email privacy protection, stop and decide; do not just switch it off
 
 After the push: check that the `verify` workflow is green. A failure must be fixed before deploying.

@@ -133,4 +133,4 @@ Details, including Docker and Linux status: [LIMITATIONS_AND_DISCLOSURES](LIMITA
 
 ## Credits
 
-Built with AI assistance (Claude Code). This product uses data from the NVD API but is not endorsed or certified by the NVD.
+Licensed under [Apache-2.0](../LICENSE). Built with AI assistance (Claude Code). This product uses data from the NVD API but is not endorsed or certified by the NVD.

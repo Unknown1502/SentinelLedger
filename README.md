@@ -175,3 +175,7 @@ The code and documents were written with AI assistance (Claude Code).
 ## Documents
 
 [Specifications 00–15 and decision records](docs/) · [implementation status](docs/IMPLEMENTATION_STATUS.md) · [traceability](docs/TRACEABILITY_MATRIX.md) · [test evidence](docs/TEST_EVIDENCE.md) · [known limitations](docs/KNOWN_LIMITATIONS.md)
+
+## License
+
+[Apache License 2.0](LICENSE). Dependencies keep their own licences, listed in [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md).

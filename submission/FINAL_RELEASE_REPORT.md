@@ -11,9 +11,9 @@ States: **PASS** (run and passed), **FAIL** (run and failed), **BLOCKED** (needs
 | # | Deliverable | State | Evidence or what is missing |
 |---|---|---|---|
 | 1 | Eligibility confirmed | PENDING OWNER | Students only, of legal age, at most four, one entry each |
-| 2 | Licence selected | PENDING OWNER | None in the repository. Apache-2.0 is suggested for its explicit patent grant |
-| 3 | GitHub authentication | PENDING OWNER | `gh` is not signed in (checked 29 December) |
-| 4 | Public repository published | PENDING OWNER | Needs explicit approval. Target `https://github.com/Unknown1502/SentinelLedger`, no branches yet (checked 29 December) |
+| 2 | Licence selected | PASS | Apache-2.0, chosen by the owner on 30 December: [LICENSE](../LICENSE) |
+| 3 | GitHub authentication | PASS | `gh` signed in as the repository owner, with `repo` and `workflow` access (30 December) |
+| 4 | Public repository published | NOT TESTED | Approved by the owner on 30 December. The result of the push is recorded in a later commit |
 | 5 | GitHub CI passed | NOT TESTED | Runs on the first push |
 | 6 | Linux build passed | NOT TESTED | Same. Checked beforehand: both Python locks resolve for Linux, frontend import names match, the workflow lints clean |
 | 7 | Docker build and Compose smoke test passed | NOT TESTED | Same. API and dashboard images; there is no worker image |
