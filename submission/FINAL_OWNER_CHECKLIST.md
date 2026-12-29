@@ -35,7 +35,7 @@ After the push: check that the `verify` workflow is green. A failure must be fix
 - [ ] Copy the text from [SUBMISSION_DESCRIPTION](SUBMISSION_DESCRIPTION.md), with the three links filled in
 - [ ] List every team member
 - [ ] Give judges the **viewer** token only, in the private testing instructions field if there is one
-- [ ] Upload the source ZIP built from the published commit
+- [ ] Upload the source ZIP built from the published commit, if the form asks for one
 - [ ] Keep the AI-assistance disclosure
 - [ ] Accept the rules yourself, submit, then open the submission page to confirm it shows as submitted
 

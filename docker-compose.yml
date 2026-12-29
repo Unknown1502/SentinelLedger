@@ -6,7 +6,7 @@ x-backend: &backend
   build:
     context: .
     dockerfile: backend/Dockerfile
-  image: sentinelledger-api
+  # No image name here: two services building one name can fail with "already exists".
   env_file: .env
   environment:
     # The restricted role: it cannot create or drop anything, or change or delete ledger entries.

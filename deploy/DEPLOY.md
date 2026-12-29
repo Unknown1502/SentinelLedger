@@ -19,6 +19,15 @@ The browser never calls the API directly, so no CORS origin has to be configured
 
 Sources: [Railway free plan and trial](https://docs.railway.com/pricing/free-plan), [Vercel Hobby](https://vercel.com/docs/plans/hobby).
 
+| Railway limit | Trial (30 days, $5) | Free plan afterwards |
+|---|---|---|
+| Memory and CPU per service | 1 GB, 2 vCPU | 0.5 GB, 1 vCPU |
+| Services | the two used here fit | one project, up to 3 |
+| Database volume | 0.5 GB | 0.5 GB |
+| Sleeps when idle | no | yes, after 5 to 10 minutes without outbound traffic |
+
+A sleeping service also stops the workers, so do not rely on the Free plan during judging. When the trial's $5 or 30 days run out, services stop. Source: [Railway plans](https://docs.railway.com/pricing/plans), checked 29 December 2026.
+
 ## 0. Before you start
 
 - The repository is published on GitHub and its `verify` workflow is green.
@@ -112,7 +121,7 @@ After any restart or redeploy, check that the stored cases still verify. This se
 
 Sources: [Railway free plan and trial](https://docs.railway.com/pricing/free-plan), [Render free](https://render.com/docs/free).
 
-The demonstration uses the **labelled simulator**, which needs no outbound network and no key. A hosted model is optional and **untested**: the existing `openai_compatible` adapter and schemas fit [Groq's strict structured outputs](https://console.groq.com/docs/structured-outputs) (for example `openai/gpt-oss-120b`), with `LLM_BASE_URL=https://api.groq.com/openai/v1` and the key set only in the platform's variables. It needs an account and key you create, its free [rate limits](https://console.groq.com/docs/rate-limits) are small, and alert content would leave your deployment. Test it locally before using it, and use synthetic alerts only.
+The demonstration uses the **labelled simulator**, which needs no outbound network and no key. A hosted model is optional and **untested**: the existing `openai_compatible` adapter and schemas fit [Groq's strict structured outputs](https://console.groq.com/docs/structured-outputs) (for example `openai/gpt-oss-120b`), with `LLM_BASE_URL=https://api.groq.com/openai/v1` and the key set only in the platform's variables. It needs an account and key you create. Its published base [rate limits](https://console.groq.com/docs/rate-limits) for that model are 10 requests a minute and 100 a day, about 50 alerts a day at two model calls each. Alert content would leave your deployment; Groq says it [does not retain it by default](https://console.groq.com/docs/your-data), may log it for up to 30 days for reliability and abuse checks, and offers a zero-retention setting. Test it locally before using it, and use synthetic alerts only.
 
 ## Putting the data back
 
@@ -128,7 +137,7 @@ Then restart the API service and run step 5. `APP_DB_PASSWORD` must be the same 
 
 - Give judges the **viewer** token only, in Devpost's private testing instructions if the form has them. Do not put any token in the repository, the video or a screenshot.
 - A viewer can read cases, verify and replay ledgers, and see providers and benchmark results. A viewer cannot send alerts, decide cases or start a benchmark, and does not see raw alert payloads (the sample alerts are public in [eval/](../eval/)).
-- Everyone using that token shares one limit of 240 requests a minute.
+- Everyone using that token shares one limit: 2400 requests a minute with the setting in step 3, 240 without it.
 - Never share the admin, analyst or ingest tokens. To revoke any token, change `SENTINEL_API_TOKENS` and redeploy.
 - There is no database access from outside except the owner connection. Remove the database's public TCP proxy when you are not using it.
 

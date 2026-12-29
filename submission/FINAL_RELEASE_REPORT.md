@@ -8,25 +8,26 @@ States: **PASS** (run and passed), **FAIL** (run and failed), **BLOCKED** (needs
 
 ## Dashboard
 
-| # | Item | State | Evidence or what is missing |
+| # | Deliverable | State | Evidence or what is missing |
 |---|---|---|---|
-| 1 | Source publication | PENDING OWNER | Needs approval and a GitHub sign-in. Target: `https://github.com/Unknown1502/SentinelLedger`, public and empty when checked on 29 December |
-| 2 | GitHub CI (`verify`) | NOT TESTED | Runs on the first push |
-| 3 | Linux execution | NOT TESTED | Same |
-| 4 | Docker build (API and dashboard images; there is no worker image) | NOT TESTED | Same |
-| 5 | Hosted PostgreSQL | BLOCKED | No Railway account connected |
-| 6 | Backend deployment | BLOCKED | Same |
-| 7 | Worker deployment | BLOCKED | Same. Workers run inside the API process |
-| 8 | Frontend deployment | BLOCKED | No Vercel account connected |
-| 9 | Live model | PASS locally, NOT TESTED hosted | Local `qwen2.5:7b-instruct` (E13, E17). The hosted demo uses the labelled simulator. Claude: BLOCKED, no key |
-| 10 | Live threat intelligence | PASS for NVD and CISA KEV | Verified locally on `f1e8406` (E17, E18); the provider adapters are unchanged since. AbuseIPDB, VulnCheck, VirusTotal: BLOCKED, no credentials |
-| 11 | Judge access | PASS locally, NOT TESTED hosted | A viewer cannot send alerts, decide, benchmark or see raw alerts |
-| 12 | Deployed end-to-end acceptance | NOT TESTED | [DEPLOYED_ACCEPTANCE_REPORT](../docs/DEPLOYED_ACCEPTANCE_REPORT.md) |
-| 13 | Video | PENDING OWNER | [VIDEO_RECORDING_GUIDE](VIDEO_RECORDING_GUIDE.md) |
-| 14 | Source ZIP | PASS locally | Every file is checked against the commit; an extracted copy of this code passed 308 tests and built the dashboard (29 December). Name and SHA-256 are kept beside the archive. Rebuild after any later commit |
-| 15 | Licence | PENDING OWNER | None in the repository. Apache-2.0 is suggested for its explicit patent grant |
-| 16 | Eligibility | PENDING OWNER | Students only, of legal age, at most four, one entry each |
-| 17 | Devpost submission | PENDING OWNER | Text drafted in [SUBMISSION_DESCRIPTION](SUBMISSION_DESCRIPTION.md). Nothing entered |
+| 1 | Eligibility confirmed | PENDING OWNER | Students only, of legal age, at most four, one entry each |
+| 2 | Licence selected | PENDING OWNER | None in the repository. Apache-2.0 is suggested for its explicit patent grant |
+| 3 | GitHub authentication | PENDING OWNER | `gh` is not signed in (checked 29 December) |
+| 4 | Public repository published | PENDING OWNER | Needs explicit approval. Target `https://github.com/Unknown1502/SentinelLedger`, no branches yet (checked 29 December) |
+| 5 | GitHub CI passed | NOT TESTED | Runs on the first push |
+| 6 | Linux build passed | NOT TESTED | Same. Checked beforehand: both Python locks resolve for Linux, frontend import names match, the workflow lints clean |
+| 7 | Docker build and Compose smoke test passed | NOT TESTED | Same. API and dashboard images; there is no worker image |
+| 8 | Cloud database deployed | BLOCKED | No Railway account connected |
+| 9 | Backend deployed | BLOCKED | Same |
+| 10 | Worker deployed | BLOCKED | Same. Workers run inside the API process |
+| 11 | Frontend deployed | BLOCKED | No Vercel account connected |
+| 12 | Live end-to-end workflow passed | NOT TESTED | [DEPLOYED_ACCEPTANCE_REPORT](../docs/DEPLOYED_ACCEPTANCE_REPORT.md) |
+| 13 | Public judge access verified | NOT TESTED | Locally, a viewer cannot send alerts, decide, benchmark or see raw alerts |
+| 14 | Final ZIP validated | NOT TESTED | This file is inside the archive, so the result for the built archive is recorded in the verification file beside it |
+| 15 | Video recorded and uploaded | PENDING OWNER | [VIDEO_RECORDING_GUIDE](VIDEO_RECORDING_GUIDE.md) |
+| 16 | Devpost submission completed | PENDING OWNER | Text drafted in [SUBMISSION_DESCRIPTION](SUBMISSION_DESCRIPTION.md). Nothing entered |
+
+Live model: the local `qwen2.5:7b-instruct` passed on this machine (E13, E17); the hosted demonstration will use the labelled simulator. Live intelligence: NVD and CISA KEV verified locally on `f1e8406` (E17, E18), adapters unchanged since; AbuseIPDB, VulnCheck, VirusTotal and Claude are BLOCKED for lack of credentials.
 
 ## Source
 
@@ -35,16 +36,19 @@ States: **PASS** (run and passed), **FAIL** (run and failed), **BLOCKED** (needs
 | `f1e8406` | Code that passed the local model, live source and database acceptance runs (E17, E18) |
 | `7ddee48`, `681b651`, `615317f` | Fixes after the audit (E19). `615317f` is the current code |
 
-Commits after `615317f` change documents only. Published commits have different identifiers; the table is in [PROVENANCE](../PROVENANCE.md).
+After `615317f`, no application code has changed: later commits change documents, the Compose image naming, the CI runner and their tests. Published commits have different identifiers; the table is in [PROVENANCE](../PROVENANCE.md).
 
-## Verification on `615317f` (29 December, Windows)
+## Verification (29 December, Windows)
 
 | Check | Result |
 |---|---|
-| Backend tests, on a scratch PostgreSQL 17 and on the existing 17.7 server's test database | 308 passed, 4 live tests skipped, on both |
-| CI stack job rehearsed without Docker, including restart and re-verification | 7 of 7 steps, 6 of 6 browser tests |
+| Backend tests on `615317f`, on a scratch PostgreSQL 17 and on the existing 17.7 server's test database | 308 passed, 4 live tests skipped, on both |
+| Backend tests with the two release checks added, scratch PostgreSQL 17 (E20) | 310 passed, 4 live tests skipped |
+| CI stack job rehearsed without Docker, including restart and re-verification (on `615317f`) | 7 of 7 steps, 6 of 6 browser tests |
+| Compose file after the image naming change | accepted by `docker compose config`; images never built |
+| Application routes reachable without a token | `/healthz` and `/readyz` only, of 17; `/openapi.json` is also public |
 
-Details: [TEST_EVIDENCE](../docs/TEST_EVIDENCE.md) E19.
+Details: [TEST_EVIDENCE](../docs/TEST_EVIDENCE.md) E19 and E20.
 
 ## URLs
 

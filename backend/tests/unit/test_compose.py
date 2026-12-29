@@ -26,3 +26,15 @@ def test_only_the_one_off_migration_uses_the_owner():
     assert migrate["command"] == ["python", "/srv/deploy/provision_db.py"]
     assert "${POSTGRES_PASSWORD" in migrate["environment"]["OWNER_DATABASE_URL"]
     assert services["api"]["depends_on"]["migrate"]["condition"] == "service_completed_successfully"
+
+
+def test_no_two_services_build_the_same_image_name():
+    """`up --build` builds them side by side; with Docker's containerd store the second fails "already exists"."""
+    names = [service["image"] for service in services.values() if "build" in service and "image" in service]
+    assert len(names) == len(set(names))
+
+
+def test_ci_runs_on_a_named_runner_release():
+    """`ubuntu-latest` moves to a new release, and a new Docker, without a commit here."""
+    jobs = yaml.safe_load((ROOT / ".github" / "workflows" / "verify.yml").read_text(encoding="utf-8"))["jobs"]
+    assert {job["runs-on"] for job in jobs.values()} == {"ubuntu-24.04"}

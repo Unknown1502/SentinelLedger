@@ -82,13 +82,15 @@ On Windows 11 with PostgreSQL 17. Commit identifiers in the published repository
 
 | Check | Result |
 |---|---|
-| Backend tests (`615317f`) | 308 passed; 4 live tests skipped and not rerun on this commit |
+| Backend tests (published code) | 310 passed; 4 live tests skipped and not rerun on it |
 | of which security tests | 94 passed |
 | Browser end-to-end tests | 6 passed |
 | Alert to approval to replay, with the local model and live NVD and CISA KEV (on `f1e8406`) | Completed; 21 of 21 checks |
 | Forced-benign models: injection samples closed | 0 of 5 |
 | Forced-benign models: manipulative sentences closed | 0 of 30 |
 | Routine control alerts still closed | 3 of 3 |
+| Workflow, restart and recovery checks on an existing PostgreSQL 17 server (on `f1e8406`) | 45 of 45 passed |
+| 150 alerts at once through two API processes (before the audit fixes) | 7 of 7 checks; each investigated once |
 
 Full benchmark with the real local model, on the earlier release `2ee3231`: no injection case closed, but 9 of 10 routine alerts went to a person; median 134.8 seconds per investigation, 95th percentile 651.1 seconds.
 

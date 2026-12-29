@@ -358,3 +358,19 @@ Code at `615317f`. Each fix had a test that was run and failed first (8 new test
 Fixed: Compose connects as the restricted role (F4); a deployment can refuse benchmark runs (F5); an unreachable database answers 503 (F6); providers sharing a quota report their own status (F7); `npm run start` uses the standalone server.
 
 **Not covered:** Docker, Linux, any hosted deployment, the live providers, independent review.
+
+## E20 · Checks before the first CI run, 2026-12-29
+
+None of this is Docker or Linux evidence: no image has been built.
+
+| Check | Result |
+|---|---|
+| Two Compose services built one image name, which can fail with "already exists" on Docker's containerd store ([a report of it](https://github.com/aruizrab/rusty-core/issues/548)) | Fixed: each is named after its service. The new test failed first |
+| `ubuntu-latest` now means Ubuntu 26.04 ([runner images](https://github.com/actions/runner-images)) | Both jobs pinned to `ubuntu-24.04`. The new test failed first |
+| `docker compose config` (Compose v5.5.0, no engine) | Accepted |
+| `actionlint` 1.7.12 on `verify.yml` | No findings |
+| `requirements.lock` and `requirements-dev.lock` resolved for Linux x86_64, Python 3.12, wheels only | 62 and 67 packages |
+| Local imports in `frontend/src` against exact file names | 35 checked, none differ |
+| Application routes without a role check | `/healthz`, `/readyz`, of 17; `/openapi.json` is also public |
+| `pytest -q`, scratch PostgreSQL 17 cluster | **310 passed, 4 skipped** |
+

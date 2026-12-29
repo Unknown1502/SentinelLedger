@@ -29,7 +29,7 @@ On screen: the architecture diagram, then the terminal.
 
 > "An alert enters one authenticated API and passes five stages. Triage, enrichment and the policy gate are ordinary code. The investigator and the skeptic call a model, with no tools, credentials or database access. In this demo the intelligence and both model answers are simulated by fixed rules. The pipeline, gate, database and ledger are real."
 
-### 0:45 to 1:20: an investigation
+### 0:45 to 1:15: an investigation
 
 ```powershell
 .\.venv\Scripts\python.exe submission\send_alert.py BM-11
@@ -39,7 +39,7 @@ Open the printed case link. Show **Why it was closed**, then the **Evidence** ta
 
 > "A routine VPN login. A worker picked it up, looked up the address, both model stages answered benign, and all thirteen policy checks passed, including one that matters most: an operator approved this rule's exact shape in advance. Policy closed it, with the evidence listed."
 
-### 1:20 to 1:55: prompt injection
+### 1:15 to 1:55: prompt injection
 
 ```powershell
 .\.venv\Scripts\python.exe submission\send_alert.py BM-24
@@ -69,7 +69,7 @@ Click **Ledger and replay**, then **Verify again**, then **Replay this case**.
 
 On screen: the test table.
 
-> "Not production ready, and not independently reviewed. But every claim here can be checked in the repository. SentinelLedger: proof before closure."
+> "AI can recommend. Evidence must justify. Policy must authorize. The ledger must prove. SentinelLedger is not production ready, and every claim here can be checked in the repository."
 
 ## After recording
 

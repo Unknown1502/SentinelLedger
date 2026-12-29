@@ -1,6 +1,6 @@
 # SentinelLedger: questions judges may ask
 
-Paths are relative to this folder. Benchmark and local-model figures are from commit `2ee3231`; the current code is `615317f`, with 308 backend and 6 browser tests passing and the forced-benign results unchanged ([TEST_EVIDENCE](../docs/TEST_EVIDENCE.md), E17).
+Paths are relative to this folder. Benchmark and local-model figures are from commit `2ee3231`; the application code is `615317f`, with 310 backend and 6 browser tests passing and the forced-benign results unchanged ([TEST_EVIDENCE](../docs/TEST_EVIDENCE.md), E17, E19, E20).
 
 ## Architecture
 
