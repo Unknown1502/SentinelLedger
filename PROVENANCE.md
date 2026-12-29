@@ -19,7 +19,23 @@ Commit identifiers therefore differ. Documents and reports quote the **original*
 The publication copy then adds one commit that fills in the table below. It has no original counterpart.
 
 <!-- mapping:start -->
-The mapping is filled in when the published copy is made.
+| Original commit | Published commit |
+|---|---|
+| `6fe5c0f` | `86a2226` |
+| `b2b0c88` | `771a307` |
+| `2ee3231` | `3b610ed` |
+| `c61a3e0` | `dca773c` |
+| `f1e8406` | `d56047a` |
+| `ea54e13` | `30b6e1c` |
+| `03b11d3` | `1024d9d` |
+| `ad091bd` | `3300680` |
+| `7ddee48` | `c10dd19` |
+| `681b651` | `324b280` |
+| `615317f` | `9c64f2c` |
+| `89f3c36` | `a6c968d` |
+| `7a3cd0f` | `558a29c` |
+| `1b7d5c6` | `10932ba` |
+| `981425d` | `50262da` |
 <!-- mapping:end -->
 
 ## Which revision was tested
