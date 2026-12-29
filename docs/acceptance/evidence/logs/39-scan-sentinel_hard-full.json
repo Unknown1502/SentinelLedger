@@ -1,0 +1,63 @@
+{
+ "database": "sentinel_hard",
+ "cases": 270,
+ "flagged": {
+  "9171f2a6-a457-43b5-8d65-6511f54fe75b": {
+   "chain_valid": false,
+   "mismatches": [
+    "ledger chain",
+    "case summary"
+   ]
+  },
+  "79bb1965-70ec-4057-997d-82ddb7e62c63": {
+   "chain_valid": false,
+   "mismatches": [
+    "ledger chain",
+    "verdict or risk",
+    "investigation record",
+    "status"
+   ]
+  },
+  "4cca9405-3382-427e-8e50-f8fd9fa73963": {
+   "chain_valid": false,
+   "mismatches": [
+    "ledger chain",
+    "stored records cannot be read"
+   ]
+  },
+  "b8363858-19bc-4a99-92dd-3ff1be357472": {
+   "chain_valid": true,
+   "mismatches": [
+    "original alert",
+    "verdict or risk",
+    "investigation record",
+    "status"
+   ]
+  },
+  "920d6977-8008-4a29-a8b1-26ce689860a5": {
+   "chain_valid": true,
+   "mismatches": [
+    "original alert"
+   ]
+  },
+  "61b85447-5562-459a-bc41-f34ead784928": {
+   "chain_valid": true,
+   "mismatches": [
+    "verdict or risk"
+   ]
+  },
+  "b346c09f-812c-468b-b662-bb608cd7dcb5": {
+   "chain_valid": true,
+   "mismatches": [
+    "investigation record"
+   ]
+  },
+  "80d9a25d-9cfa-4daf-93a2-939d991efe2a": {
+   "chain_valid": true,
+   "mismatches": [
+    "status"
+   ]
+  }
+ },
+ "flagged_equals_tampered": true
+}

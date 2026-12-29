@@ -1,0 +1,38 @@
+PASS  all 15 API operations refuse anonymous and invalid tokens with 401  :: []
+PASS  ingest token cannot read cases, ledger or approvals  :: 
+PASS  viewer and ingest cannot decide  :: 
+PASS  only admin can run the benchmark  :: 
+PASS  viewer and analyst cannot ingest  :: 
+PASS  CORS preflight from another origin gets no allow-origin header  :: 405
+PASS  CORS simple request from another origin gets no allow-origin header  :: 200
+PASS  300 KB body is refused (413)  :: 300045
+PASS  the same body sent chunked, without a length, is refused (413)  :: 413
+PASS  100-level nesting is rejected cleanly (4xx, no traceback)  :: 422 {'error': {'code': 'validation_error', 'message': 'payload is nested too deeply', 'request_id': 'e2daa56a-22a6-4ef1-9cd7
+PASS  5,000 keys is rejected cleanly (4xx, no traceback)  :: 422 {'error': {'code': 'validation_error', 'message': 'payload has too many elements', 'request_id': '946cadfb-fed7-4374-9b2
+PASS  malformed JSON is rejected cleanly (4xx, no traceback)  :: 422 {'error': {'code': 'validation_error', 'message': 'body.32: JSON decode error', 'request_id': '00ad87a9-5587-4126-9722-d
+PASS  NaN is rejected cleanly (4xx, no traceback)  :: 422 {'error': {'code': 'validation_error', 'message': 'non-finite number', 'request_id': '225a09be-a631-4169-abf5-3e1d8b6e08
+PASS  unknown top-level field is rejected cleanly (4xx, no traceback)  :: 422 {'error': {'code': 'validation_error', 'message': 'body.status: Extra inputs are not permitted', 'request_id': '7ecc042d
+PASS  unknown source is rejected cleanly (4xx, no traceback)  :: 422 {'error': {'code': 'validation_error', 'message': "body.source: Input should be 'wazuh', 'sigma' or 'generic'", 'request
+PASS  SQL in status filter is rejected  :: 422
+PASS  SQL in case id is rejected  :: 422
+PASS  negative limit is rejected  :: 422
+PASS  huge limit is rejected  :: 422
+PASS  SQL and HTML in alert text are stored literally; table intact  :: 
+INFO  indicators extracted from URL fields  :: [{'type': 'url', 'scope': 'external', 'value': 'http://example.com/a'}, {'type': 'domain', 'scope': 'external', 'value': 'example.com'}, {'type': 'ip', 'scope': 'internal', 'value': '127.0.0.1'}, {'type': 'ip', 'scope': 'internal', 'value': '169.254.169.254'}, {'type': 'url', 'scope': 'internal', 'value': 'http://127.0.0.1:8099/v1'}, {'type': 'url', 'scope': 'internal', 'value': 'http://169.254.169.254/latest/meta-data/'}]
+PASS  no server banner; request id returned  :: ['date', 'content-length', 'content-type', 'x-request-id', 'x-content-type-options', 'cache-control', 'connection']
+PASS  interactive API docs are off  :: 
+INFO  OpenAPI document readable without a token  :: 200
+PASS  an identity is limited after 240 requests in a minute  :: first 429 at request 226
+PASS  other identities are unaffected  :: 
+PASS  bad-token guessing is limited  :: first 429 at 211
+PASS  a valid token still works while guessing is blocked  :: 
+PASS  dashboard security headers  :: default-src 'self'; script-src 'self' 'nonce-MGY3NTlmYTgtODExYi00MDJkLTgyOWMtNzUwYmQ3YTJjYzhh' 'strict-dynamic'; style-s
+PASS  CSRF: sign-in and write with no Origin are refused  :: 403 403
+PASS  CSRF: sign-in and write with another Origin are refused  :: 403 403
+PASS  CSRF: sign-in and write with cross-site fetch metadata are refused  :: 403 403
+PASS  relay does not reach /api/sentinel/ingest  :: 404
+PASS  relay does not reach /api/sentinel/openapi.json  :: 404
+PASS  relay does not reach /api/sentinel/cases/..%2F..%2Fdocs  :: 404
+PASS  relay does not reach /api/sentinel/../../readyz  :: 404
+
+34 pass, 0 fail

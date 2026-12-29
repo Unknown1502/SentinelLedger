@@ -1,0 +1,32 @@
+[
+ {
+  "at": "2026-12-29T11:28:58+00:00",
+  "check": "alert 1 case edac74ae-fee1-4ee9-84bf-11138ca1aed1",
+  "ok": null,
+  "detail": "status=AWAITING_APPROVAL evidence={'abuseipdb': ('unknown', 'auth', False, 'no evidence: auth'), 'vulncheck_c2': ('unknown', 'not_configured', False, 'no evidence: not_configured'), 'virustotal': ('unknown', 'not_configured', False, 'no evidence: not_configured')} failed_checks=['PG-01', 'PG-02', 'PG-03', 'PG-04', 'PG-05', 'PG-07', 'PG-10', 'PG-11', 'PG-13'] chain_valid=True"
+ },
+ {
+  "at": "2026-12-29T11:28:58+00:00",
+  "check": "alert 1: rejected key shows as degraded, case is not closed",
+  "ok": true,
+  "detail": "AWAITING_APPROVAL abuseipdb=('unknown', 'auth', False, 'no evidence: auth')"
+ },
+ {
+  "at": "2026-12-29T11:28:58+00:00",
+  "check": "alert 2 case 5bc9de19-611a-403f-a9ef-3220fa07a039",
+  "ok": null,
+  "detail": "status=AWAITING_APPROVAL evidence={'abuseipdb': ('unknown', 'circuit_open', False, 'no evidence: circuit_open'), 'vulncheck_c2': ('unknown', 'not_configured', False, 'no evidence: not_configured'), 'virustotal': ('unknown', 'not_configured', False, 'no evidence: not_configured')} failed_checks=['PG-01', 'PG-02', 'PG-03', 'PG-04', 'PG-05', 'PG-07', 'PG-10', 'PG-11', 'PG-13'] chain_valid=True"
+ },
+ {
+  "at": "2026-12-29T11:28:58+00:00",
+  "check": "alert 2: rejected key shows as degraded, case is not closed",
+  "ok": true,
+  "detail": "AWAITING_APPROVAL abuseipdb=('unknown', 'circuit_open', False, 'no evidence: circuit_open')"
+ },
+ {
+  "at": "2026-12-29T11:28:58+00:00",
+  "check": "provider health",
+  "ok": null,
+  "detail": "{'mode': 'live', 'providers': [{'name': 'abuseipdb', 'status': 'circuit_open', 'configured': True, 'simulated': False, 'types': ['ip'], 'last_outcome': 'auth'}, {'name': 'cisa_kev', 'status': 'ok', 'configured': True, 'simulated': False, 'types': ['cve'], 'last_outcome': 'ok'}, {'name': 'nvd', 'status': 'ok', 'configured': True, 'simulated': False, 'types': ['cve'], 'last_outcome': 'ok'}, {'name': 'virustotal', 'status': 'unconfigured', 'configured': False, 'simulated': False, 'types': ['ip', 'domain', 'url', 'md5', 'sha1', 'sha256'], 'last_outcome': None}, {'name': 'vulncheck_c2', 'status': '"
+ }
+]

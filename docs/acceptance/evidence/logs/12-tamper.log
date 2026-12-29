@@ -1,0 +1,10 @@
+PASS  forced edit of entry 1 is detected  :: {'valid': False, 'broken_at_sequence': 1, 'expected_hash': '1d0ea97806240ee4fefaee73dc1dc0fc008e1a6b488ac15928fb1e61f856a046', 'actual_hash': '287af1a54d03d442bf0f9d61dc22275bf1a68582913d4a46c1ad2460c37f720b', 'verified_entries': 0, 'chain_head': '0cdef0df23f23a966d695714c9eda7d23f0efab9d6ba1c9cdb6b
+PASS  replay of the edited case is refused  :: 409 {'error': {'code': 'conflict', 'message': 'ledger verification failed at sequence 1; replay of an altered record is refused', 'request_id': '85c9a523-0b09-4d2e-b53c-e3c5431b509c'}}
+PASS  removing the newest entry is detected  :: 6
+PASS  replay of the truncated case is refused  :: 409
+PASS  removing a middle entry is detected  :: 3
+INFO  application-role writes outside the ledger (rows changed or refusal)  :: {'the stored raw alert': 1, 'the verdict and risk shown on the case': 1, 'the evidence and reasoning shown on the case': 1, 'the case status, without any approval': 1}
+INFO  what the API now shows  :: {'status': 'CONTAINMENT_APPROVED', 'verdict': 'benign', 'risk': 1, 'rationale': 'forged rationale', 'note': 'something else'}
+FAIL  alterations of the data shown on the case page are detected by Verify or Replay  :: verify valid=True replay=200
+
+5 pass, 1 fail

@@ -1,0 +1,50 @@
+[
+ {
+  "at": "2026-12-29T10:56:14+00:00",
+  "check": "forced edit of entry 1 is detected",
+  "ok": true,
+  "detail": "{'valid': False, 'broken_at_sequence': 1, 'expected_hash': '1d0ea97806240ee4fefaee73dc1dc0fc008e1a6b488ac15928fb1e61f856a046', 'actual_hash': '287af1a54d03d442bf0f9d61dc22275bf1a68582913d4a46c1ad2460c37f720b', 'verified_entries': 0, 'chain_head': '0cdef0df23f23a966d695714c9eda7d23f0efab9d6ba1c9cdb6b1f1de02e84e6'}"
+ },
+ {
+  "at": "2026-12-29T10:56:14+00:00",
+  "check": "replay of the edited case is refused",
+  "ok": true,
+  "detail": "409 {'error': {'code': 'conflict', 'message': 'ledger verification failed at sequence 1; replay of an altered record is refused', 'request_id': '85c9a523-0b09-4d2e-b53c-e3c5431b509c'}}"
+ },
+ {
+  "at": "2026-12-29T10:56:14+00:00",
+  "check": "removing the newest entry is detected",
+  "ok": true,
+  "detail": "6"
+ },
+ {
+  "at": "2026-12-29T10:56:14+00:00",
+  "check": "replay of the truncated case is refused",
+  "ok": true,
+  "detail": "409"
+ },
+ {
+  "at": "2026-12-29T10:56:15+00:00",
+  "check": "removing a middle entry is detected",
+  "ok": true,
+  "detail": "3"
+ },
+ {
+  "at": "2026-12-29T10:56:17+00:00",
+  "check": "application-role writes outside the ledger (rows changed or refusal)",
+  "ok": null,
+  "detail": "{'the stored raw alert': 1, 'the verdict and risk shown on the case': 1, 'the evidence and reasoning shown on the case': 1, 'the case status, without any approval': 1}"
+ },
+ {
+  "at": "2026-12-29T10:56:17+00:00",
+  "check": "what the API now shows",
+  "ok": null,
+  "detail": "{'status': 'CONTAINMENT_APPROVED', 'verdict': 'benign', 'risk': 1, 'rationale': 'forged rationale', 'note': 'something else'}"
+ },
+ {
+  "at": "2026-12-29T10:56:17+00:00",
+  "check": "alterations of the data shown on the case page are detected by Verify or Replay",
+  "ok": false,
+  "detail": "verify valid=True replay=200"
+ }
+]

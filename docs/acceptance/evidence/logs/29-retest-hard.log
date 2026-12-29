@@ -1,0 +1,7 @@
+INFO  sentinel_hard: scan of every existing case before new tampering  :: 264 cases, 4 flagged: {'9171f2a6-a457-43b5-8d65-6511f54fe75b': (False, ['ledger chain', 'case summary']), '79bb1965-70ec-4057-997d-82ddb7e62c63': (False, ['ledger chain', 'verdict or risk', 'investigation record', 'status']), '4cca9405-3382-427e-8e50-f8fd9fa73963': (False, ['ledger chain', 'stored records cannot be read']), 'b8363858-19bc-4a99-92dd-3ff1be357472': (True, ['original alert', 'verdict or risk', 'investigation record', 'status'])}
+PASS  rewritten stored raw alert is reported  :: before=True rows=1 valid=True mismatches=['original alert']
+PASS  rewritten verdict and risk is reported  :: before=True rows=1 valid=True mismatches=['verdict or risk']
+PASS  rewritten reasoning is reported  :: before=True rows=1 valid=True mismatches=['investigation record']
+PASS  rewritten status without approval is reported  :: before=True rows=1 valid=True mismatches=['status']
+
+4 pass, 0 fail

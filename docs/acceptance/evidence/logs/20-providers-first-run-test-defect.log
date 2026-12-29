@@ -1,0 +1,14 @@
+PASS  control: providers answer clean and the routine login closes  :: CLOSED_BENIGN {'abuseipdb': 'not_listed', 'vulncheck_c2': 'not_listed'}
+PASS  provider timeout: degraded, visible, nothing invented, goes to a person  :: AWAITING_APPROVAL evidence={'abuseipdb': 'timeout', 'vulncheck_c2': 'timeout', 'virustotal': 'not_configured'} health={'abuseipdb': 'failing', 'virustotal': 'unconfigured', 'vulncheck_c2': 'failing', 'vulncheck_kev': 'failing', 'vulncheck_nvd': 'failing'} 4s
+PASS  provider hang: degraded, visible, nothing invented, goes to a person  :: AWAITING_APPROVAL evidence={'abuseipdb': 'timeout', 'vulncheck_c2': 'timeout', 'virustotal': 'not_configured'} health={'abuseipdb': 'failing', 'virustotal': 'unconfigured', 'vulncheck_c2': 'failing', 'vulncheck_kev': 'failing', 'vulncheck_nvd': 'failing'} 52s
+PASS  provider 429: degraded, visible, nothing invented, goes to a person  :: AWAITING_APPROVAL evidence={'abuseipdb': 'rate_limited', 'vulncheck_c2': 'rate_limited', 'virustotal': 'not_configured'} health={'abuseipdb': 'rate_limited', 'virustotal': 'unconfigured', 'vulncheck_c2': 'rate_limited', 'vulncheck_kev': 'rate_limited', 'vulncheck_nvd': 'rate_limited'} 1s
+PASS  after a 429 the provider is not called again within Retry-After  :: 8->8 {'abuseipdb': 'blocked_by_retry_after', 'vulncheck_c2': 'blocked_by_retry_after', 'virustotal': 'not_configured'}
+PASS  provider 500: degraded, visible, nothing invented, goes to a person  :: AWAITING_APPROVAL evidence={'abuseipdb': 'server', 'vulncheck_c2': 'server', 'virustotal': 'not_configured'} health={'abuseipdb': 'failing', 'virustotal': 'unconfigured', 'vulncheck_c2': 'failing', 'vulncheck_kev': 'failing', 'vulncheck_nvd': 'failing'} 4s
+PASS  provider 401: degraded, visible, nothing invented, goes to a person  :: AWAITING_APPROVAL evidence={'abuseipdb': 'auth', 'vulncheck_c2': 'auth', 'virustotal': 'not_configured'} health={'abuseipdb': 'circuit_open', 'virustotal': 'unconfigured', 'vulncheck_c2': 'circuit_open', 'vulncheck_kev': 'circuit_open', 'vulncheck_nvd': 'circuit_open'} 1s
+PASS  provider badjson: degraded, visible, nothing invented, goes to a person  :: AWAITING_APPROVAL evidence={'abuseipdb': 'bad_response', 'vulncheck_c2': 'bad_response', 'virustotal': 'not_configured'} health={'abuseipdb': 'failing', 'virustotal': 'unconfigured', 'vulncheck_c2': 'failing', 'vulncheck_kev': 'failing', 'vulncheck_nvd': 'failing'} 1s
+FAIL  repeat lookup is served from cache without a request  :: requests 1->1 {'abuseipdb': 'not_listed', 'vulncheck_c2': 'not_listed'}
+FAIL  an expired entry is fetched again  :: requests 1->1 {'abuseipdb': 'not_listed', 'vulncheck_c2': 'not_listed'}
+FAIL  expired entry plus provider failure: shown as stale, cannot close  :: CLOSED_BENIGN {'abuseipdb': 'not_listed', 'vulncheck_c2': 'not_listed'}
+PASS  outbound requests go only to the fixed provider hosts  :: ['api.abuseipdb.com', 'api.vulncheck.com']
+
+9 pass, 3 fail

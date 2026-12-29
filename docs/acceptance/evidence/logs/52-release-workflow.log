@@ -1,0 +1,65 @@
+2026-12-29T13:55:51+00:00  INFO  source  :: HEAD c61a3e0, 14 changed or new files under backend/ and frontend/
+2026-12-29T13:55:54+00:00  PASS  provision_db.py as a non-superuser owner, run 1  :: ["database is at head; role 'release_app' is ready"]
+2026-12-29T13:55:56+00:00  PASS  provision_db.py as a non-superuser owner, run 2  :: ["database is at head; role 'release_app' is ready"]
+2026-12-29T13:55:56+00:00  INFO  started api  :: pid 8796
+2026-12-29T13:55:56+00:00  INFO  started web  :: pid 15816
+2026-12-29T13:56:05+00:00  PASS  API ready  :: 
+2026-12-29T13:56:05+00:00  PASS  dashboard ready  :: 
+2026-12-29T13:56:05+00:00  PASS  the API's database sessions use only the restricted role  :: [('release_app',)]
+2026-12-29T13:56:06+00:00  PASS  that role is not superuser and cannot create databases or roles  :: [(False, False, False, False)]
+2026-12-29T13:56:06+00:00  PASS  BM-12 accepted by the public ingest API  :: HTTP 202 case 2552d5ed-70c8-47f9-b30a-d3825b73c5b8
+2026-12-29T13:58:03+00:00  PASS  investigation finished and waits for an analyst  :: AWAITING_APPROVAL after 118s
+2026-12-29T13:58:03+00:00  PASS  investigator: real model, usable answer  :: {'model': 'qwen2.5:7b-instruct', 'verdict': 'suspicious', 'confidence': '0.800000', 'injection_assessment': None}
+2026-12-29T13:58:03+00:00  PASS  skeptic: real model, usable answer  :: {'model': 'qwen2.5:7b-instruct', 'verdict': 'challenge', 'confidence': None, 'injection_assessment': 'suspected'}
+2026-12-29T13:58:03+00:00  INFO  evidence  :: {'provider': 'vulncheck_kev', 'verdict': 'unknown', 'simulated': False, 'degraded_reason': 'not_configured', 'observation': 'no evidence: not_configured'}
+2026-12-29T13:58:03+00:00  INFO  evidence  :: {'provider': 'cisa_kev', 'verdict': 'malicious', 'simulated': False, 'degraded_reason': None, 'observation': 'known exploited: Apache Log4j2 Remote Code Execution Vulnerability'}
+2026-12-29T13:58:03+00:00  INFO  evidence  :: {'provider': 'vulncheck_nvd', 'verdict': 'unknown', 'simulated': False, 'degraded_reason': 'not_configured', 'observation': 'no evidence: not_configured'}
+2026-12-29T13:58:03+00:00  INFO  evidence  :: {'provider': 'nvd', 'verdict': 'info', 'simulated': False, 'degraded_reason': None, 'observation': 'CVSS 10.0 CRITICAL'}
+2026-12-29T13:58:03+00:00  PASS  live NVD and CISA KEV evidence, not simulated or degraded  :: ['cisa_kev', 'nvd']
+2026-12-29T13:58:03+00:00  INFO  policy checks failed  :: ['PG-01', 'PG-02', 'PG-03', 'PG-04', 'PG-06', 'PG-07', 'PG-08', 'PG-09', 'PG-13']
+2026-12-29T13:58:03+00:00  PASS  a viewer cannot approve  :: 
+2026-12-29T13:58:07+00:00  INFO  browser  :: ok: signed in as analyst
+2026-12-29T13:58:07+00:00  INFO  browser  :: ok: no mismatch warning on an untouched case
+2026-12-29T13:58:07+00:00  INFO  browser  :: ok: nothing is labelled simulated
+2026-12-29T13:58:07+00:00  INFO  browser  :: ok: approval is disabled without a reason
+2026-12-29T13:58:07+00:00  INFO  browser  :: ok: containment approved, shown as not executed
+2026-12-29T13:58:07+00:00  INFO  browser  :: ok: ledger page reports the chain intact and records matching
+2026-12-29T13:58:07+00:00  INFO  browser  :: ok: replay gives the same decision without calling a provider or model
+2026-12-29T13:58:07+00:00  INFO  browser  :: The chain is intact. All 7 entries verify from the first.
+2026-12-29T13:58:07+00:00  PASS  browser: sign in, approve, verify, replay  :: exit 0
+2026-12-29T13:58:07+00:00  PASS  case is CONTAINMENT_APPROVED and matches its ledger  :: ('CONTAINMENT_APPROVED', [])
+2026-12-29T13:58:07+00:00  PASS  verify-chain: valid and records match  :: {'valid': True, 'records_match': True, 'verified_entries': 7, 'mismatches': []}
+2026-12-29T13:58:07+00:00  PASS  replay: same policy decision, no provider or model called  :: {'recorded_auto_close': False, 'recomputed_auto_close': False, 'matches': True, 'recorded_policy_version': 2}
+2026-12-29T13:58:07+00:00  PASS  a second decision is refused  :: HTTP 409 {'error': {'code': 'conflict', 'message': 'cannot override_benign a case in state CONTAINMENT_APPROVED', 'request_id': '1df18f11-a430-403f-8f22-bd196dafd9d6'}}
+2026-12-29T13:58:07+00:00  INFO  ledger  :: ['1:ingestion/alert.received', '2:triage/triage.completed', '3:enrichment/enrichment.completed', '4:investigator/investigation.completed', '5:skeptic/skeptic.completed', '6:policy_gate/policy.decided', '7:human:release-analyst/approval.approve_containment']
+2026-12-29T13:58:07+00:00  INFO  stage runs  :: [('triage', 'ok', 15), ('enrichment', 'ok', 2484), ('investigator', 'ok', 40139), ('skeptic', 'ok', 72983), ('policy_gate', 'ok', 0)]
+2026-12-29T13:58:07+00:00  PASS  restricted role refused: UPDATE  :: permission denied for table ledger_entries
+2026-12-29T13:58:07+00:00  PASS  restricted role refused: DELETE  :: permission denied for table ledger_entries
+2026-12-29T13:58:07+00:00  PASS  restricted role refused: ALTER  :: must be owner of table ledger_entries
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: cases_by_status: {"CONTAINMENT_APPROVED": 1}
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: alerts: 1
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: alerts_without_raw_or_normalized: 0
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: cases_with_indicators: 1
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: ledger_entries: 7
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: chains: 1
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: chains_failing_independent_recomputation: []
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: cases_without_a_chain: 0
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: evidence_refs_checked: 6
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: evidence_refs_unresolved: []
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: agent_runs: {"enrichment/ok": 1, "investigator/ok": 1, "policy_gate/ok": 1, "skeptic/ok": 1, "triage/ok": 1}
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: approvals: {"DECIDED/approve_containment": 1}
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: waiting_cases_without_pending_approval: 0
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: closed_without_policy_or_human_entry: 0
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: analyst_feedback: 1
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: provider_requests: {"cisa_kev/ok": 1, "nvd/ok": 1}
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: quota_day_count_mismatches: []
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: cache_rows: 2
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: cache_rows_with_expiry_not_after_fetch: 0
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: cache_ttls: ["cisa_kev:01:00:00", "nvd:7 days"]
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: checkpoint_threads: 1
+2026-12-29T13:58:08+00:00  INFO  db_audit  :: investigated_cases_without_checkpoint: 0
+2026-12-29T13:58:08+00:00  PASS  independent database audit ran  :: []
+2026-12-29T13:58:08+00:00  INFO  stopped web  :: pid 15816
+2026-12-29T13:58:09+00:00  INFO  stopped api  :: pid 8796
+
+21 pass, 0 fail

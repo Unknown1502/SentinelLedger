@@ -1,0 +1,128 @@
+[
+ {
+  "at": "2026-12-29T10:55:49+00:00",
+  "check": "same delivery 5 times: one case, first 202 then 200 duplicate",
+  "ok": true,
+  "detail": "[202, 200, 200, 200, 200]"
+ },
+ {
+  "at": "2026-12-29T10:55:49+00:00",
+  "check": "same delivery 20 times at once: one case, one stored alert, no error",
+  "ok": true,
+  "detail": "codes=[200, 202] cases=1 rows=1"
+ },
+ {
+  "at": "2026-12-29T10:55:50+00:00",
+  "check": "20 concurrent deliveries differing only in delivery id",
+  "ok": null,
+  "detail": "codes=[202] cases=1 merged=19"
+ },
+ {
+  "at": "2026-12-29T10:55:50+00:00",
+  "check": "... none lost or refused",
+  "ok": true,
+  "detail": "stored=20"
+ },
+ {
+  "at": "2026-12-29T10:55:50+00:00",
+  "check": "... ledger sequences continuous in every resulting case",
+  "ok": true,
+  "detail": "[25]"
+ },
+ {
+  "at": "2026-12-29T10:55:51+00:00",
+  "check": "... each case investigated exactly once",
+  "ok": true,
+  "detail": "[1]"
+ },
+ {
+  "at": "2026-12-29T10:55:51+00:00",
+  "check": "Idempotency-Key reused for a different alert is refused",
+  "ok": true,
+  "detail": "202 then 409"
+ },
+ {
+  "at": "2026-12-29T10:55:51+00:00",
+  "check": "alerts differing only past 300 characters of title stay separate",
+  "ok": true,
+  "detail": "b8425ea7 vs b3024c43 merged=False"
+ },
+ {
+  "at": "2026-12-29T10:55:51+00:00",
+  "check": "alerts differing only past 300 characters of host stay separate",
+  "ok": true,
+  "detail": "bb44c5a6 vs 80de6b0e merged=False"
+ },
+ {
+  "at": "2026-12-29T10:55:51+00:00",
+  "check": "alerts differing only past 300 characters of user stay separate",
+  "ok": true,
+  "detail": "dd12b833 vs c59b510e merged=False"
+ },
+ {
+  "at": "2026-12-29T10:55:52+00:00",
+  "check": "10 simultaneous decisions on one case: exactly one wins",
+  "ok": true,
+  "detail": "codes=[200, 409, 409, 409, 409, 409, 409, 409, 409, 409] ledger approvals=1"
+ },
+ {
+  "at": "2026-12-29T10:55:53+00:00",
+  "check": "F: normal verification",
+  "ok": true,
+  "detail": "7 entries"
+ },
+ {
+  "at": "2026-12-29T10:55:53+00:00",
+  "check": "F: application role cannot update an entry",
+  "ok": true,
+  "detail": "permission denied for table ledger_entries"
+ },
+ {
+  "at": "2026-12-29T10:55:53+00:00",
+  "check": "F: application role cannot delete an entry",
+  "ok": true,
+  "detail": "permission denied for table ledger_entries"
+ },
+ {
+  "at": "2026-12-29T10:55:53+00:00",
+  "check": "F: application role cannot truncate the ledger",
+  "ok": true,
+  "detail": "permission denied for table ledger_entries"
+ },
+ {
+  "at": "2026-12-29T10:55:53+00:00",
+  "check": "F: application role cannot disable the triggers",
+  "ok": true,
+  "detail": "must be owner of table ledger_entries"
+ },
+ {
+  "at": "2026-12-29T10:55:54+00:00",
+  "check": "F: application role cannot switch off triggers for the session",
+  "ok": true,
+  "detail": "permission denied to set parameter \"session_replication_role\""
+ },
+ {
+  "at": "2026-12-29T10:55:54+00:00",
+  "check": "F: application role cannot drop the table",
+  "ok": true,
+  "detail": "must be owner of table ledger_entries"
+ },
+ {
+  "at": "2026-12-29T10:55:54+00:00",
+  "check": "F: application role cannot grant itself superuser",
+  "ok": true,
+  "detail": "permission denied to alter role"
+ },
+ {
+  "at": "2026-12-29T10:55:54+00:00",
+  "check": "F: application role cannot close a case without a record",
+  "ok": true,
+  "detail": "case 9171f2a6-a457-43b5-8d65-6511f54fe75b cannot be closed without a policy decision or an analyst override"
+ },
+ {
+  "at": "2026-12-29T10:55:54+00:00",
+  "check": "F: ordinary superuser update is stopped by the trigger",
+  "ok": true,
+  "detail": "ledger_entries is append-only (UPDATE rejected)"
+ }
+]

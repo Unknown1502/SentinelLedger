@@ -1,0 +1,112 @@
+# 2026-12-29T13:51:23Z new provisioning tests on the unfixed deploy/provision_db.py
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+_____ test_provisioning_can_be_run_again_by_an_owner_who_is_not_superuser _____
+<audit>\devvenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:620: in _prepare_and_execute
+    self._rows = deque(await prepared_stmt.fetch(*parameters))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<audit>\devvenv\Lib\site-packages\asyncpg\prepared_stmt.py:177: in fetch
+    data = await self.__bind_execute(args, 0, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<audit>\devvenv\Lib\site-packages\asyncpg\prepared_stmt.py:268: in __bind_execute
+    data, status, _ = await self.__do_execute(
+<audit>\devvenv\Lib\site-packages\asyncpg\prepared_stmt.py:257: in __do_execute
+    return await executor(protocol)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+asyncpg/protocol/protocol.pyx:197: in bind_execute
+    ???
+E   asyncpg.exceptions.InsufficientPrivilegeError: permission denied to alter role
+E   DETAIL:  Only roles with the SUPERUSER attribute may change the SUPERUSER attribute.
+
+The above exception was the direct cause of the following exception:
+<audit>\devvenv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+<audit>\devvenv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+<audit>\devvenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:671: in execute
+    await_(self._prepare_and_execute(operation, parameters))
+<audit>\devvenv\Lib\site-packages\sqlalchemy\util\concurrency.py:171: in await_
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<audit>\devvenv\Lib\site-packages\sqlalchemy\util\concurrency.py:209: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+<audit>\devvenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:633: in _prepare_and_execute
+    self._handle_exception(error)
+<audit>\devvenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:583: in _handle_exception
+    self._adapt_connection._handle_exception(error)
+<audit>\devvenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:862: in _handle_exception
+    super()._handle_exception(error)
+<audit>\devvenv\Lib\site-packages\sqlalchemy\connectors\asyncio.py:430: in _handle_exception
+    self._handle_exception_no_connection(self.dbapi, error)
+<audit>\devvenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:855: in _handle_exception_no_connection
+    raise translated_error from error
+E   sqlalchemy.dialects.postgresql.asyncpg.AsyncAdapt_asyncpg_dbapi.ProgrammingError: permission denied to alter role
+
+The above exception was the direct cause of the following exception:
+tests\security\test_app_role.py:130: in test_provisioning_can_be_run_again_by_an_owner_who_is_not_superuser
+    await provision.grant(url, app, changed)
+..\deploy\provision_db.py:59: in grant
+    await conn.execute(text(
+<audit>\devvenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py:734: in execute
+    result = await greenlet_spawn(
+<audit>\devvenv\Lib\site-packages\sqlalchemy\util\concurrency.py:214: in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<audit>\devvenv\Lib\site-packages\sqlalchemy\engine\base.py:1494: in execute
+    return meth(
+<audit>\devvenv\Lib\site-packages\sqlalchemy\sql\elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+<audit>\devvenv\Lib\site-packages\sqlalchemy\engine\base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+<audit>\devvenv\Lib\site-packages\sqlalchemy\engine\base.py:1868: in _execute_context
+    return self._exec_single_context(
+<audit>\devvenv\Lib\site-packages\sqlalchemy\engine\base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+<audit>\devvenv\Lib\site-packages\sqlalchemy\engine\base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+<audit>\devvenv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+<audit>\devvenv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+<audit>\devvenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:671: in execute
+    await_(self._prepare_and_execute(operation, parameters))
+<audit>\devvenv\Lib\site-packages\sqlalchemy\util\concurrency.py:171: in await_
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<audit>\devvenv\Lib\site-packages\sqlalchemy\util\concurrency.py:209: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+<audit>\devvenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:633: in _prepare_and_execute
+    self._handle_exception(error)
+<audit>\devvenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:583: in _handle_exception
+    self._adapt_connection._handle_exception(error)
+<audit>\devvenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:862: in _handle_exception
+    super()._handle_exception(error)
+<audit>\devvenv\Lib\site-packages\sqlalchemy\connectors\asyncio.py:430: in _handle_exception
+    self._handle_exception_no_connection(self.dbapi, error)
+<audit>\devvenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:855: in _handle_exception_no_connection
+    raise translated_error from error
+E   sqlalchemy.exc.ProgrammingError: (sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) permission denied to alter role
+E   [SQL: ALTER ROLE app_5ef12442 LOGIN PASSWORD '<throwaway>' NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS]
+E   (Background on this error at: https://sqlalche.me/e/21/f405)
+_____________ test_a_failed_provision_does_not_show_the_password ______________
+tests\security\test_app_role.py:145: in test_a_failed_provision_does_not_show_the_password
+    assert password not in shown
+E   AssertionError: assert '<throwaway-secret>' not in 'Traceback (...e/21/f405)\n'
+E     
+E     '<throwaway-secret>' is contained here:
+E       PASSWORD '<throwaway>' NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS]
+E     ?           ++++++++++++++++++++++++++++++++++++++++++++++++
+E       (Background on this error at: https://sqlalche.me/e/21/f405)
+_____________ test_an_existing_role_with_extra_rights_is_refused ______________
+tests\security\test_app_role.py:152: in test_an_existing_role_with_extra_rights_is_refused
+    with pytest.raises(SystemExit, match="refusing"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE SystemExit
+=========================== short test summary info ===========================
+FAILED tests/security/test_app_role.py::test_provisioning_can_be_run_again_by_an_owner_who_is_not_superuser
+FAILED tests/security/test_app_role.py::test_a_failed_provision_does_not_show_the_password
+FAILED tests/security/test_app_role.py::test_an_existing_role_with_extra_rights_is_refused
+3 failed, 13 deselected in 3.44s
+exit 1

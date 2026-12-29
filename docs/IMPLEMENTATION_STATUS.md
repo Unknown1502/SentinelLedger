@@ -1,8 +1,8 @@
 # Implementation status
 
-Last updated 2026-12-27. Evidence IDs refer to [TEST_EVIDENCE](TEST_EVIDENCE.md).
+Last updated 2026-12-29. Evidence IDs refer to [TEST_EVIDENCE](TEST_EVIDENCE.md).
 
-**Overall:** the application is built and tested outside containers. It is **not** fully accepted: AC-11 is blocked and four live integrations are unverified. AC-06, not met at first delivery, is met since `2ee3231` for approved rules. See [KNOWN_LIMITATIONS](KNOWN_LIMITATIONS.md).
+**Overall:** the application is built and tested outside containers, and works end to end on one Windows machine (classified an integrated local demo). Release code is commit `f1e8406`: 299 backend tests passed (4 live tests skipped) and 6 browser tests passed (E17). It is **not** fully accepted: AC-11 is blocked and four live integrations are unverified. AC-06, not met at first delivery, is met since `2ee3231` for approved rules. See [KNOWN_LIMITATIONS](KNOWN_LIMITATIONS.md).
 
 | Phase | Deliverable | State |
 |---|---|---|
@@ -113,7 +113,7 @@ No finding from the dependency or static scans (E9).
 
 Criteria and their state are in the [traceability matrix](TRACEABILITY_MATRIX.md).
 
-**Next, in order:** run the compose stack on a machine that can; add provider and model keys and run each live integration; decide what to do about AC-06; get an independent security review.
+**Next, in order (as written 2026-12-27):** run the compose stack on a machine that can; add provider and model keys and run each live integration; decide what to do about AC-06; get an independent security review. AC-06 has since been addressed (below); the rest is still open.
 
 ## Release acceptance and remediation · 2026-12-27
 
@@ -130,6 +130,19 @@ Criteria and their state are in the [traceability matrix](TRACEABILITY_MATRIX.md
 Also found and fixed during the audit: alerts differing only past the 300-character title cut were merged; titles of other alerts were passed to the models.
 
 The reviewer was the author of the code. An independent security review is still required.
+
+## End-to-end audit and release preparation · 2026-12-29
+
+| Item | State | Evidence |
+|---|---|---|
+| Case data compared with the ledger on verify, replay and the case page (F1) | Fixed; appending forged entries is still possible (F10) | E16 |
+| Abandoned investigations recovered in about 90 s, not 15 minutes (F2) | Fixed | E16 |
+| Approval queue reports the true total (F9) | Fixed | E16 |
+| Provisioning can be rerun by a non-superuser owner and no longer prints the password (F11, F12) | Fixed | E17 |
+| Full alert-to-replay workflow with the local model and live NVD and CISA KEV | Passed | E17 |
+| Container, Linux and hosted deployment | **Not run** | |
+
+[Acceptance report](END_TO_END_ACCEPTANCE_REPORT.md).
 
 ## Differences from the proposed repository layout
 

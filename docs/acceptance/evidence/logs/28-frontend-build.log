@@ -1,0 +1,38 @@
+
+> sentinelledger-dashboard@0.1.0 typecheck
+> tsc --noEmit
+
+
+> sentinelledger-dashboard@0.1.0 build
+> next build
+
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 71ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.3s
+  Running TypeScript ...
+  Finished TypeScript in 3.4s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/2) ...
+✓ Generating static pages using 7 workers (2/2) in 120ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /api/sentinel/[...path]
+├ ƒ /api/session
+├ ƒ /approvals
+├ ƒ /benchmark
+├ ƒ /cases/[id]
+├ ƒ /cases/[id]/ledger
+├ ƒ /login
+├ ƒ /providers
+└ ƒ /settings
+
+
+ƒ Proxy (Middleware)
+
+ƒ  (Dynamic)  server-rendered on demand
+

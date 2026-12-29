@@ -1,0 +1,38 @@
+[
+ {
+  "at": "2026-12-29T11:43:02+00:00",
+  "check": "before the kill: status, attempts, lease seconds left",
+  "ok": null,
+  "detail": "('INVESTIGATING', 1, 86)"
+ },
+ {
+  "at": "2026-12-29T11:43:09+00:00",
+  "check": "just after restart: status, attempts, lease seconds left",
+  "ok": null,
+  "detail": "('INVESTIGATING', 1, 79)"
+ },
+ {
+  "at": "2026-12-29T11:44:28+00:00",
+  "check": "an interrupted investigation is finished within 100s of the kill, not 15 minutes",
+  "ok": true,
+  "detail": "86s, AWAITING_APPROVAL, attempts=2"
+ },
+ {
+  "at": "2026-12-29T11:44:29+00:00",
+  "check": "finished stages were not repeated and the chain verifies",
+  "ok": true,
+  "detail": "before=['alert.received', 'triage.completed', 'enrichment.completed'] after=['alert.received', 'triage.completed', 'enrichment.completed', 'investigation.completed', 'skeptic.completed', 'policy.decided']"
+ },
+ {
+  "at": "2026-12-29T11:46:20+00:00",
+  "check": "samples (elapsed s, status, attempts, lease seconds left)",
+  "ok": null,
+  "detail": "[(0, 'QUEUED', 0, None), (10, 'INVESTIGATING', 1, 80), (20, 'INVESTIGATING', 1, 70), (30, 'INVESTIGATING', 1, 80), (41, 'INVESTIGATING', 1, 70), (51, 'INVESTIGATING', 1, 80), (61, 'INVESTIGATING', 1, 90), (71, 'INVESTIGATING', 1, 80), (81, 'INVESTIGATING', 1, 90), (91, 'INVESTIGATING', 1, 79), (101, 'INVESTIGATING', 1, 89)]"
+ },
+ {
+  "at": "2026-12-29T11:46:20+00:00",
+  "check": "a live 110s investigation keeps its lease and runs once",
+  "ok": true,
+  "detail": "111s attempts=1 runs=[('enrichment', 1), ('investigator', 1), ('policy_gate', 1), ('skeptic', 1), ('triage', 1)]"
+ }
+]

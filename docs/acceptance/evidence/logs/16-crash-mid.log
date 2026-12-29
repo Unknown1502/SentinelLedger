@@ -1,0 +1,3 @@
+INFO  2026-12-29T11:10:19Z status, attempts, lease seconds left  :: ('INVESTIGATING', 1, 259)
+INFO  ledger  :: ['alert.received', 'triage.completed', 'enrichment.completed']
+INFO  chain  :: True

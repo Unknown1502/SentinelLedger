@@ -1,0 +1,10 @@
+INFO  2026-12-29T11:14:47Z status, attempts, lease seconds left  :: ('AWAITING_APPROVAL', 2, None)
+INFO  ledger  :: ['alert.received', 'triage.completed', 'enrichment.completed', 'investigation.completed', 'skeptic.completed', 'policy.decided']
+INFO  chain  :: True
+1|alert.received|10:59:38
+2|triage.completed|10:59:39
+3|enrichment.completed|10:59:39
+4|investigation.completed|11:14:39
+5|skeptic.completed|11:14:39
+6|policy.decided|11:14:39
+AWAITING_APPROVAL|2|11:14:39

@@ -1,0 +1,48 @@
+=== 10:49:05 uv venv --quiet --seed --python 3.12 .venv
+exit 0
+=== 10:49:09 .venv/Scripts/python -m pip install --quiet -r backend/requirements.lock
+exit 0
+=== 10:50:48 .venv/Scripts/python scripts/make_env.py --demo --out backend/.env
+wrote backend\.env. Your sign-in tokens are on the SENTINEL_API_TOKENS line.
+exit 0
+=== 10:50:48 npm ci --no-audit --no-fund
+
+added 118 packages in 24s
+exit 0
+=== 10:51:13 npm run build
+
+> sentinelledger-dashboard@0.1.0 build
+> next build
+
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 45ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.2s
+  Running TypeScript ...
+  Finished TypeScript in 4.4s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/2) ...
+✓ Generating static pages using 7 workers (2/2) in 173ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /api/sentinel/[...path]
+├ ƒ /api/session
+├ ƒ /approvals
+├ ƒ /benchmark
+├ ƒ /cases/[id]
+├ ƒ /cases/[id]/ledger
+├ ƒ /login
+├ ƒ /providers
+└ ƒ /settings
+
+
+ƒ Proxy (Middleware)
+
+ƒ  (Dynamic)  server-rendered on demand
+
+exit 0
+=== 10:51:24 done

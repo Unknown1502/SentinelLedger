@@ -1,0 +1,31 @@
+{
+  "results": [
+    {
+      "at": "2026-12-29T10:54:17.884Z",
+      "step": "viewer cannot decide and sees no raw payload",
+      "ok": true,
+      "detail": "no buttons"
+    },
+    {
+      "at": "2026-12-29T10:54:18.599Z",
+      "step": "viewer cannot start a benchmark",
+      "ok": true,
+      "detail": "notice shown"
+    },
+    {
+      "at": "2026-12-29T10:54:18.614Z",
+      "step": "viewer forging an approval through the relay gets 403",
+      "ok": true,
+      "detail": "role 'viewer' may not perform this action"
+    },
+    {
+      "at": "2026-12-29T10:54:18.828Z",
+      "step": "sign out ends the browser session",
+      "ok": true,
+      "detail": "redirected, relay 401"
+    }
+  ],
+  "problems": [
+    "viewer: console Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

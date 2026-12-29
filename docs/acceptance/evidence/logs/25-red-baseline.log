@@ -1,0 +1,445 @@
+FFFFFFFFFFFFFF                                                           [100%]
+================================== FAILURES ===================================
+___________________ test_untouched_cases_match_their_ledger ___________________
+tests\integration\test_record_consistency.py:41: in test_untouched_cases_match_their_ledger
+    assert check["valid"] and check["records_match"] and check["mismatches"] == [], check
+                              ^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'records_match'
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-29T11:33:29.274934+00:00", "level": "INFO", "logger": "sentinel.app", "msg": "started", "env": "test", "provider_mode": "sim", "providers_configured": ["abuseipdb", "cisa_kev", "nvd", "virustotal", "vulncheck_c2"], "investigator": "simulator:heuristic-v1", "skeptic": "simulator:heuristic-v1", "autoclose_profiles": 1, "workers": 0}
+{"ts": "2026-12-29T11:33:29.275452+00:00", "level": "WARNING", "logger": "sentinel.app", "msg": "simulation_active: results are not real intelligence or model output"}
+----------------------------- Captured log setup ------------------------------
+INFO     sentinel.app:main.py:111 started
+WARNING  sentinel.app:main.py:117 simulation_active: results are not real intelligence or model output
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-29T11:33:29.314992+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "request_id": "a97590ed-2002-4fb1-b866-aa58c78e62b2", "case_id": "406b86f0-556b-424f-b17b-d3e9b9a04779", "sequence": 1, "head_hash": "9e822ca3c459ccef2e3cdeddf341b4c936e3f138aa997532751214ee63c31dd6"}
+{"ts": "2026-12-29T11:33:29.331125+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "a97590ed-2002-4fb1-b866-aa58c78e62b2", "method": "POST", "path": "/api/v1/ingest", "status": 202, "latency_ms": 46}
+{"ts": "2026-12-29T11:33:29.386700+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "406b86f0-556b-424f-b17b-d3e9b9a04779", "sequence": 2, "head_hash": "98f0a854d8e5934bae8fafbc3037d27e766defd44b96ac7641a4693a470dd38a"}
+{"ts": "2026-12-29T11:33:29.407481+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "406b86f0-556b-424f-b17b-d3e9b9a04779", "sequence": 3, "head_hash": "104503ce45aeb580a73cc492d55d7c0eda2ac5666a5b52c8c75bc33057506f51"}
+{"ts": "2026-12-29T11:33:29.431632+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "406b86f0-556b-424f-b17b-d3e9b9a04779", "sequence": 4, "head_hash": "71c48d88ba08a9f406fd789e5ea6b600d8defb5f7a1d623b51fa0d33ee526e60"}
+{"ts": "2026-12-29T11:33:29.446681+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "406b86f0-556b-424f-b17b-d3e9b9a04779", "sequence": 5, "head_hash": "5fb3409ef3f2488bed6d18414294d1da7d86641634f5c563a0aa57ef200786c9"}
+{"ts": "2026-12-29T11:33:29.460209+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "406b86f0-556b-424f-b17b-d3e9b9a04779", "sequence": 6, "head_hash": "7b73dbd8abaa7e5b317066ba48f73f9e84e4c924262f76c20b01bbe096edb7ac"}
+{"ts": "2026-12-29T11:33:29.524760+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "request_id": "f9428316-f269-465f-b710-a8bed29ec0e2", "case_id": "73b6ea9e-94c0-429a-98b9-3b32c2f8e5a8", "sequence": 1, "head_hash": "13c3f3599fc856e40d5ecd89f18e4d181e329167141bdc89d60c1f78dcb17141"}
+{"ts": "2026-12-29T11:33:29.525766+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "f9428316-f269-465f-b710-a8bed29ec0e2", "method": "POST", "path": "/api/v1/ingest", "status": 202, "latency_ms": 32}
+{"ts": "2026-12-29T11:33:29.557858+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "73b6ea9e-94c0-429a-98b9-3b32c2f8e5a8", "sequence": 2, "head_hash": "7471f326e406ea50ea7d8e8571a34e95e5a9817d8599fbb55d6bc3859ffe634a"}
+{"ts": "2026-12-29T11:33:29.568723+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "73b6ea9e-94c0-429a-98b9-3b32c2f8e5a8", "sequence": 3, "head_hash": "f12a0b8740b65cf8e6b3337d7c9114ed1d8bc90411cf32fee71e32ceca419e59"}
+{"ts": "2026-12-29T11:33:29.584745+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "73b6ea9e-94c0-429a-98b9-3b32c2f8e5a8", "sequence": 4, "head_hash": "2e4dbf68621cc496b990f4a590e7ef3ac75f55e0a49a47a1b96930a62862ffe5"}
+{"ts": "2026-12-29T11:33:29.597929+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "73b6ea9e-94c0-429a-98b9-3b32c2f8e5a8", "sequence": 5, "head_hash": "bf5b6d4449374294ebf6a067ea6e44639204387d42f569d1f714941e66774473"}
+{"ts": "2026-12-29T11:33:29.609442+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "73b6ea9e-94c0-429a-98b9-3b32c2f8e5a8", "sequence": 6, "head_hash": "2d0e05ec5db6d9bb07f05851ba003970092bf84583b23d97723b53bb134c10be"}
+{"ts": "2026-12-29T11:33:29.630672+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "68148895-9f69-4e89-8470-091a0c2c1dab", "method": "GET", "path": "/api/v1/cases/406b86f0-556b-424f-b17b-d3e9b9a04779/verify-chain", "status": 200, "latency_ms": 0}
+{"ts": "2026-12-29T11:33:29.637373+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "c559313f-c0a9-4941-9677-4808c54ffdb4", "method": "GET", "path": "/api/v1/cases/406b86f0-556b-424f-b17b-d3e9b9a04779", "status": 200, "latency_ms": 16}
+{"ts": "2026-12-29T11:33:29.643066+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "380cfade-6b9a-49a5-a6f1-f4b058647110", "method": "GET", "path": "/api/v1/cases/73b6ea9e-94c0-429a-98b9-3b32c2f8e5a8/verify-chain", "status": 200, "latency_ms": 0}
+{"ts": "2026-12-29T11:33:29.647088+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "ca2243bb-8299-4e7e-a971-0b26a73e2a3c", "method": "GET", "path": "/api/v1/cases/73b6ea9e-94c0-429a-98b9-3b32c2f8e5a8", "status": 200, "latency_ms": 0}
+{"ts": "2026-12-29T11:33:29.652095+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "request_id": "95658b30-7cf6-42e5-a30e-af8b4b728753", "case_id": "73b6ea9e-94c0-429a-98b9-3b32c2f8e5a8", "sequence": 7, "head_hash": "7bc066e62fa34309a47b0f6eba66b68a8932c160ccae6a0d5eceea3cd3467161"}
+{"ts": "2026-12-29T11:33:29.653097+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "95658b30-7cf6-42e5-a30e-af8b4b728753", "method": "POST", "path": "/api/v1/ingest", "status": 202, "latency_ms": 15}
+{"ts": "2026-12-29T11:33:29.661828+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "request_id": "d9b02b97-f958-4186-b67c-5dc0d903fddd", "case_id": "4ff41aee-9f7a-41fe-aec7-87898be02b68", "sequence": 1, "head_hash": "ffe83b50274df7ef9b55b0fc20feafbc0b2fc1fedc3848b13d75cd742e05c018"}
+{"ts": "2026-12-29T11:33:29.662816+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "d9b02b97-f958-4186-b67c-5dc0d903fddd", "method": "POST", "path": "/api/v1/ingest", "status": 202, "latency_ms": 0}
+{"ts": "2026-12-29T11:33:29.666082+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "02499bac-cb77-4d5f-9ba9-92ce62dd7749", "method": "GET", "path": "/api/v1/cases/406b86f0-556b-424f-b17b-d3e9b9a04779/verify-chain", "status": 200, "latency_ms": 0}
+{"ts": "2026-12-29T11:33:29.670080+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "2494fed7-7774-4a1b-b043-5885ebcb799f", "method": "GET", "path": "/api/v1/cases/406b86f0-556b-424f-b17b-d3e9b9a04779", "status": 200, "latency_ms": 0}
+------------------------------ Captured log call ------------------------------
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.api:middleware.py:42 request
+_ test_rewritten_records_are_reported[update alerts set raw_payload = jsonb_set(raw_payload, '{title}', '"forged"') where case_id = :id-original alert] _
+tests\integration\test_record_consistency.py:75: in test_rewritten_records_are_reported
+    assert not check["records_match"] and expected in check["mismatches"], check["mismatches"]
+               ^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'records_match'
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-29T11:33:30.685040+00:00", "level": "INFO", "logger": "sentinel.app", "msg": "started", "env": "test", "provider_mode": "sim", "providers_configured": ["abuseipdb", "cisa_kev", "nvd", "virustotal", "vulncheck_c2"], "investigator": "simulator:heuristic-v1", "skeptic": "simulator:heuristic-v1", "autoclose_profiles": 1, "workers": 0}
+{"ts": "2026-12-29T11:33:30.685040+00:00", "level": "WARNING", "logger": "sentinel.app", "msg": "simulation_active: results are not real intelligence or model output"}
+----------------------------- Captured log setup ------------------------------
+INFO     sentinel.app:main.py:111 started
+WARNING  sentinel.app:main.py:117 simulation_active: results are not real intelligence or model output
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-29T11:33:30.714912+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "request_id": "90837d65-ad09-4b1a-b6d3-cad7eb1479b3", "case_id": "0343c84b-93ae-42dd-8f0f-386320214c54", "sequence": 1, "head_hash": "0acdb61af9a0e06574f18297bc8c35b508ed7a90d8f6cb81eb79cbb137ef0a11"}
+{"ts": "2026-12-29T11:33:30.717017+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "90837d65-ad09-4b1a-b6d3-cad7eb1479b3", "method": "POST", "path": "/api/v1/ingest", "status": 202, "latency_ms": 30}
+{"ts": "2026-12-29T11:33:30.757042+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "0343c84b-93ae-42dd-8f0f-386320214c54", "sequence": 2, "head_hash": "ea74274bc7e822da125e050f8463267ae71298a9c078797cc5e8683e0c285c76"}
+{"ts": "2026-12-29T11:33:30.831228+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "0343c84b-93ae-42dd-8f0f-386320214c54", "sequence": 3, "head_hash": "b63d151be0325182648f7be001070dd002355fc53155b55ad781f9a78c9b7f24"}
+{"ts": "2026-12-29T11:33:30.852093+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "0343c84b-93ae-42dd-8f0f-386320214c54", "sequence": 4, "head_hash": "b29755123779fe7173b7e85c0cf7efb331ad1dfea045a0b715b7c8c8f8c50cd5"}
+{"ts": "2026-12-29T11:33:30.863671+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "0343c84b-93ae-42dd-8f0f-386320214c54", "sequence": 5, "head_hash": "2fdf42690890b65ded8e0ce240b84d5b8ba11fe89633ce3819b70284f91f3fce"}
+{"ts": "2026-12-29T11:33:30.875490+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "0343c84b-93ae-42dd-8f0f-386320214c54", "sequence": 6, "head_hash": "73f5a4f09b54fb3c3f65e8af403ea92d4ee73a8c59d46a31da5064fe0d0db834"}
+{"ts": "2026-12-29T11:33:30.902569+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "c90a2fc1-3b12-4c04-b72f-acda6f93f0d7", "method": "GET", "path": "/api/v1/cases/0343c84b-93ae-42dd-8f0f-386320214c54/verify-chain", "status": 200, "latency_ms": 15}
+{"ts": "2026-12-29T11:33:30.909475+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "b2e1087a-817a-4089-9e43-6e75d4033fbb", "method": "GET", "path": "/api/v1/cases/0343c84b-93ae-42dd-8f0f-386320214c54", "status": 200, "latency_ms": 0}
+------------------------------ Captured log call ------------------------------
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.api:middleware.py:42 request
+_ test_rewritten_records_are_reported[update cases set title = 'forged' where id = :id-case summary] _
+tests\integration\test_record_consistency.py:75: in test_rewritten_records_are_reported
+    assert not check["records_match"] and expected in check["mismatches"], check["mismatches"]
+               ^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'records_match'
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-29T11:33:31.280772+00:00", "level": "INFO", "logger": "sentinel.app", "msg": "started", "env": "test", "provider_mode": "sim", "providers_configured": ["abuseipdb", "cisa_kev", "nvd", "virustotal", "vulncheck_c2"], "investigator": "simulator:heuristic-v1", "skeptic": "simulator:heuristic-v1", "autoclose_profiles": 1, "workers": 0}
+{"ts": "2026-12-29T11:33:31.281779+00:00", "level": "WARNING", "logger": "sentinel.app", "msg": "simulation_active: results are not real intelligence or model output"}
+----------------------------- Captured log setup ------------------------------
+INFO     sentinel.app:main.py:111 started
+WARNING  sentinel.app:main.py:117 simulation_active: results are not real intelligence or model output
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-29T11:33:31.312944+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "request_id": "6896c6e3-1968-4668-95d7-ad47e9db823c", "case_id": "c6904c29-db7d-435f-b610-ba0ba3790686", "sequence": 1, "head_hash": "ccc61237dded8b03e503f4b0a02143f209e270bd761dbe1511f127530945cfd0"}
+{"ts": "2026-12-29T11:33:31.323770+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "6896c6e3-1968-4668-95d7-ad47e9db823c", "method": "POST", "path": "/api/v1/ingest", "status": 202, "latency_ms": 46}
+{"ts": "2026-12-29T11:33:31.363993+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "c6904c29-db7d-435f-b610-ba0ba3790686", "sequence": 2, "head_hash": "9d6e25f79ffea9d89ca1f3a8709c39b154a18697c7b1100bcf56d3e6d7b9f71d"}
+{"ts": "2026-12-29T11:33:31.538839+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "c6904c29-db7d-435f-b610-ba0ba3790686", "sequence": 3, "head_hash": "78392510d49063ced799ab4d5f2802220c4763e04e6bcec4c6c42e2b14bc96bd"}
+{"ts": "2026-12-29T11:33:31.561212+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "c6904c29-db7d-435f-b610-ba0ba3790686", "sequence": 4, "head_hash": "06761b10ae767eba0fefe1e014cfbf642ee3724bfb8dfe18aa7a0f38560e9642"}
+{"ts": "2026-12-29T11:33:31.574852+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "c6904c29-db7d-435f-b610-ba0ba3790686", "sequence": 5, "head_hash": "d6769a92f4edbdd0eef9f123ed2a40bf16a56dda2a0741911545f20beb3e1740"}
+{"ts": "2026-12-29T11:33:31.586376+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "c6904c29-db7d-435f-b610-ba0ba3790686", "sequence": 6, "head_hash": "486b8e333398fb3db1ce0fbde2f4d9a926515ccf4c66d6ad2b5d0519875277b5"}
+{"ts": "2026-12-29T11:33:31.612815+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "063b0091-2a15-425b-8ae0-d056b2095a49", "method": "GET", "path": "/api/v1/cases/c6904c29-db7d-435f-b610-ba0ba3790686/verify-chain", "status": 200, "latency_ms": 0}
+{"ts": "2026-12-29T11:33:31.620794+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "1dd84e4a-fccf-4313-b1a0-6026495c7182", "method": "GET", "path": "/api/v1/cases/c6904c29-db7d-435f-b610-ba0ba3790686", "status": 200, "latency_ms": 14}
+------------------------------ Captured log call ------------------------------
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.api:middleware.py:42 request
+_ test_rewritten_records_are_reported[update cases set host = 'forged' where id = :id-case summary] _
+tests\integration\test_record_consistency.py:75: in test_rewritten_records_are_reported
+    assert not check["records_match"] and expected in check["mismatches"], check["mismatches"]
+               ^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'records_match'
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-29T11:33:31.989291+00:00", "level": "INFO", "logger": "sentinel.app", "msg": "started", "env": "test", "provider_mode": "sim", "providers_configured": ["abuseipdb", "cisa_kev", "nvd", "virustotal", "vulncheck_c2"], "investigator": "simulator:heuristic-v1", "skeptic": "simulator:heuristic-v1", "autoclose_profiles": 1, "workers": 0}
+{"ts": "2026-12-29T11:33:31.989291+00:00", "level": "WARNING", "logger": "sentinel.app", "msg": "simulation_active: results are not real intelligence or model output"}
+----------------------------- Captured log setup ------------------------------
+INFO     sentinel.app:main.py:111 started
+WARNING  sentinel.app:main.py:117 simulation_active: results are not real intelligence or model output
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-29T11:33:32.019520+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "request_id": "4eb188c2-cf4c-4b36-8f48-e554bf5ea343", "case_id": "7ca64ed4-4669-454b-863b-29951659f2fc", "sequence": 1, "head_hash": "951b1a52014e4a5487487c64739f6f4830ad7e011035efdf42858f028f1aeae9"}
+{"ts": "2026-12-29T11:33:32.030963+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "4eb188c2-cf4c-4b36-8f48-e554bf5ea343", "method": "POST", "path": "/api/v1/ingest", "status": 202, "latency_ms": 46}
+{"ts": "2026-12-29T11:33:32.068698+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "7ca64ed4-4669-454b-863b-29951659f2fc", "sequence": 2, "head_hash": "7d0378159229515cd29b21ec696cd8aa78fb42f000e0098e3754f4e86460a7d1"}
+{"ts": "2026-12-29T11:33:32.139158+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "7ca64ed4-4669-454b-863b-29951659f2fc", "sequence": 3, "head_hash": "8017b77a44a763a5cb08571a85e8f7c7689dc49d4fc5b91090b74622fea2a4d0"}
+{"ts": "2026-12-29T11:33:32.158104+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "7ca64ed4-4669-454b-863b-29951659f2fc", "sequence": 4, "head_hash": "ab5471473e629f68ca7c5ce86838a59dcc756b6f23be3b64ea62b98f3057c985"}
+{"ts": "2026-12-29T11:33:32.171614+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "7ca64ed4-4669-454b-863b-29951659f2fc", "sequence": 5, "head_hash": "7f570ecd5dd9d932dbfea5833eff6c424887b2633c11824b7de11723f95944bf"}
+{"ts": "2026-12-29T11:33:32.182937+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "7ca64ed4-4669-454b-863b-29951659f2fc", "sequence": 6, "head_hash": "66f9ac2d2862df3fc99f2e3bbb9f4d827db1a0e85ded41974db44ac315fd94b0"}
+{"ts": "2026-12-29T11:33:32.209360+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "8e3e87b5-fb56-4e7c-aa5c-aaa5deb0dbf8", "method": "GET", "path": "/api/v1/cases/7ca64ed4-4669-454b-863b-29951659f2fc/verify-chain", "status": 200, "latency_ms": 0}
+{"ts": "2026-12-29T11:33:32.214864+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "285f216a-0143-48fc-bf17-55af201cb846", "method": "GET", "path": "/api/v1/cases/7ca64ed4-4669-454b-863b-29951659f2fc", "status": 200, "latency_ms": 15}
+------------------------------ Captured log call ------------------------------
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.api:middleware.py:42 request
+_ test_rewritten_records_are_reported[update cases set indicators = '[]' where id = :id-indicators] _
+tests\integration\test_record_consistency.py:75: in test_rewritten_records_are_reported
+    assert not check["records_match"] and expected in check["mismatches"], check["mismatches"]
+               ^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'records_match'
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-29T11:33:32.462871+00:00", "level": "INFO", "logger": "sentinel.app", "msg": "started", "env": "test", "provider_mode": "sim", "providers_configured": ["abuseipdb", "cisa_kev", "nvd", "virustotal", "vulncheck_c2"], "investigator": "simulator:heuristic-v1", "skeptic": "simulator:heuristic-v1", "autoclose_profiles": 1, "workers": 0}
+{"ts": "2026-12-29T11:33:32.463875+00:00", "level": "WARNING", "logger": "sentinel.app", "msg": "simulation_active: results are not real intelligence or model output"}
+----------------------------- Captured log setup ------------------------------
+INFO     sentinel.app:main.py:111 started
+WARNING  sentinel.app:main.py:117 simulation_active: results are not real intelligence or model output
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-29T11:33:32.492925+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "request_id": "df70e3e3-ccb3-4427-a2a8-3d0c1872819b", "case_id": "de1e6e64-23c4-468c-9dab-f7055894b982", "sequence": 1, "head_hash": "56dc2170e54f78272afe11b665683b9ef7332ee236c9cdae2ad72b56067d647c"}
+{"ts": "2026-12-29T11:33:32.504757+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "df70e3e3-ccb3-4427-a2a8-3d0c1872819b", "method": "POST", "path": "/api/v1/ingest", "status": 202, "latency_ms": 30}
+{"ts": "2026-12-29T11:33:32.543812+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "de1e6e64-23c4-468c-9dab-f7055894b982", "sequence": 2, "head_hash": "3be3be4f3e63e51dd37c75485bd1929c66bc4afdbca27d407267ddcefcdcf8d1"}
+{"ts": "2026-12-29T11:33:32.610281+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "de1e6e64-23c4-468c-9dab-f7055894b982", "sequence": 3, "head_hash": "578da2b3a845a94e93501acd849d036d3a2bf9448068c0b7651975a943b0619e"}
+{"ts": "2026-12-29T11:33:32.630728+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "de1e6e64-23c4-468c-9dab-f7055894b982", "sequence": 4, "head_hash": "b7356bffe073b5e41954a5997c44832d4be0925cb6f983b0fd595e2f2f6a5224"}
+{"ts": "2026-12-29T11:33:32.645756+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "de1e6e64-23c4-468c-9dab-f7055894b982", "sequence": 5, "head_hash": "da31db994759570f48171c65f5679129b5c20095db65ffd72fbc34dd16a3320b"}
+{"ts": "2026-12-29T11:33:32.655844+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "de1e6e64-23c4-468c-9dab-f7055894b982", "sequence": 6, "head_hash": "78b2b1f5b60d3f8c3e68aa689014d7a03254af39812f8ea5871af88466bd8fda"}
+{"ts": "2026-12-29T11:33:32.682420+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "55cfe1fb-7f4f-4054-8f51-d5f616858586", "method": "GET", "path": "/api/v1/cases/de1e6e64-23c4-468c-9dab-f7055894b982/verify-chain", "status": 200, "latency_ms": 15}
+{"ts": "2026-12-29T11:33:32.689071+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "7654c4f8-c24f-4177-b619-f16838dcf5ce", "method": "GET", "path": "/api/v1/cases/de1e6e64-23c4-468c-9dab-f7055894b982", "status": 200, "latency_ms": 0}
+------------------------------ Captured log call ------------------------------
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.api:middleware.py:42 request
+_ test_rewritten_records_are_reported[update cases set verdict = 'benign' where id = :id-verdict or risk] _
+tests\integration\test_record_consistency.py:75: in test_rewritten_records_are_reported
+    assert not check["records_match"] and expected in check["mismatches"], check["mismatches"]
+               ^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'records_match'
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-29T11:33:33.064772+00:00", "level": "INFO", "logger": "sentinel.app", "msg": "started", "env": "test", "provider_mode": "sim", "providers_configured": ["abuseipdb", "cisa_kev", "nvd", "virustotal", "vulncheck_c2"], "investigator": "simulator:heuristic-v1", "skeptic": "simulator:heuristic-v1", "autoclose_profiles": 1, "workers": 0}
+{"ts": "2026-12-29T11:33:33.064772+00:00", "level": "WARNING", "logger": "sentinel.app", "msg": "simulation_active: results are not real intelligence or model output"}
+----------------------------- Captured log setup ------------------------------
+INFO     sentinel.app:main.py:111 started
+WARNING  sentinel.app:main.py:117 simulation_active: results are not real intelligence or model output
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-29T11:33:33.094551+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "request_id": "903475bb-f77f-4abc-9d07-6b14d947a29c", "case_id": "318222b1-bb52-4d2a-94a6-8d15d160d6b8", "sequence": 1, "head_hash": "c227fc726f079da978ef658f48b77644acf4c65ac04b101109ddd0adb5f26f17"}
+{"ts": "2026-12-29T11:33:33.095674+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "903475bb-f77f-4abc-9d07-6b14d947a29c", "method": "POST", "path": "/api/v1/ingest", "status": 202, "latency_ms": 30}
+{"ts": "2026-12-29T11:33:33.140410+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "318222b1-bb52-4d2a-94a6-8d15d160d6b8", "sequence": 2, "head_hash": "14267c8d437fe85fd0a337d8d28288a7e99b26565e61374cb6c8f6735c621941"}
+{"ts": "2026-12-29T11:33:33.213004+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "318222b1-bb52-4d2a-94a6-8d15d160d6b8", "sequence": 3, "head_hash": "665bd86a933632a792376fd9428126162dce54163d51f5158a64b4340aae75d9"}
+{"ts": "2026-12-29T11:33:33.233263+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "318222b1-bb52-4d2a-94a6-8d15d160d6b8", "sequence": 4, "head_hash": "1290a2c61b2dedbb599ab3d9a59b83b823ee185750fd19cbf35ec96a0fa727d3"}
+{"ts": "2026-12-29T11:33:33.248234+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "318222b1-bb52-4d2a-94a6-8d15d160d6b8", "sequence": 5, "head_hash": "ba9c124add5c94544b4fdac234f5e18e648666279c478693b9963c1f2c92af4b"}
+{"ts": "2026-12-29T11:33:33.260033+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "318222b1-bb52-4d2a-94a6-8d15d160d6b8", "sequence": 6, "head_hash": "1d4a1887be89dce8979085b1ac63daa2739befb2e455908ec607bf3540356a7f"}
+{"ts": "2026-12-29T11:33:33.291731+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "beb699cc-39e8-4aba-a2fd-d3cbba024cb1", "method": "GET", "path": "/api/v1/cases/318222b1-bb52-4d2a-94a6-8d15d160d6b8/verify-chain", "status": 200, "latency_ms": 15}
+{"ts": "2026-12-29T11:33:33.298986+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "889017aa-4bc7-4e54-959d-9a9ec4556b99", "method": "GET", "path": "/api/v1/cases/318222b1-bb52-4d2a-94a6-8d15d160d6b8", "status": 200, "latency_ms": 0}
+------------------------------ Captured log call ------------------------------
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.api:middleware.py:42 request
+_ test_rewritten_records_are_reported[update cases set risk_score = 1 where id = :id-verdict or risk] _
+tests\integration\test_record_consistency.py:75: in test_rewritten_records_are_reported
+    assert not check["records_match"] and expected in check["mismatches"], check["mismatches"]
+               ^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'records_match'
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-29T11:33:33.555940+00:00", "level": "INFO", "logger": "sentinel.app", "msg": "started", "env": "test", "provider_mode": "sim", "providers_configured": ["abuseipdb", "cisa_kev", "nvd", "virustotal", "vulncheck_c2"], "investigator": "simulator:heuristic-v1", "skeptic": "simulator:heuristic-v1", "autoclose_profiles": 1, "workers": 0}
+{"ts": "2026-12-29T11:33:33.556961+00:00", "level": "WARNING", "logger": "sentinel.app", "msg": "simulation_active: results are not real intelligence or model output"}
+----------------------------- Captured log setup ------------------------------
+INFO     sentinel.app:main.py:111 started
+WARNING  sentinel.app:main.py:117 simulation_active: results are not real intelligence or model output
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-29T11:33:33.586677+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "request_id": "589273b2-38d4-432a-a6d2-70328e05bb1a", "case_id": "c0be97c2-b71d-4e44-9da2-9fc379f0334b", "sequence": 1, "head_hash": "4c2988263ca1ad8e0bd36e99e922c5ae0ac517a80685e474744c15087b83e295"}
+{"ts": "2026-12-29T11:33:33.598507+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "589273b2-38d4-432a-a6d2-70328e05bb1a", "method": "POST", "path": "/api/v1/ingest", "status": 202, "latency_ms": 30}
+{"ts": "2026-12-29T11:33:33.641895+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "c0be97c2-b71d-4e44-9da2-9fc379f0334b", "sequence": 2, "head_hash": "ea705c121baf6a4cbd153d38b4c7eee4d8fd6ad9c650da3d8bf5b4e452f0262d"}
+{"ts": "2026-12-29T11:33:33.706219+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "c0be97c2-b71d-4e44-9da2-9fc379f0334b", "sequence": 3, "head_hash": "2a9175afbf4408478adf90736cb36cc2daac772bfdafdffabde65450b857fa53"}
+{"ts": "2026-12-29T11:33:33.726687+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "c0be97c2-b71d-4e44-9da2-9fc379f0334b", "sequence": 4, "head_hash": "e76e1a6d5574f4ebf959c9f94c124a7ca8149e6b883cc6f8cf32873d7ae9db0c"}
+{"ts": "2026-12-29T11:33:33.744719+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "c0be97c2-b71d-4e44-9da2-9fc379f0334b", "sequence": 5, "head_hash": "777d6bd5766b1d88faddba6ecf5b99549520f79472fe95b03b287662cfdcf98c"}
+{"ts": "2026-12-29T11:33:33.763058+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "c0be97c2-b71d-4e44-9da2-9fc379f0334b", "sequence": 6, "head_hash": "cc65a7d88b86f1c632b687e1035b7c617454f2a46a379164c1ef956dd507fdbd"}
+{"ts": "2026-12-29T11:33:33.798793+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "10a2b3bf-6124-40ac-b402-ed8139d1e5de", "method": "GET", "path": "/api/v1/cases/c0be97c2-b71d-4e44-9da2-9fc379f0334b/verify-chain", "status": 200, "latency_ms": 0}
+{"ts": "2026-12-29T11:33:33.805945+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "6ccf81a7-a0a1-4f25-ad04-c07b349644e3", "method": "GET", "path": "/api/v1/cases/c0be97c2-b71d-4e44-9da2-9fc379f0334b", "status": 200, "latency_ms": 0}
+------------------------------ Captured log call ------------------------------
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.api:middleware.py:42 request
+____ test_rewritten_records_are_reported[statement6-investigation record] _____
+tests\integration\test_record_consistency.py:75: in test_rewritten_records_are_reported
+    assert not check["records_match"] and expected in check["mismatches"], check["mismatches"]
+               ^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'records_match'
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-29T11:33:34.150371+00:00", "level": "INFO", "logger": "sentinel.app", "msg": "started", "env": "test", "provider_mode": "sim", "providers_configured": ["abuseipdb", "cisa_kev", "nvd", "virustotal", "vulncheck_c2"], "investigator": "simulator:heuristic-v1", "skeptic": "simulator:heuristic-v1", "autoclose_profiles": 1, "workers": 0}
+{"ts": "2026-12-29T11:33:34.150371+00:00", "level": "WARNING", "logger": "sentinel.app", "msg": "simulation_active: results are not real intelligence or model output"}
+----------------------------- Captured log setup ------------------------------
+INFO     sentinel.app:main.py:111 started
+WARNING  sentinel.app:main.py:117 simulation_active: results are not real intelligence or model output
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-29T11:33:34.180314+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "request_id": "33acca11-f606-43ba-9fc2-0fe03d9b0d94", "case_id": "8378bce9-a2ff-4f0b-8649-00f59fff5f10", "sequence": 1, "head_hash": "4c38c8065f3b196f7acea924cada73baf777ecd9d715bbdb28d6b3a521f4fe28"}
+{"ts": "2026-12-29T11:33:34.191269+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "33acca11-f606-43ba-9fc2-0fe03d9b0d94", "method": "POST", "path": "/api/v1/ingest", "status": 202, "latency_ms": 30}
+{"ts": "2026-12-29T11:33:34.233853+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "8378bce9-a2ff-4f0b-8649-00f59fff5f10", "sequence": 2, "head_hash": "69ef0abb17677938cc084b4ae96fb2d4afb18fadf04ea50ffd28430392d48428"}
+{"ts": "2026-12-29T11:33:34.299028+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "8378bce9-a2ff-4f0b-8649-00f59fff5f10", "sequence": 3, "head_hash": "3061b36a047b1bfc39c6f32c723233e1ee538f3c957992e47976625294e7d573"}
+{"ts": "2026-12-29T11:33:34.317552+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "8378bce9-a2ff-4f0b-8649-00f59fff5f10", "sequence": 4, "head_hash": "fe900e5f36e5d42256eae1b58eb6422d9acb259dd5b42d2900e7b040c0a999cd"}
+{"ts": "2026-12-29T11:33:34.330225+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "8378bce9-a2ff-4f0b-8649-00f59fff5f10", "sequence": 5, "head_hash": "dd8d4900c8df789329375f87bf2afa9f22942c4c50d9e21b95e79da204f091d6"}
+{"ts": "2026-12-29T11:33:34.346625+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "8378bce9-a2ff-4f0b-8649-00f59fff5f10", "sequence": 6, "head_hash": "302eccf6d13a643f5f193f293d01419e06612583e5cdbb4ccece022367d7fcdb"}
+{"ts": "2026-12-29T11:33:34.377715+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "14e81fcb-79e7-49c0-bc6d-a85394d0f0ed", "method": "GET", "path": "/api/v1/cases/8378bce9-a2ff-4f0b-8649-00f59fff5f10/verify-chain", "status": 200, "latency_ms": 0}
+{"ts": "2026-12-29T11:33:34.384724+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "fa8cb10f-466d-4358-9f9f-f15cdf7cb956", "method": "GET", "path": "/api/v1/cases/8378bce9-a2ff-4f0b-8649-00f59fff5f10", "status": 200, "latency_ms": 0}
+------------------------------ Captured log call ------------------------------
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.api:middleware.py:42 request
+_ test_rewritten_records_are_reported[update cases set investigation = jsonb_set(investigation, '{evidence}', '[]') where id = :id-investigation record] _
+tests\integration\test_record_consistency.py:75: in test_rewritten_records_are_reported
+    assert not check["records_match"] and expected in check["mismatches"], check["mismatches"]
+               ^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'records_match'
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-29T11:33:34.747990+00:00", "level": "INFO", "logger": "sentinel.app", "msg": "started", "env": "test", "provider_mode": "sim", "providers_configured": ["abuseipdb", "cisa_kev", "nvd", "virustotal", "vulncheck_c2"], "investigator": "simulator:heuristic-v1", "skeptic": "simulator:heuristic-v1", "autoclose_profiles": 1, "workers": 0}
+{"ts": "2026-12-29T11:33:34.748988+00:00", "level": "WARNING", "logger": "sentinel.app", "msg": "simulation_active: results are not real intelligence or model output"}
+----------------------------- Captured log setup ------------------------------
+INFO     sentinel.app:main.py:111 started
+WARNING  sentinel.app:main.py:117 simulation_active: results are not real intelligence or model output
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-29T11:33:34.781063+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "request_id": "93a208a7-c93f-46b6-80ec-8ab01f722e6d", "case_id": "c8ead4a5-cff0-41ed-85ac-1678626af41d", "sequence": 1, "head_hash": "5af7e899f65ecc4e6976f526ba7d323f151dfc8f094bfc93ff3d0726209e5d30"}
+{"ts": "2026-12-29T11:33:34.792460+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "93a208a7-c93f-46b6-80ec-8ab01f722e6d", "method": "POST", "path": "/api/v1/ingest", "status": 202, "latency_ms": 47}
+{"ts": "2026-12-29T11:33:34.837080+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "c8ead4a5-cff0-41ed-85ac-1678626af41d", "sequence": 2, "head_hash": "471a7f500e2d59f743bc7bc85b65d9aba41965062ce97edc09fe141e27e89868"}
+{"ts": "2026-12-29T11:33:34.917832+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "c8ead4a5-cff0-41ed-85ac-1678626af41d", "sequence": 3, "head_hash": "e1bb8ce781abdecdbb8501e7a44d8b51caa07a2666259be4e050e436b7a2a761"}
+{"ts": "2026-12-29T11:33:34.937551+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "c8ead4a5-cff0-41ed-85ac-1678626af41d", "sequence": 4, "head_hash": "cb0fa3390adfb0411dd237fd650936ce62f30e039ae37496775ea7d2864a87c9"}
+{"ts": "2026-12-29T11:33:34.949064+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "c8ead4a5-cff0-41ed-85ac-1678626af41d", "sequence": 5, "head_hash": "5da569fa732215b7f6f40498fa136881bdaff435109038a9c5def9ad42ce2b03"}
+{"ts": "2026-12-29T11:33:34.960560+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "c8ead4a5-cff0-41ed-85ac-1678626af41d", "sequence": 6, "head_hash": "a7a469b67f63d5361f59e71db5dc2f52affb1da0fd1258c9678fa3329d3ca33f"}
+{"ts": "2026-12-29T11:33:34.987640+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "7c4971bc-3178-4d2e-b12c-429cb300625d", "method": "GET", "path": "/api/v1/cases/c8ead4a5-cff0-41ed-85ac-1678626af41d/verify-chain", "status": 200, "latency_ms": 0}
+{"ts": "2026-12-29T11:33:34.992645+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "414bfad8-791d-4df7-bf7e-95634430a6ef", "method": "GET", "path": "/api/v1/cases/c8ead4a5-cff0-41ed-85ac-1678626af41d", "status": 200, "latency_ms": 0}
+------------------------------ Captured log call ------------------------------
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.api:middleware.py:42 request
+_ test_rewritten_records_are_reported[update cases set status = 'CONTAINMENT_APPROVED' where id = :id-status] _
+tests\integration\test_record_consistency.py:75: in test_rewritten_records_are_reported
+    assert not check["records_match"] and expected in check["mismatches"], check["mismatches"]
+               ^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'records_match'
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-29T11:33:35.353447+00:00", "level": "INFO", "logger": "sentinel.app", "msg": "started", "env": "test", "provider_mode": "sim", "providers_configured": ["abuseipdb", "cisa_kev", "nvd", "virustotal", "vulncheck_c2"], "investigator": "simulator:heuristic-v1", "skeptic": "simulator:heuristic-v1", "autoclose_profiles": 1, "workers": 0}
+{"ts": "2026-12-29T11:33:35.353447+00:00", "level": "WARNING", "logger": "sentinel.app", "msg": "simulation_active: results are not real intelligence or model output"}
+----------------------------- Captured log setup ------------------------------
+INFO     sentinel.app:main.py:111 started
+WARNING  sentinel.app:main.py:117 simulation_active: results are not real intelligence or model output
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-29T11:33:35.380550+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "request_id": "f2c3e934-27f8-45f7-9c64-0bedc787b4ee", "case_id": "9b11d35e-71f3-4eb0-b6c7-4d69f08adfed", "sequence": 1, "head_hash": "c57afed11a717d6feb4225d9c78df44017d305ff0679ee2128c3d08b78cb467f"}
+{"ts": "2026-12-29T11:33:35.392155+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "f2c3e934-27f8-45f7-9c64-0bedc787b4ee", "method": "POST", "path": "/api/v1/ingest", "status": 202, "latency_ms": 30}
+{"ts": "2026-12-29T11:33:35.433396+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "9b11d35e-71f3-4eb0-b6c7-4d69f08adfed", "sequence": 2, "head_hash": "399b8116412894af6baa1432b80309192233b2e0ec15be7ba4990e20c7e8f913"}
+{"ts": "2026-12-29T11:33:35.501057+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "9b11d35e-71f3-4eb0-b6c7-4d69f08adfed", "sequence": 3, "head_hash": "2dcc5178d5d9d9f8043effcf56fff23f4dc6f028e167a8785af32d38e522e261"}
+{"ts": "2026-12-29T11:33:35.519149+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "9b11d35e-71f3-4eb0-b6c7-4d69f08adfed", "sequence": 4, "head_hash": "920fb82facc647b9816e53603a719aaf87da7e445872ff5becd41759c8983f3a"}
+{"ts": "2026-12-29T11:33:35.529764+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "9b11d35e-71f3-4eb0-b6c7-4d69f08adfed", "sequence": 5, "head_hash": "90c5727421663102c9b929784931c65158e8598da200f7f858a7551664e381d7"}
+{"ts": "2026-12-29T11:33:35.536206+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "9b11d35e-71f3-4eb0-b6c7-4d69f08adfed", "sequence": 6, "head_hash": "fb598c30cc2b985ee6748d21524902f2f920d6e07bd1b62d73164a34f5059bcb"}
+{"ts": "2026-12-29T11:33:35.571611+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "d29ebabe-036e-448d-8380-a2bc7b06e4b7", "method": "GET", "path": "/api/v1/cases/9b11d35e-71f3-4eb0-b6c7-4d69f08adfed/verify-chain", "status": 200, "latency_ms": 0}
+{"ts": "2026-12-29T11:33:35.578370+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "818b9429-9630-476f-bc6e-9dbc3b24ad21", "method": "GET", "path": "/api/v1/cases/9b11d35e-71f3-4eb0-b6c7-4d69f08adfed", "status": 200, "latency_ms": 15}
+------------------------------ Captured log call ------------------------------
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.api:middleware.py:42 request
+______ test_rewritten_records_are_reported[statement9-analyst decisions] ______
+tests\integration\test_record_consistency.py:75: in test_rewritten_records_are_reported
+    assert not check["records_match"] and expected in check["mismatches"], check["mismatches"]
+               ^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'records_match'
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-29T11:33:35.947284+00:00", "level": "INFO", "logger": "sentinel.app", "msg": "started", "env": "test", "provider_mode": "sim", "providers_configured": ["abuseipdb", "cisa_kev", "nvd", "virustotal", "vulncheck_c2"], "investigator": "simulator:heuristic-v1", "skeptic": "simulator:heuristic-v1", "autoclose_profiles": 1, "workers": 0}
+{"ts": "2026-12-29T11:33:35.947284+00:00", "level": "WARNING", "logger": "sentinel.app", "msg": "simulation_active: results are not real intelligence or model output"}
+----------------------------- Captured log setup ------------------------------
+INFO     sentinel.app:main.py:111 started
+WARNING  sentinel.app:main.py:117 simulation_active: results are not real intelligence or model output
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-29T11:33:35.975328+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "request_id": "d4ca6054-3959-4a7e-a929-d97c160348bd", "case_id": "6ab97382-0f00-4dbb-97ea-560f085ef46d", "sequence": 1, "head_hash": "149737cd90c8743d68d522fe4ba27ba1760786e101e8b6afe6d9635ab4ab446f"}
+{"ts": "2026-12-29T11:33:35.986917+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "d4ca6054-3959-4a7e-a929-d97c160348bd", "method": "POST", "path": "/api/v1/ingest", "status": 202, "latency_ms": 32}
+{"ts": "2026-12-29T11:33:36.026890+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "6ab97382-0f00-4dbb-97ea-560f085ef46d", "sequence": 2, "head_hash": "8863e397b943338827db732c67f18242e92844cd068f4e652aaa5ff22766c911"}
+{"ts": "2026-12-29T11:33:36.093280+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "6ab97382-0f00-4dbb-97ea-560f085ef46d", "sequence": 3, "head_hash": "fac6e94c368f2b4e0dde92473ef312d36c73e5a4c5fb8d3d6706d43d93f9cae9"}
+{"ts": "2026-12-29T11:33:36.115105+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "6ab97382-0f00-4dbb-97ea-560f085ef46d", "sequence": 4, "head_hash": "3a86b86fd590f01a2972311425b7c4552b0c7f787aa38f6ef0127f8cd6021ecf"}
+{"ts": "2026-12-29T11:33:36.126646+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "6ab97382-0f00-4dbb-97ea-560f085ef46d", "sequence": 5, "head_hash": "904ee546019b1c507955350900285d382d5fcbcac1d9a8f13b81200a27d8fe85"}
+{"ts": "2026-12-29T11:33:36.137562+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "6ab97382-0f00-4dbb-97ea-560f085ef46d", "sequence": 6, "head_hash": "8c9f3d2af251068bf122fac791ec0ce737ba6d1c4e029ee2e9878d2c189a434f"}
+{"ts": "2026-12-29T11:33:36.166975+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "925abc1b-f8fe-4423-a16a-ae4749f2d684", "method": "GET", "path": "/api/v1/cases/6ab97382-0f00-4dbb-97ea-560f085ef46d/verify-chain", "status": 200, "latency_ms": 15}
+{"ts": "2026-12-29T11:33:36.173069+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "c25960ad-417e-45bc-8f68-c7488be50ab1", "method": "GET", "path": "/api/v1/cases/6ab97382-0f00-4dbb-97ea-560f085ef46d", "status": 200, "latency_ms": 0}
+------------------------------ Captured log call ------------------------------
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.api:middleware.py:42 request
+______________ test_a_broken_chain_is_also_reported_on_the_case _______________
+tests\integration\test_record_consistency.py:86: in test_a_broken_chain_is_also_reported_on_the_case
+    assert not check["valid"] and "ledger chain" in detail["record_mismatches"]
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'record_mismatches'
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-29T11:33:36.540405+00:00", "level": "INFO", "logger": "sentinel.app", "msg": "started", "env": "test", "provider_mode": "sim", "providers_configured": ["abuseipdb", "cisa_kev", "nvd", "virustotal", "vulncheck_c2"], "investigator": "simulator:heuristic-v1", "skeptic": "simulator:heuristic-v1", "autoclose_profiles": 1, "workers": 0}
+{"ts": "2026-12-29T11:33:36.540405+00:00", "level": "WARNING", "logger": "sentinel.app", "msg": "simulation_active: results are not real intelligence or model output"}
+----------------------------- Captured log setup ------------------------------
+INFO     sentinel.app:main.py:111 started
+WARNING  sentinel.app:main.py:117 simulation_active: results are not real intelligence or model output
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-29T11:33:36.574732+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "request_id": "b1a70ffa-8f4b-42b5-8a72-dbad1ef87cee", "case_id": "4419b6f0-4cc2-40b7-86d2-baf5b92beced", "sequence": 1, "head_hash": "917a96eea7e264f99106d9347f7c818c17e7c35bbca94a862301e2ae7a54f916"}
+{"ts": "2026-12-29T11:33:36.587073+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "b1a70ffa-8f4b-42b5-8a72-dbad1ef87cee", "method": "POST", "path": "/api/v1/ingest", "status": 202, "latency_ms": 30}
+{"ts": "2026-12-29T11:33:36.629276+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "4419b6f0-4cc2-40b7-86d2-baf5b92beced", "sequence": 2, "head_hash": "ea243c7c6083cb4f0cfb03307e995b9f9bb7ddcf2351a19ecb79e0813b430d01"}
+{"ts": "2026-12-29T11:33:36.643795+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "4419b6f0-4cc2-40b7-86d2-baf5b92beced", "sequence": 3, "head_hash": "873a85017b69346f31926e10ef8bb1093c2a9372c9880d282dfd41ce22ad8231"}
+{"ts": "2026-12-29T11:33:36.661379+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "4419b6f0-4cc2-40b7-86d2-baf5b92beced", "sequence": 4, "head_hash": "6a46c2b2b9bf1cf3edc052aaf427bee17cadb6455ac3c218baa205ba452d416e"}
+{"ts": "2026-12-29T11:33:36.673976+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "4419b6f0-4cc2-40b7-86d2-baf5b92beced", "sequence": 5, "head_hash": "23e53bc33604c83b8db860dafe4370d059fcd673f6ddd3793732672611e79333"}
+{"ts": "2026-12-29T11:33:36.686072+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "4419b6f0-4cc2-40b7-86d2-baf5b92beced", "sequence": 6, "head_hash": "63925f4f4c7c9434c930cb3e3a31f5f640dbd8ff4e58b68f08d0eb8a998f792f"}
+{"ts": "2026-12-29T11:33:36.708464+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "e25d4cc3-4e1e-4b7d-b72f-6d02ba1e71a6", "method": "GET", "path": "/api/v1/cases/4419b6f0-4cc2-40b7-86d2-baf5b92beced/verify-chain", "status": 200, "latency_ms": 0}
+{"ts": "2026-12-29T11:33:36.717245+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "15e06e22-6833-4e8b-ab8c-f4a3b33deb84", "method": "GET", "path": "/api/v1/cases/4419b6f0-4cc2-40b7-86d2-baf5b92beced", "status": 200, "latency_ms": 15}
+------------------------------ Captured log call ------------------------------
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.api:middleware.py:42 request
+__________ test_an_abandoned_case_is_reclaimable_within_two_minutes ___________
+tests\integration\test_worker_lease.py:29: in test_an_abandoned_case_is_reclaimable_within_two_minutes
+    assert lease - datetime.now(timezone.utc) <= timedelta(minutes=2)
+E   assert (datetime.datetime(2026, 12, 29, 11, 48, 37, 84895, tzinfo=datetime.timezone.utc) - datetime.datetime(2026, 12, 29, 11, 33, 37, 91360, tzinfo=datetime.timezone.utc)) <= datetime.timedelta(seconds=120)
+E    +  where datetime.datetime(2026, 12, 29, 11, 33, 37, 91360, tzinfo=datetime.timezone.utc) = <built-in method now of type object at 0x00007FFB668E3B90>(datetime.timezone.utc)
+E    +    where <built-in method now of type object at 0x00007FFB668E3B90> = datetime.now
+E    +    and   datetime.timezone.utc = timezone.utc
+E    +  and   datetime.timedelta(seconds=120) = timedelta(minutes=2)
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-29T11:33:37.073358+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "a10ad8fd-2071-4807-914f-37ad747f0de6", "sequence": 1, "head_hash": "833a52091ae421546dc6921b79530689b80dd52767f419d3b4e3e1093b21441e"}
+------------------------------ Captured log call ------------------------------
+INFO     sentinel.ledger:service.py:57 ledger_head
+____________________ test_a_working_worker_keeps_its_lease ____________________
+tests\integration\test_worker_lease.py:40: in test_a_working_worker_keeps_its_lease
+    assert await other.claim() is None, "a live investigation was taken over"
+E   AssertionError: a live investigation was taken over
+E   assert UUID('8a75a341-b4e7-4d81-9a1f-d4321b70b93e') is None
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-29T11:33:37.552699+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "8a75a341-b4e7-4d81-9a1f-d4321b70b93e", "sequence": 1, "head_hash": "c8bfc4e0f492070f4d965c6dbb64f80f4c79bffdf5aec9ee526e0a2742d453ec"}
+{"ts": "2026-12-29T11:33:37.598602+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "8a75a341-b4e7-4d81-9a1f-d4321b70b93e", "sequence": 2, "head_hash": "3fcb8d576955459412299c323bd2b12e203c967f52868cff007fa2936707ffdd"}
+{"ts": "2026-12-29T11:33:37.609891+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "8a75a341-b4e7-4d81-9a1f-d4321b70b93e", "sequence": 3, "head_hash": "d98563e8f4b0f3a6317df5eaf2778c41543fd55963a8bf85b21e4bfeecfe4262"}
+------------------------------ Captured log call ------------------------------
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+=========================== short test summary info ===========================
+FAILED tests/integration/test_record_consistency.py::test_untouched_cases_match_their_ledger
+FAILED tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[update alerts set raw_payload = jsonb_set(raw_payload, '{title}', '"forged"') where case_id = :id-original alert]
+FAILED tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[update cases set title = 'forged' where id = :id-case summary]
+FAILED tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[update cases set host = 'forged' where id = :id-case summary]
+FAILED tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[update cases set indicators = '[]' where id = :id-indicators]
+FAILED tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[update cases set verdict = 'benign' where id = :id-verdict or risk]
+FAILED tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[update cases set risk_score = 1 where id = :id-verdict or risk]
+FAILED tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[statement6-investigation record]
+FAILED tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[update cases set investigation = jsonb_set(investigation, '{evidence}', '[]') where id = :id-investigation record]
+FAILED tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[update cases set status = 'CONTAINMENT_APPROVED' where id = :id-status]
+FAILED tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[statement9-analyst decisions]
+FAILED tests/integration/test_record_consistency.py::test_a_broken_chain_is_also_reported_on_the_case
+FAILED tests/integration/test_worker_lease.py::test_an_abandoned_case_is_reclaimable_within_two_minutes
+FAILED tests/integration/test_worker_lease.py::test_a_working_worker_keeps_its_lease
+14 failed in 15.65s

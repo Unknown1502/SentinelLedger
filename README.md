@@ -9,7 +9,8 @@ Containment is **dry-run only**. Nothing in this repository executes an action a
 | Area | State |
 |---|---|
 | Backend, ledger, quota broker, policy gate, approvals, dashboard | Implemented, tested against PostgreSQL 17 |
-| `docker compose up --build` | **Not verified.** The development machine cannot run Docker. The compose file passes `docker compose config`; the images have never been built |
+| `docker compose up --build` | **Not verified.** The development machine cannot run Docker. The compose file passes `docker compose config`; the images have never been built. The `verify` workflow is what builds them |
+| Hosted demonstration | Not deployed. Steps in [deploy/DEPLOY.md](deploy/DEPLOY.md) |
 | Live providers | NVD, CISA KEV and a local Ollama model verified. AbuseIPDB, VulnCheck, VirusTotal and Claude are **not verified** (no credentials) |
 | Benchmark with the simulated model | No injection case closes. One of five did before the closure rule was changed ([ADR-006](docs/adr/ADR-006-verified-clean-before-closure.md)); see [known limitations](docs/KNOWN_LIMITATIONS.md) |
 
@@ -150,7 +151,7 @@ Reports land in `eval/reports/`. A simulated-model run measures the pipeline and
 
 - Put a TLS reverse proxy in front of the dashboard and API. It must pass the original `Host` header, add HSTS, and limit request size and connection rate.
 - Keep secrets in a secret manager, and rotate the API tokens. Tokens are shared per name; there is no per-user sign-in, and revoking one means restarting the API.
-- Give the application a database role that does not own the tables, so it cannot drop the append-only triggers.
+- Give the application a database role that does not own the tables, so it cannot drop the append-only triggers: `deploy/provision_db.py` creates one.
 - Ship logs off the host. Each new ledger head hash is logged, which is the only external copy of the chain.
 - Pin the base images by digest, back up the database and set a retention period.
 - Run one API instance. Rate limits are held in memory.
@@ -159,7 +160,7 @@ Read [known limitations](docs/KNOWN_LIMITATIONS.md) and the [threat model](docs/
 
 ## Third-party components
 
-All installed from public registries at the versions in `backend/requirements.lock` and `frontend/package-lock.json`. No third-party source code is copied into this repository.
+All installed from public registries at the versions in `backend/requirements.lock` and `frontend/package-lock.json`. No third-party source code is copied into this repository. Every package and its licence: [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md). Project history: [PROVENANCE](PROVENANCE.md).
 
 - Backend: FastAPI, Uvicorn, Pydantic, SQLAlchemy, asyncpg, psycopg, Alembic, HTTPX, LangGraph and its PostgreSQL checkpointer, the Anthropic SDK
 - Frontend: Next.js, React, TypeScript, Tailwind CSS, TanStack Table, Lucide

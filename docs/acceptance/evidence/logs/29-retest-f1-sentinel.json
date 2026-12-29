@@ -1,0 +1,8 @@
+[
+ {
+  "at": "2026-12-29T11:54:22+00:00",
+  "check": "sentinel: scan of every existing case before new tampering",
+  "ok": null,
+  "detail": "62 cases, 0 flagged: {}"
+ }
+]

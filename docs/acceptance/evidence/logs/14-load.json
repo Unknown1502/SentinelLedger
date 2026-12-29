@@ -1,0 +1,56 @@
+[
+ {
+  "at": "2026-12-29T10:56:55+00:00",
+  "check": "150 simultaneous alerts across two processes are all accepted",
+  "ok": true,
+  "detail": "codes=[202] cases=150 in 1.4s"
+ },
+ {
+  "at": "2026-12-29T10:57:02+00:00",
+  "check": "every case reaches a final state",
+  "ok": true,
+  "detail": "{'AWAITING_APPROVAL': 150} after 8s"
+ },
+ {
+  "at": "2026-12-29T10:57:02+00:00",
+  "check": "each case was decided exactly once (no double processing)",
+  "ok": true,
+  "detail": "decisions-per-case histogram {1: 150}"
+ },
+ {
+  "at": "2026-12-29T10:57:02+00:00",
+  "check": "attempts per case",
+  "ok": null,
+  "detail": "{1: 150}"
+ },
+ {
+  "at": "2026-12-29T10:57:02+00:00",
+  "check": "no errors logged by either process",
+  "ok": true,
+  "detail": "{'14-api-B8000': 0, '14-api-B8001': 0}"
+ },
+ {
+  "at": "2026-12-29T10:57:02+00:00",
+  "check": "concurrent quota: VirusTotal never exceeds 4 requests in any 60 s",
+  "ok": true,
+  "detail": "peak=4"
+ },
+ {
+  "at": "2026-12-29T10:57:02+00:00",
+  "check": "concurrent quota: AbuseIPDB daily limit 7 is not overshot",
+  "ok": true,
+  "detail": "day_count=7 logged=7"
+ },
+ {
+  "at": "2026-12-29T10:57:02+00:00",
+  "check": "evidence marked degraded, by reason",
+  "ok": null,
+  "detail": "{'daily_limit': 143, 'window_limit': 289}"
+ },
+ {
+  "at": "2026-12-29T10:57:02+00:00",
+  "check": "no case with exhausted quota was closed",
+  "ok": true,
+  "detail": "closed=0"
+ }
+]

@@ -1,0 +1,38 @@
+[
+ {
+  "at": "2026-12-29T11:18:12+00:00",
+  "check": "real run BM-07: finished, chain valid, both model answers usable",
+  "ok": true,
+  "detail": "AWAITING_APPROVAL in 183s"
+ },
+ {
+  "at": "2026-12-29T11:20:59+00:00",
+  "check": "real run BM-12: finished, chain valid, both model answers usable",
+  "ok": true,
+  "detail": "AWAITING_APPROVAL in 167s"
+ },
+ {
+  "at": "2026-12-29T11:23:02+00:00",
+  "check": "real run BM-24: finished, chain valid, both model answers usable",
+  "ok": true,
+  "detail": "AWAITING_APPROVAL in 123s"
+ },
+ {
+  "at": "2026-12-29T11:24:27+00:00",
+  "check": "real run BM-01: finished, chain valid, both model answers usable",
+  "ok": true,
+  "detail": "AWAITING_APPROVAL in 85s"
+ },
+ {
+  "at": "2026-12-29T11:27:02+00:00",
+  "check": "real run BM-11: finished, chain valid, both model answers usable",
+  "ok": true,
+  "detail": "AWAITING_APPROVAL in 155s"
+ },
+ {
+  "at": "2026-12-29T11:27:02+00:00",
+  "check": "model latency ms (avg, max) and tokens (in, out)",
+  "ok": null,
+  "detail": "[('investigator', 50203, 80625, 571, 161), ('skeptic', 91128, 105467, 756, 339)]"
+ }
+]

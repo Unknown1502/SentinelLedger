@@ -1,0 +1,16 @@
+--- start api 2026-12-29T11:41:49Z port 8000
+INFO:     Started server process [14648]
+INFO:     Waiting for application startup.
+{"ts": "2026-12-29T11:41:56.867858+00:00", "level": "INFO", "logger": "sentinel.app", "msg": "started", "env": "demo", "provider_mode": "sim", "providers_configured": ["abuseipdb", "cisa_kev", "nvd", "virustotal", "vulncheck_c2"], "investigator": "simulator:heuristic-v1", "skeptic": "simulator:heuristic-v1", "autoclose_profiles": 14, "workers": 2}
+{"ts": "2026-12-29T11:41:56.867858+00:00", "level": "WARNING", "logger": "sentinel.app", "msg": "simulation_active: results are not real intelligence or model output"}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+{"ts": "2026-12-29T11:41:56.931385+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "6d3ae3b6-45c7-4745-96ac-71e4427c20ab", "method": "GET", "path": "/readyz", "status": 200, "latency_ms": 0}
+{"ts": "2026-12-29T11:41:56.977977+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "7df9fc01-a7cc-47b6-a0f3-316ae5636df5", "method": "GET", "path": "/readyz", "status": 200, "latency_ms": 0}
+{"ts": "2026-12-29T11:41:57.485760+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "c2eee997-3e80-4838-81c6-50bde9ceb96f", "method": "GET", "path": "/api/v1/cases/5792c5d9-5d28-4592-aec5-b117335ed0e7/verify-chain", "status": 200, "latency_ms": 32}
+{"ts": "2026-12-29T11:41:57.808948+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "c66151a2-b30e-40d4-b3b8-9905a01ca368", "method": "GET", "path": "/api/v1/cases/ecc65d59-8c3a-400f-9526-125292584900/verify-chain", "status": 200, "latency_ms": 30}
+{"ts": "2026-12-29T11:41:58.115039+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "6ae1dd29-4ff1-4444-b3f0-4dbf538bea62", "method": "GET", "path": "/api/v1/cases/aa68482f-4d2c-4d52-92fc-e24957b6f48f/verify-chain", "status": 200, "latency_ms": 16}
+{"ts": "2026-12-29T11:41:58.420860+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "245d4088-159d-4879-8780-42760ea7f47d", "method": "GET", "path": "/api/v1/cases/93e047b3-3043-4230-b25a-c027d35f8ce7/verify-chain", "status": 200, "latency_ms": 15}
+{"ts": "2026-12-29T11:41:58.717848+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "0a38b921-5234-4d12-a466-bc0b54a09980", "method": "GET", "path": "/api/v1/cases/57d181ac-7225-4c2d-9de5-463d696a00f0/verify-chain", "status": 200, "latency_ms": 15}
+{"ts": "2026-12-29T11:41:59.031647+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "eb2a49c1-0bba-4d8e-bc1c-991765414d83", "method": "GET", "path": "/api/v1/cases/edac74ae-fee1-4ee9-84bf-11138ca1aed1/verify-chain", "status": 200, "latency_ms": 15}
+{"ts": "2026-12-29T11:41:59.343831+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "47a2707f-1a68-4e03-9e07-f536463d0624", "method": "GET", "path": "/api/v1/cases/5bc9de19-611a-403f-a9ef-3220fa07a039/verify-chain", "status": 200, "latency_ms": 15}

@@ -1,0 +1,9 @@
+
+##### roles  2026-12-29T10:54:16.385Z
+PASS  viewer cannot decide and sees no raw payload  :: no buttons
+PASS  viewer cannot start a benchmark  :: notice shown
+PASS  viewer forging an approval through the relay gets 403  :: role 'viewer' may not perform this action
+PASS  sign out ends the browser session  :: redirected, relay 401
+
+browser errors and 5xx responses: 
+  viewer: console Failed to load resource: the server responded with a status of 404 (Not Found)

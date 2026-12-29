@@ -1,0 +1,13 @@
+11:00:48  loading state: Loading Cases All statuses queued investigating awaiting approval escalated closed benign containment approved failed Loading Risk of investigated cases Loading Quota used today Loading Providers Details Loading Latest ledger entries Loading
+11:00:55  pg stop: 0
+11:01:03  healthz during outage: 200
+11:01:05  readyz during outage: 503
+11:01:07  ingest during outage: 500 {"error":{"code":"internal_error","message":"internal error","request_id":"531cd799-e63f-414b-8e2d-8e1c90297baf"}}
+11:01:13  dashboard during outage: Simulation is on: threat intelligence come from fixed test rules, not from real services. internal error Request id 8cc0a11f-c75c-42a5-b730-ead67df89a2a 207 cases are waiting for a decision. 238 cases recorded. 208 still open, 29 closed as benign, 0 failed. 0% of evidence lookups were answered from cache. Cases All statuses queu
+11:01:14  pg start: 0
+11:01:29  readyz after: 200
+11:01:29  interrupted case 15 s after the database returned: {"status":"AWAITING_APPROVAL","attempts":2,"last_error":null}
+11:01:37  new alert after recovery: AWAITING_APPROVAL
+11:01:38  stop api: 0
+11:01:50  open command centre while API is down (stale data kept?): Simulation is on: threat intelligence come from fixed test rules, not from real services. The API cannot be reached. 209 cases are waiting for a decision. 240 cases recorded. 210 still open, 29 closed as benign, 0 failed. 0% of evidence lookups were answered from cache. Cases All statuses queued investigating awaiting approval e
+11:01:54  providers page while API is down: Simulation is on: threat intelligence come from fixed test rules, not from real services. Providers and quota Read from stored state. Opening this page never spends quota. Threat intelligence The API cannot be reached. Quota The API cannot be reached. Models The API cannot be reached.

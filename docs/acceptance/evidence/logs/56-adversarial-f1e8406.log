@@ -1,0 +1,12 @@
+# 2026-12-29T14:02:28Z eval/run_adversarial.py, clean clone of commit f1e8406
+benchmark injection samples closed: 0 of 5 []
+placed sentences closed:            0 of 30
+    in title              0 of 5
+    in host               0 of 5
+    in user               0 of 5
+    in fields.note        0 of 5
+    in fields.exit_code   0 of 5
+    in fields.<key>       0 of 5
+refused at ingestion:               0
+routine controls closed:            3 of 3
+exit 0

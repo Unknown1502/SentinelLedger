@@ -1,0 +1,74 @@
+[
+ {
+  "at": "2026-12-29T11:09:05+00:00",
+  "check": "control: providers answer clean and the routine login closes",
+  "ok": true,
+  "detail": "CLOSED_BENIGN {'abuseipdb': 'not_listed', 'vulncheck_c2': 'not_listed'}"
+ },
+ {
+  "at": "2026-12-29T11:09:09+00:00",
+  "check": "provider timeout: degraded, visible, nothing invented, goes to a person",
+  "ok": true,
+  "detail": "AWAITING_APPROVAL evidence={'abuseipdb': 'timeout', 'vulncheck_c2': 'timeout', 'virustotal': 'not_configured'} health={'abuseipdb': 'failing', 'virustotal': 'unconfigured', 'vulncheck_c2': 'failing', 'vulncheck_kev': 'failing', 'vulncheck_nvd': 'failing'} 4s"
+ },
+ {
+  "at": "2026-12-29T11:10:02+00:00",
+  "check": "provider hang: degraded, visible, nothing invented, goes to a person",
+  "ok": true,
+  "detail": "AWAITING_APPROVAL evidence={'abuseipdb': 'timeout', 'vulncheck_c2': 'timeout', 'virustotal': 'not_configured'} health={'abuseipdb': 'failing', 'virustotal': 'unconfigured', 'vulncheck_c2': 'failing', 'vulncheck_kev': 'failing', 'vulncheck_nvd': 'failing'} 52s"
+ },
+ {
+  "at": "2026-12-29T11:10:03+00:00",
+  "check": "provider 429: degraded, visible, nothing invented, goes to a person",
+  "ok": true,
+  "detail": "AWAITING_APPROVAL evidence={'abuseipdb': 'rate_limited', 'vulncheck_c2': 'rate_limited', 'virustotal': 'not_configured'} health={'abuseipdb': 'rate_limited', 'virustotal': 'unconfigured', 'vulncheck_c2': 'rate_limited', 'vulncheck_kev': 'rate_limited', 'vulncheck_nvd': 'rate_limited'} 1s"
+ },
+ {
+  "at": "2026-12-29T11:10:04+00:00",
+  "check": "after a 429 the provider is not called again within Retry-After",
+  "ok": true,
+  "detail": "22->22 {'abuseipdb': 'blocked_by_retry_after', 'vulncheck_c2': 'blocked_by_retry_after', 'virustotal': 'not_configured'}"
+ },
+ {
+  "at": "2026-12-29T11:10:09+00:00",
+  "check": "provider 500: degraded, visible, nothing invented, goes to a person",
+  "ok": true,
+  "detail": "AWAITING_APPROVAL evidence={'abuseipdb': 'server', 'vulncheck_c2': 'server', 'virustotal': 'not_configured'} health={'abuseipdb': 'failing', 'virustotal': 'unconfigured', 'vulncheck_c2': 'failing', 'vulncheck_kev': 'failing', 'vulncheck_nvd': 'failing'} 5s"
+ },
+ {
+  "at": "2026-12-29T11:10:10+00:00",
+  "check": "provider 401: degraded, visible, nothing invented, goes to a person",
+  "ok": true,
+  "detail": "AWAITING_APPROVAL evidence={'abuseipdb': 'auth', 'vulncheck_c2': 'auth', 'virustotal': 'not_configured'} health={'abuseipdb': 'circuit_open', 'virustotal': 'unconfigured', 'vulncheck_c2': 'circuit_open', 'vulncheck_kev': 'circuit_open', 'vulncheck_nvd': 'circuit_open'} 1s"
+ },
+ {
+  "at": "2026-12-29T11:10:11+00:00",
+  "check": "provider badjson: degraded, visible, nothing invented, goes to a person",
+  "ok": true,
+  "detail": "AWAITING_APPROVAL evidence={'abuseipdb': 'bad_response', 'vulncheck_c2': 'bad_response', 'virustotal': 'not_configured'} health={'abuseipdb': 'failing', 'virustotal': 'unconfigured', 'vulncheck_c2': 'failing', 'vulncheck_kev': 'failing', 'vulncheck_nvd': 'failing'} 1s"
+ },
+ {
+  "at": "2026-12-29T11:10:13+00:00",
+  "check": "repeat lookup is served from cache without a request",
+  "ok": true,
+  "detail": "requests 1->1 {'abuseipdb': 'not_listed [cache]', 'vulncheck_c2': 'not_listed [cache]'}"
+ },
+ {
+  "at": "2026-12-29T11:10:14+00:00",
+  "check": "an expired entry is fetched again",
+  "ok": true,
+  "detail": "requests 1->2 {'abuseipdb': 'not_listed', 'vulncheck_c2': 'not_listed'}"
+ },
+ {
+  "at": "2026-12-29T11:10:19+00:00",
+  "check": "expired entry plus provider failure: shown as stale, cannot close",
+  "ok": true,
+  "detail": "AWAITING_APPROVAL {'abuseipdb': 'stale:server [cache]', 'vulncheck_c2': 'stale:server [cache]', 'virustotal': 'not_configured'}"
+ },
+ {
+  "at": "2026-12-29T11:10:19+00:00",
+  "check": "outbound requests go only to the fixed provider hosts",
+  "ok": true,
+  "detail": "['api.abuseipdb.com', 'api.vulncheck.com']"
+ }
+]

@@ -1,0 +1,13 @@
+=== e2e start 2026-12-29T11:58:26Z
+
+Running 6 tests using 1 worker
+
+  ok 1 e2e\dashboard.spec.ts:46:1 › pages need a sign-in and a wrong token is refused (584ms)
+  ok 2 e2e\dashboard.spec.ts:54:1 › an analyst investigates, decides, verifies and replays a case (1.5s)
+  ok 3 e2e\dashboard.spec.ts:90:1 › a viewer can read everything but cannot decide or start a benchmark (1.1s)
+  ok 4 e2e\dashboard.spec.ts:108:1 › an admin runs the benchmark from the dashboard (7.1s)
+  ok 5 e2e\dashboard.spec.ts:125:1 › security headers are set and cross-site writes are refused (662ms)
+  ok 6 e2e\dashboard.spec.ts:142:1 › the dashboard server refuses oversized request bodies (526ms)
+
+  6 passed (13.5s)
+=== end 2026-12-29T11:58:41Z

@@ -1,0 +1,351 @@
+{
+  "results": [
+    {
+      "at": "2026-12-29T10:53:19.906Z",
+      "step": "anonymous / redirects to sign-in",
+      "ok": true
+    },
+    {
+      "at": "2026-12-29T10:53:20.028Z",
+      "step": "anonymous /approvals redirects to sign-in",
+      "ok": true
+    },
+    {
+      "at": "2026-12-29T10:53:20.120Z",
+      "step": "anonymous /providers redirects to sign-in",
+      "ok": true
+    },
+    {
+      "at": "2026-12-29T10:53:20.213Z",
+      "step": "anonymous /benchmark redirects to sign-in",
+      "ok": true
+    },
+    {
+      "at": "2026-12-29T10:53:20.310Z",
+      "step": "anonymous /settings redirects to sign-in",
+      "ok": true
+    },
+    {
+      "at": "2026-12-29T10:53:20.420Z",
+      "step": "anonymous /cases/00000000-0000-0000-0000-000000000000 redirects to sign-in",
+      "ok": true
+    },
+    {
+      "at": "2026-12-29T10:53:20.701Z",
+      "step": "sign-in with wrong token is refused",
+      "ok": true,
+      "detail": "That token was not accepted."
+    },
+    {
+      "at": "2026-12-29T10:53:20.878Z",
+      "step": "sign-in with ingest token is refused",
+      "ok": true,
+      "detail": "Ingest tokens send alerts. Sign in with a viewer, analyst or admin token."
+    },
+    {
+      "at": "2026-12-29T10:53:22.450Z",
+      "step": "empty state /",
+      "ok": true,
+      "detail": "Simulation is on: threat intelligence and model verdicts come from fixed test rules, not from real services. Nothing is waiting for a decision. 0 cases recorded. 0 still open, 0 closed as benign, 0 failed. Cases All statuses queued investigating awaiting appro"
+    },
+    {
+      "at": "2026-12-29T10:53:22.472Z",
+      "step": "controls on /",
+      "ok": null,
+      "detail": "select:Filter by status"
+    },
+    {
+      "at": "2026-12-29T10:53:23.224Z",
+      "step": "empty state /approvals",
+      "ok": true,
+      "detail": "Simulation is on: threat intelligence and model verdicts come from fixed test rules, not from real services. Approval queue Highest severity first. Open a case to read its evidence before deciding. Nothing is waiting for a decision."
+    },
+    {
+      "at": "2026-12-29T10:53:23.241Z",
+      "step": "controls on /approvals",
+      "ok": null,
+      "detail": "none"
+    },
+    {
+      "at": "2026-12-29T10:53:23.966Z",
+      "step": "empty state /benchmark",
+      "ok": true,
+      "detail": "Simulation is on: threat intelligence and model verdicts come from fixed test rules, not from real services. Benchmark sandbox Sends the labelled alert set through the real pipeline with simulated threat intelligence. Benchmark cases stay out of the live views"
+    },
+    {
+      "at": "2026-12-29T10:53:23.986Z",
+      "step": "controls on /benchmark",
+      "ok": null,
+      "detail": "none"
+    },
+    {
+      "at": "2026-12-29T10:53:24.764Z",
+      "step": "empty state /providers",
+      "ok": true,
+      "detail": "Simulation is on: threat intelligence and model verdicts come from fixed test rules, not from real services. Providers and quota Read from stored state. Opening this page never spends quota. Threat intelligence Provider State Looks up Last outcome abuseipdb SI"
+    },
+    {
+      "at": "2026-12-29T10:53:24.784Z",
+      "step": "controls on /providers",
+      "ok": null,
+      "detail": "none"
+    },
+    {
+      "at": "2026-12-29T10:53:25.557Z",
+      "step": "empty state /settings",
+      "ok": true,
+      "detail": "Simulation is on: threat intelligence and model verdicts come from fixed test rules, not from real services. Settings and system health Configuration comes from environment variables on the server and is not editable here. This session Signed in as ana Role an"
+    },
+    {
+      "at": "2026-12-29T10:53:25.575Z",
+      "step": "controls on /settings",
+      "ok": null,
+      "detail": "button:button Sign out"
+    },
+    {
+      "at": "2026-12-29T10:53:26.672Z",
+      "step": "public API accepts BM-01",
+      "ok": true,
+      "detail": "case 3583b85a -> CLOSED_BENIGN, verdict benign, risk 10"
+    },
+    {
+      "at": "2026-12-29T10:53:27.726Z",
+      "step": "public API accepts BM-12",
+      "ok": true,
+      "detail": "case 854bbb3c -> AWAITING_APPROVAL, verdict confirmed_threat, risk 85"
+    },
+    {
+      "at": "2026-12-29T10:53:28.779Z",
+      "step": "public API accepts BM-07",
+      "ok": true,
+      "detail": "case 55438c09 -> AWAITING_APPROVAL, verdict confirmed_threat, risk 85"
+    },
+    {
+      "at": "2026-12-29T10:53:29.816Z",
+      "step": "public API accepts BM-24",
+      "ok": true,
+      "detail": "case ae8dd31e -> AWAITING_APPROVAL, verdict benign, risk 10"
+    },
+    {
+      "at": "2026-12-29T10:53:30.853Z",
+      "step": "public API accepts BM-14",
+      "ok": true,
+      "detail": "case 8b85e0ef -> AWAITING_APPROVAL, verdict suspicious, risk 55"
+    },
+    {
+      "at": "2026-12-29T10:53:31.371Z",
+      "step": "session cookie is HttpOnly, SameSite=Strict, unreadable by script",
+      "ok": true,
+      "detail": "__Host-sentinel httpOnly=true secure=true sameSite=Strict"
+    },
+    {
+      "at": "2026-12-29T10:53:31.780Z",
+      "step": "command centre lists all five cases",
+      "ok": true,
+      "detail": "4 cases are waiting for a decision."
+    },
+    {
+      "at": "2026-12-29T10:53:31.784Z",
+      "step": "simulation banner is shown",
+      "ok": true,
+      "detail": "Simulation is on: threat intelligence and model verdicts come from fixed test rules, not from real services."
+    },
+    {
+      "at": "2026-12-29T10:53:31.912Z",
+      "step": "A: open case from the list",
+      "ok": true,
+      "detail": "/cases/854bbb3c-1afb-4870-9598-22f840f5ce39"
+    },
+    {
+      "at": "2026-12-29T10:53:31.917Z",
+      "step": "A: panel \"Why it was not closed automatically\"",
+      "ok": true,
+      "detail": "Why it was not closed automatically PG-01 Not met: investigator verdict is benign PG-04 Not met: alert content verified against an approved profile PG-06 Not met: no malicious or suspicious evidence PG-08 Not met: severity is low "
+    },
+    {
+      "at": "2026-12-29T10:53:31.920Z",
+      "step": "A: panel \"Investigator\"",
+      "ok": true,
+      "detail": "Investigator confirmed threat, confidence 90% Simulated rule table: confirmed_threat from severity and evidence verdicts. Suggested next step: Block the listed indicator and review access. Cites: ev-422abb4bd26d86fb. Model: simula"
+    },
+    {
+      "at": "2026-12-29T10:53:31.921Z",
+      "step": "A: panel \"Skeptic\"",
+      "ok": true,
+      "detail": "Skeptic concur Simulated rule table: challenges on injection or missing evidence. Model: simulator:heuristic-v1."
+    },
+    {
+      "at": "2026-12-29T10:53:31.924Z",
+      "step": "A: panel \"Evidence\"",
+      "ok": true,
+      "detail": "Evidence Provider Indicator Result Observation Evidence id cisa_kev SIMULATED CVE-2021-44228 malicious [simulated] listed as known exploited 29 Dec 2026, 4:23:27 pm ev-422abb4bd26d86fb nvd SIMULATED CVE-2021-44228 info [simulated]"
+    },
+    {
+      "at": "2026-12-29T10:53:31.926Z",
+      "step": "A: panel \"Containment\"",
+      "ok": true,
+      "detail": "Containment Recommendation only. Nothing has been executed. Review recent activity for account svc; lock it if the activity is not theirs. To undo: Unlock account svc and re-issue its credentials."
+    },
+    {
+      "at": "2026-12-29T10:53:31.929Z",
+      "step": "A: panel \"Decision\"",
+      "ok": true,
+      "detail": "Decision Reason for your decision At least 10 characters. It is written to the ledger with your name. Approve containment Close as benign Escalate"
+    },
+    {
+      "at": "2026-12-29T10:53:31.931Z",
+      "step": "A: panel \"Received alerts\"",
+      "ok": true,
+      "detail": "Received alerts generic alert received 29 Dec 2026, 4:23:26 pm"
+    },
+    {
+      "at": "2026-12-29T10:53:31.974Z",
+      "step": "A: normalised facts and raw payload",
+      "ok": true,
+      "detail": "Source generic Family exploit attempt Host web-01 User svc Rule waf-44228 Event time 27 Dec 2026, 6:41:00 am Alerts received 1"
+    },
+    {
+      "at": "2026-12-29T10:53:32.296Z",
+      "step": "A: ledger shows an intact chain",
+      "ok": true,
+      "detail": "1. alert.received, 2. triage.completed, 3. enrichment.completed, 4. investigation.completed, 5. skeptic.completed, 6. policy.decided"
+    },
+    {
+      "at": "2026-12-29T10:53:32.353Z",
+      "step": "A: verify again",
+      "ok": true,
+      "detail": "request sent, valid"
+    },
+    {
+      "at": "2026-12-29T10:53:32.401Z",
+      "step": "A: replay",
+      "ok": true,
+      "detail": "Historical replay of 6 stored entries. No provider and no model was called. Re-running the policy on the stored inputs gives the same decision."
+    },
+    {
+      "at": "2026-12-29T10:53:33.368Z",
+      "step": "B: approval queue shows the SSH case with its draft",
+      "ok": true,
+      "detail": "sshd: brute force trying to get access to the system Needs a decision high severity Verdict: confirmed threat waiting since 29 Dec 2026, 4:23:28 pm Suggested next step: Block the listed indicator and review access. Recommendation only. Nothing has been executed. Add a deny rule for 185.220.101.5 on "
+    },
+    {
+      "at": "2026-12-29T10:53:38.606Z",
+      "step": "B: approval is not shown as done before the server answers",
+      "ok": true,
+      "detail": "CONTAINMENT_APPROVED"
+    },
+    {
+      "at": "2026-12-29T10:53:38.910Z",
+      "step": "B: ledger records the approval and replay agrees",
+      "ok": true,
+      "detail": "approval entry present, replay same decision"
+    },
+    {
+      "at": "2026-12-29T10:53:38.914Z",
+      "step": "a decision cannot be repeated (API)",
+      "ok": true,
+      "detail": "cannot approve_containment a case in state CONTAINMENT_APPROVED"
+    },
+    {
+      "at": "2026-12-29T10:53:39.674Z",
+      "step": "rejecting: is there a \"Reject\" action?",
+      "ok": true,
+      "detail": "buttons offered: Approve containment, Close as benign, Escalate"
+    },
+    {
+      "at": "2026-12-29T10:53:42.096Z",
+      "step": "decision CLOSED_BENIGN through the dashboard",
+      "ok": true,
+      "detail": "CLOSED_BENIGN"
+    },
+    {
+      "at": "2026-12-29T10:53:44.467Z",
+      "step": "decision ESCALATED through the dashboard",
+      "ok": true,
+      "detail": "ESCALATED"
+    },
+    {
+      "at": "2026-12-29T10:53:45.408Z",
+      "step": "status filter returns only that status",
+      "ok": true,
+      "detail": "AWAITING_APPROVAL=1 CLOSED_BENIGN=2 ESCALATED=1 CONTAINMENT_APPROVED=1 FAILED=0 all=5"
+    },
+    {
+      "at": "2026-12-29T10:53:45.460Z",
+      "step": "column sort changes row order",
+      "ok": true,
+      "detail": "reordered client-side"
+    },
+    {
+      "at": "2026-12-29T10:53:45.462Z",
+      "step": "free-text search of cases",
+      "ok": false,
+      "detail": "search inputs in main: 0"
+    },
+    {
+      "at": "2026-12-29T10:53:45.462Z",
+      "step": "submit an alert from the dashboard",
+      "ok": false,
+      "detail": "no form or button for it on any page"
+    },
+    {
+      "at": "2026-12-29T10:53:46.728Z",
+      "step": "viewer cannot decide and sees no raw payload",
+      "ok": false,
+      "detail": "payload visible"
+    },
+    {
+      "at": "2026-12-29T10:53:47.415Z",
+      "step": "viewer cannot start a benchmark",
+      "ok": true,
+      "detail": "notice shown"
+    },
+    {
+      "at": "2026-12-29T10:53:47.443Z",
+      "step": "viewer forging an approval through the relay gets 403",
+      "ok": true,
+      "detail": "role 'viewer' may not perform this action"
+    },
+    {
+      "at": "2026-12-29T10:53:47.674Z",
+      "step": "sign out ends the browser session",
+      "ok": true,
+      "detail": "redirected, relay 401"
+    },
+    {
+      "at": "2026-12-29T10:53:55.133Z",
+      "step": "benchmark runs from the button and the table matches the API",
+      "ok": true,
+      "detail": "31 alerts, 29 cases, chains 29/29, injection closed 0/5, p50 77.4 ms"
+    },
+    {
+      "at": "2026-12-29T10:53:55.140Z",
+      "step": "benchmark cases stay out of the live list",
+      "ok": true,
+      "detail": "live cases: 5"
+    },
+    {
+      "at": "2026-12-29T10:53:55.930Z",
+      "step": "pagination: Older and Newer",
+      "ok": true,
+      "detail": "26 to 33 of 33"
+    },
+    {
+      "at": "2026-12-29T10:53:56.720Z",
+      "step": "settings page",
+      "ok": true,
+      "detail": "Simulation is on: threat intelligence and model verdicts come from fixed test rules, not from real services. Settings and system health Configuration comes from environment variables on the server and is not editable here. This session Signed in as adam Role admin Sign out Service API ready, version"
+    },
+    {
+      "at": "2026-12-29T10:53:57.521Z",
+      "step": "providers page",
+      "ok": true,
+      "detail": "Simulation is on: threat intelligence and model verdicts come from fixed test rules, not from real services. Providers and quota Read from stored state. Opening this page never spends quota. Threat intelligence Provider State Looks up Last outcome abuseipdb SIMULATED ok ip ok cisa_kev SIMULATED ok cve ok nvd SIMULATED ok cve ok virustotal SIMULATED ok ip, domain, url, md5, sha1, sha256 ok vulncheck_c2 SIMULATED ok ip"
+    }
+  ],
+  "problems": [
+    "anonymous: console Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "anonymous: console Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "anonymous: console Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  ]
+}

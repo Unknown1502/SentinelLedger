@@ -32,10 +32,13 @@ flowchart TD
   H -->|no| X
   H -->|yes| V[valid]
 ```
-Result: `valid, broken_at_sequence, expected_hash, actual_hash, verified_entries, chain_head`.
+Result: `valid, broken_at_sequence, expected_hash, actual_hash, verified_entries, chain_head, records_match, mismatches`.
+
+## Records shown against the ledger
+The dashboard reads cases, alerts and decisions from ordinary tables, which the application role may update. Verification, replay and the case page therefore compare them with the ledger (`app/cases/consistency.py`): each stored alert against the digest recorded when it arrived, the case summary and indicators, the investigation record, verdict and risk, the status, and the analyst decisions. `records_match` is false and `mismatches` names what differs. This detects the difference; it does not prevent the write. Not compared: workflow bookkeeping (attempts, lease, last error) and the quota, cache and request-log tables.
 
 ## Trust boundary
-The chain detects edits, removals, reordering and truncation by anyone who cannot also rewrite every later hash and the head row. A database administrator can do exactly that. Each appended head hash is also written to the application log, which is a weak external copy if logs are shipped elsewhere. Periodic signing or publishing of heads is future work.
+The chain detects edits, removals, reordering and truncation by anyone who cannot also rewrite every later hash and the head row. A database administrator can do exactly that. It also does not detect entries added by someone who holds the application's database role, or by a compromised application: they can append a well-formed entry (for example an approval nobody gave), write matching rows, and the case verifies (demonstrated on 29 December). Each appended head hash is also written to the application log, which is a weak external copy if logs are shipped elsewhere. Periodic signing or publishing of heads is future work.
 
 ## Replay and re-evaluation
 | Mode | Uses | Contacts providers/models |

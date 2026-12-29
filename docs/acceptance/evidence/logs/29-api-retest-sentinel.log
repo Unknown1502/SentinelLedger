@@ -1,0 +1,131 @@
+--- start api 2026-12-29T11:40:00Z port 8000
+INFO:     Started server process [3200]
+INFO:     Waiting for application startup.
+ERROR:    Traceback (most recent call last):
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 620, in _prepare_and_execute
+    self._rows = deque(await prepared_stmt.fetch(*parameters))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<audit>\src\.venv\Lib\site-packages\asyncpg\prepared_stmt.py", line 177, in fetch
+    data = await self.__bind_execute(args, 0, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<audit>\src\.venv\Lib\site-packages\asyncpg\prepared_stmt.py", line 268, in __bind_execute
+    data, status, _ = await self.__do_execute(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<audit>\src\.venv\Lib\site-packages\asyncpg\prepared_stmt.py", line 257, in __do_execute
+    return await executor(protocol)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 197, in bind_execute
+asyncpg.exceptions.InsufficientPrivilegeError: permission denied for table alembic_version
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 671, in execute
+    await_(self._prepare_and_execute(operation, parameters))
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\util\concurrency.py", line 171, in await_
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\util\concurrency.py", line 209, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 633, in _prepare_and_execute
+    self._handle_exception(error)
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 583, in _handle_exception
+    self._adapt_connection._handle_exception(error)
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 862, in _handle_exception
+    super()._handle_exception(error)
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 430, in _handle_exception
+    self._handle_exception_no_connection(self.dbapi, error)
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 855, in _handle_exception_no_connection
+    raise translated_error from error
+sqlalchemy.dialects.postgresql.asyncpg.AsyncAdapt_asyncpg_dbapi.ProgrammingError: permission denied for table alembic_version
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<audit>\src\.venv\Lib\site-packages\starlette\routing.py", line 675, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<audit>\src\.venv\Lib\site-packages\fastapi\routing.py", line 265, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<audit>\src\.venv\Lib\site-packages\fastapi\routing.py", line 266, in merged_lifespan
+    async with nested_context(app) as maybe_nested_state:
+               ^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<audit>\src\backend\app\main.py", line 88, in lifespan
+    if problem := await schema_problem(db):
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<audit>\src\backend\app\main.py", line 61, in schema_problem
+    if await s.scalar(text("SELECT version_num FROM alembic_version")) != schema_head():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 721, in scalar
+    return await greenlet_spawn(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\util\concurrency.py", line 214, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2616, in scalar
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2437, in _execute_internal
+    return conn.scalar(
+           ^^^^^^^^^^^^
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1383, in scalar
+    return meth(
+           ^^^^^
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 552, in _execute_on_scalar
+    return self._execute_on_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2351, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 671, in execute
+    await_(self._prepare_and_execute(operation, parameters))
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\util\concurrency.py", line 171, in await_
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\util\concurrency.py", line 209, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 633, in _prepare_and_execute
+    self._handle_exception(error)
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 583, in _handle_exception
+    self._adapt_connection._handle_exception(error)
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 862, in _handle_exception
+    super()._handle_exception(error)
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 430, in _handle_exception
+    self._handle_exception_no_connection(self.dbapi, error)
+  File "<audit>\src\.venv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 855, in _handle_exception_no_connection
+    raise translated_error from error
+sqlalchemy.exc.ProgrammingError: (sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) permission denied for table alembic_version
+[SQL: SELECT version_num FROM alembic_version]
+(Background on this error at: https://sqlalche.me/e/21/f405)
+
+ERROR:    Application startup failed. Exiting.

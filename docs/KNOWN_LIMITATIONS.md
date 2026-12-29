@@ -1,6 +1,25 @@
 # Known limitations
 
-Last updated 2026-12-27, after the release-acceptance remediation.
+Last updated 2026-12-29, after the end-to-end acceptance audit and release verification.
+
+## Found by the end-to-end audit (2026-12-29)
+
+Details and evidence: [END_TO_END_ACCEPTANCE_REPORT](END_TO_END_ACCEPTANCE_REPORT.md).
+
+| Limit | Consequence |
+|---|---|
+| Whoever holds the application's database password can **append** a forged entry, such as an approval nobody gave, with matching rows | The case verifies. Protect that password; compare chain heads with the copy in the logs |
+| The case list and statistics pages are not compared with the ledger | A rewritten row shows there until the case is opened or verified |
+| A worker that stalls for over 90 s without dying can have its case taken over | A model call would repeat; records are not duplicated. Read from the code, not provoked |
+| The rate limit is per token name, 240 a minute by default | Several viewers sharing one token are refused. Raise `API_RATE_PER_MINUTE` for a demonstration |
+| A benchmark run deletes all simulated cache, quota and request-log rows | Earlier demo cases lose those rows |
+| Ingest answers 500, not 503, while the database is down | A sender cannot tell an outage from a bug |
+| Provider health shows a status for providers never called | It is derived from a shared quota key |
+| The sidebar's approval count can lag a decision by up to 15 s | It polls |
+| With the real local model nothing closed automatically in the audit's five alerts, including a routine backup; one social-engineering alert was rated benign at 100% and held only by the gate | Every alert needed a person, after 85 to 183 s each |
+| The local reviewer reported "injection suspected" on alerts holding no instruction | A false alarm seen on a routine backup and on a plain CVE alert |
+| A failed `provision_db.py` statement is recorded by PostgreSQL's own server log, password included | Protect that log; change the password if provisioning failed |
+| The dashboard cannot submit an alert or search cases, and has no "Reject" button | Alerts come in by API; the choices are approve, close as benign or escalate |
 
 ## Limits of the 2026-12-27 closure remediation (ADR-006)
 
@@ -47,6 +66,7 @@ The detector was deliberately not tuned to catch BM-24: adding a pattern for the
 
 ## Ledger
 
+- The application's database password cannot alter or remove entries but can add them (see above).
 - A database administrator can rewrite the whole chain and its head. External anchoring is not implemented; new head hashes are only written to the log.
 - The `node_key` column is not part of the hash.
 - In the provided compose file the application connects as the PostgreSQL superuser, so it could disable the append-only triggers if compromised. Use a separate non-owner role in real use.

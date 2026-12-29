@@ -1,0 +1,23 @@
+PASS  same delivery 5 times: one case, first 202 then 200 duplicate  :: [202, 200, 200, 200, 200]
+PASS  same delivery 20 times at once: one case, one stored alert, no error  :: codes=[200, 202] cases=1 rows=1
+INFO  20 concurrent deliveries differing only in delivery id  :: codes=[202] cases=1 merged=19
+PASS  ... none lost or refused  :: stored=20
+PASS  ... ledger sequences continuous in every resulting case  :: [25]
+PASS  ... each case investigated exactly once  :: [1]
+PASS  Idempotency-Key reused for a different alert is refused  :: 202 then 409
+PASS  alerts differing only past 300 characters of title stay separate  :: b8425ea7 vs b3024c43 merged=False
+PASS  alerts differing only past 300 characters of host stay separate  :: bb44c5a6 vs 80de6b0e merged=False
+PASS  alerts differing only past 300 characters of user stay separate  :: dd12b833 vs c59b510e merged=False
+PASS  10 simultaneous decisions on one case: exactly one wins  :: codes=[200, 409, 409, 409, 409, 409, 409, 409, 409, 409] ledger approvals=1
+PASS  F: normal verification  :: 7 entries
+PASS  F: application role cannot update an entry  :: permission denied for table ledger_entries
+PASS  F: application role cannot delete an entry  :: permission denied for table ledger_entries
+PASS  F: application role cannot truncate the ledger  :: permission denied for table ledger_entries
+PASS  F: application role cannot disable the triggers  :: must be owner of table ledger_entries
+PASS  F: application role cannot switch off triggers for the session  :: permission denied to set parameter "session_replication_role"
+PASS  F: application role cannot drop the table  :: must be owner of table ledger_entries
+PASS  F: application role cannot grant itself superuser  :: permission denied to alter role
+PASS  F: application role cannot close a case without a record  :: case 9171f2a6-a457-43b5-8d65-6511f54fe75b cannot be closed without a policy decision or an analyst override
+PASS  F: ordinary superuser update is stopped by the trigger  :: ledger_entries is append-only (UPDATE rejected)
+
+20 pass, 0 fail

@@ -1,0 +1,4 @@
+XSS: dialogs=0 injected elements=0 heading="'; DROP TABLE cases; --<img src=x onerror=alert(1)>"
+one tab on the command centre: 39 API requests in 60 s, 0 refused
+eight viewers sharing one token: 473 API requests in about 75 s, 127 refused with 429
+what the eighth viewer sees: Simulation is on: threat intelligence and model verdicts come from fixed test rules, not from real services. 212 cases are waiting for a decision. 243 cases recorded. 213 still open, 29 closed as benign, 0 failed. 0% of evidence lookups were answered from cach

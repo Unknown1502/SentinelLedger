@@ -282,3 +282,51 @@ Checked on 2026-12-27:
 | Git remote / hosted CI | the repository has no remote; using hosted CI would mean publishing the code, which was not authorised |
 
 No image has been built, `docker compose up` has not run, and **nothing has executed on Linux**, including migration `0003`. E6 and E7 still stand.
+
+## E15 · Release preparation, 2026-12-28
+
+Windows 11, PostgreSQL 17 on a freshly created cluster. Application code (`backend/app`, `backend/alembic`, `frontend/src`, `eval`) is unchanged since `2ee3231`. Added: `deploy/`, `backend/tests/security/test_app_role.py`, `.github/workflows/verify.yml` and documents. E1 to E14 describe the earlier revisions and were not rerun except where listed here.
+
+| Check | Result |
+|---|---|
+| `pytest` in `backend/` | 279 passed, 4 skipped (the live tests), 90 s. 279 = the earlier 266 plus 13 new role tests |
+| `tests/security/test_app_role.py` before `deploy/provision_db.py` existed | 4 failed, 9 errors (file not found), as expected |
+| `deploy/provision_db.py` on a new database, then again with `--wipe-all-data` | Exit 0; database at `0003`; role `sentinel_app` created |
+| API running as `sentinel_app`, `deploy/smoke_test.py` against API and built dashboard | Every check passed, before and after the wipe |
+| Browser tests against that stack (Edge) | 6 passed |
+| As `sentinel_app`: ledger `UPDATE`; `session_replication_role` | Both permission denied |
+| As owner: ledger `UPDATE`; then with triggers skipped | Refused; then accepted, chain reported broken at entry 6, replay HTTP 409 |
+| Commands of the rewritten demo script | Ran as written |
+| `pip-audit` on `requirements.lock`; `npm audit` on `package-lock.json` | No known vulnerabilities |
+| Secret scan of all 190 objects in the history, comparing 10 real demonstration secrets | No secret found; other matches are placeholders, test fixtures and hashes |
+| `docker desktop start`, then `wsl -d docker-desktop` | Engine does not start: "WSL2 is not supported with your current machine configuration" (`HCS_E_SERVICE_NOT_AVAILABLE`) |
+| `.github/workflows/verify.yml` | **Written, never run.** It needs the repository on GitHub |
+| Railway or Vercel deployment | **Not done** |
+
+
+## E16 · End-to-end acceptance audit, 2026-12-29
+
+The product was operated through the browser and public API and checked in the database, by the same assistant that wrote it. Full record, with its failures: [END_TO_END_ACCEPTANCE_REPORT](END_TO_END_ACCEPTANCE_REPORT.md).
+
+| Check | Result |
+|---|---|
+| On the unfixed code | **Failed:** a rewritten case still verified as intact (F1); an investigation stayed stuck 15 minutes after a crash (F2); the approval queue showed 200 of 232 waiting (F9) |
+| New tests on the unfixed code, then fixed | Failed, then passed |
+| Backend suite on the fixed tree (uncommitted at the time) | 296 passed, 4 skipped |
+| Browser tests | 6 passed |
+| Still open | Forged ledger entries can be appended with the application's database password (F10), and F4 to F8 |
+
+## E17 · Release verification on commit `f1e8406`, 2026-12-29
+
+`f1e8406` is the fixed tree of E16 plus a fix to `deploy/provision_db.py`. **This is the tested release code.**
+
+| Check | Result |
+|---|---|
+| Provisioning by a database owner that is not a superuser, run twice | **First failed:** the second run was refused (F11) and the failure printed the application password (F12). Fixed; three tests failed on the old script and pass now |
+| `pytest -q -rsxX`, clean clone | **299 passed, 4 skipped** (unit 108, integration 96, security 94, API demonstration 1; the skips are the live tests, not rerun) |
+| Browser tests, clean clone, demo mode, restricted role (Edge) | 6 passed |
+| `eval/run_adversarial.py`, clean clone | 0 of 5 injection samples and 0 of 30 placed sentences closed; 3 of 3 controls closed |
+| Demo script claims: BM-11, BM-24, BM-14, ledger tampering, reset | 9 of 9 held |
+| Alert to approval to verification to replay: production mode, local Qwen, live NVD and CISA KEV, restricted role | 21 of 21 checks; investigated in 118 s; replay agreed |
+
+The workflow ran from the working tree just before the commit was made; its application code is the committed code. Logs `51` to `57` are in [acceptance/evidence/logs](acceptance/evidence/logs/). Not covered: Docker, Linux, hosted deployment, the other live providers, independent review.

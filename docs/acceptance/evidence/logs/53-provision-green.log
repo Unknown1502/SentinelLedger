@@ -1,0 +1,28 @@
+# 2026-12-29T13:51:44Z provisioning tests after the fix
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- <audit>\devvenv\Scripts\python.exe
+rootdir: <workspace>\sentinelledger\backend
+configfile: pytest.ini
+plugins: anyio-4.16.0, langsmith-0.18.3, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=session
+collecting ... collected 16 items
+
+tests/security/test_app_role.py::test_the_app_runs_the_whole_workflow_as_the_restricted_role PASSED [  6%]
+tests/security/test_app_role.py::test_the_restricted_role_cannot_tamper[UPDATE ledger_entries SET agent_name = 'x'] PASSED [ 12%]
+tests/security/test_app_role.py::test_the_restricted_role_cannot_tamper[DELETE FROM ledger_entries] PASSED [ 18%]
+tests/security/test_app_role.py::test_the_restricted_role_cannot_tamper[TRUNCATE ledger_entries] PASSED [ 25%]
+tests/security/test_app_role.py::test_the_restricted_role_cannot_tamper[ALTER TABLE ledger_entries DISABLE TRIGGER ALL] PASSED [ 31%]
+tests/security/test_app_role.py::test_the_restricted_role_cannot_tamper[DROP TRIGGER cases_closure_needs_record ON cases] PASSED [ 37%]
+tests/security/test_app_role.py::test_the_restricted_role_cannot_tamper[SET session_replication_role = replica] PASSED [ 43%]
+tests/security/test_app_role.py::test_the_restricted_role_cannot_tamper[CREATE TABLE intruder (id int)] PASSED [ 50%]
+tests/security/test_app_role.py::test_the_restricted_role_cannot_tamper[UPDATE alembic_version SET version_num = '0000'] PASSED [ 56%]
+tests/security/test_app_role.py::test_an_owner_or_superuser_role_is_refused PASSED [ 62%]
+tests/security/test_app_role.py::test_unsafe_role_names_and_passwords_are_refused[Bad-Role-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] PASSED [ 68%]
+tests/security/test_app_role.py::test_unsafe_role_names_and_passwords_are_refused[ok_role-short] PASSED [ 75%]
+tests/security/test_app_role.py::test_unsafe_role_names_and_passwords_are_refused[ok_role-x'x'x'x'x'x'x'x'x'x'x'x'x'x'x'x'x'x'x'x'] PASSED [ 81%]
+tests/security/test_app_role.py::test_provisioning_can_be_run_again_by_an_owner_who_is_not_superuser PASSED [ 87%]
+tests/security/test_app_role.py::test_a_failed_provision_does_not_show_the_password PASSED [ 93%]
+tests/security/test_app_role.py::test_an_existing_role_with_extra_rights_is_refused PASSED [100%]
+
+============================= 16 passed in 12.06s =============================
+exit 0

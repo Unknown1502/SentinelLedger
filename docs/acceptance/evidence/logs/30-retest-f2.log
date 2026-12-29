@@ -1,0 +1,12 @@
+started api pid 10256 port 8000
+INFO  before the kill: status, attempts, lease seconds left  :: ('INVESTIGATING', 1, 86)
+stopped api (pid 10256): 0
+started api pid 15668 port 8000
+INFO  just after restart: status, attempts, lease seconds left  :: ('INVESTIGATING', 1, 79)
+PASS  an interrupted investigation is finished within 100s of the kill, not 15 minutes  :: 86s, AWAITING_APPROVAL, attempts=2
+PASS  finished stages were not repeated and the chain verifies  :: before=['alert.received', 'triage.completed', 'enrichment.completed'] after=['alert.received', 'triage.completed', 'enrichment.completed', 'investigation.completed', 'skeptic.completed', 'policy.decided']
+INFO  samples (elapsed s, status, attempts, lease seconds left)  :: [(0, 'QUEUED', 0, None), (10, 'INVESTIGATING', 1, 80), (20, 'INVESTIGATING', 1, 70), (30, 'INVESTIGATING', 1, 80), (41, 'INVESTIGATING', 1, 70), (51, 'INVESTIGATING', 1, 80), (61, 'INVESTIGATING', 1, 90), (71, 'INVESTIGATING', 1, 80), (81, 'INVESTIGATING', 1, 90), (91, 'INVESTIGATING', 1, 79), (101, 'INVESTIGATING', 1, 89)]
+PASS  a live 110s investigation keeps its lease and runs once  :: 111s attempts=1 runs=[('enrichment', 1), ('investigator', 1), ('policy_gate', 1), ('skeptic', 1), ('triage', 1)]
+stopped api (pid 15668): 0
+
+3 pass, 0 fail

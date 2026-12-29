@@ -21,9 +21,11 @@ Error shape:
 | API-010 | `POST /benchmark/run` (optional body `{"models": "simulator" or "configured"}`) | admin; disabled in production | 202 | 403, 409 already running |
 | API-011 | `GET /benchmark/{run_id}` | viewer+ | 200 | 404 |
 | API-012 | `GET /stats` | viewer+ | 200 command-centre aggregates | |
-| API-013 | `GET /approvals` | viewer+ | 200 pending queue | |
+| API-013 | `GET /approvals` | viewer+ | 200 pending queue: `items` (at most 200, highest severity and oldest first) and `total` waiting | |
 | API-014 | `GET /me` | any token | 200 actor and role | 401 |
 | API-015 | `GET /benchmark` | viewer+ | 200 ten newest runs | |
+
+API-005 and API-006 report `records_match` and `mismatches`, and API-003 `record_mismatches`: what is stored for the case but no longer agrees with its ledger (see [10](10_DECISION_LEDGER_SPEC.md)). An empty list means they agree.
 
 ## Ingest request
 ```json

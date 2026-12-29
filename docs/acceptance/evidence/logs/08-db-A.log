@@ -1,0 +1,25 @@
+cases_by_status: {"AWAITING_APPROVAL": 50, "CLOSED_BENIGN": 10, "CONTAINMENT_APPROVED": 1, "ESCALATED": 1}
+alerts: 63
+alerts_without_raw_or_normalized: 0
+cases_with_indicators: 18
+ledger_entries: 376
+chains: 62
+chains_failing_independent_recomputation: []
+cases_without_a_chain: 0
+evidence_refs_checked: 43
+evidence_refs_unresolved: []
+agent_runs: {"enrichment/ok": 62, "investigator/ok": 62, "policy_gate/ok": 62, "skeptic/ok": 62, "triage/ok": 62}
+approvals: {"DECIDED/approve_containment": 1, "DECIDED/escalate": 1, "DECIDED/override_benign": 1, "PENDING/None": 51}
+waiting_cases_without_pending_approval: 0
+closed_without_policy_or_human_entry: 0
+analyst_feedback: 3
+provider_requests: {"sim:abuseipdb/ok": 5, "sim:abuseipdb/server": 3, "sim:cisa_kev/ok": 2, "sim:nvd/ok": 2, "sim:virustotal/ok": 3, "sim:virustotal/rate_limited": 1, "sim:vulncheck/ok": 6}
+quota_day_count_mismatches: [{"provider": "sim:virustotal", "day_count": 3, "logged": 4}, {"provider": "sim:abuseipdb", "day_count": 5, "logged": 8}]
+cache_rows: 18
+cache_rows_with_expiry_not_after_fetch: 0
+cache_ttls: ["abuseipdb:01:00:00", "abuseipdb:1 day", "cisa_kev:01:00:00", "nvd:7 days", "virustotal:01:00:00", "virustotal:1 day", "vulncheck_c2:01:00:00", "vulncheck_c2:1 day"]
+checkpoint_threads: 62
+investigated_cases_without_checkpoint: 0
+{"host": "web-01", "user": "svc", "title": "Exploit attempt for CVE-2021-44228 against web service", "fields": {"path": "/api/search"}, "rule_id": "waf-44228", "event_id": "e-cve-1", "severity": "critical", "timestamp": "2026-12-27T01:11:00Z"}
+{"type": "cve", "scope": "external", "value": "CVE-2021-44228"}
+{"type": "cve", "scope": "external", "value": "CVE-2021-44228"}

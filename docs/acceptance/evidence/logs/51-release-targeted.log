@@ -1,0 +1,29 @@
+# 2026-12-29T13:45:40Z targeted tests, working tree, HEAD c61a3e0 plus uncommitted changes
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- <audit>\devvenv\Scripts\python.exe
+rootdir: <workspace>\sentinelledger\backend
+configfile: pytest.ini
+plugins: anyio-4.16.0, langsmith-0.18.3, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=session
+collecting ... collected 17 items
+
+tests/integration/test_record_consistency.py::test_untouched_cases_match_their_ledger PASSED [  5%]
+tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[update alerts set raw_payload = jsonb_set(raw_payload, '{title}', '"forged"') where case_id = :id-original alert] PASSED [ 11%]
+tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[update cases set title = 'forged' where id = :id-case summary] PASSED [ 17%]
+tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[update cases set host = 'forged' where id = :id-case summary] PASSED [ 23%]
+tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[update cases set indicators = '[]' where id = :id-indicators] PASSED [ 29%]
+tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[update cases set verdict = 'benign' where id = :id-verdict or risk] PASSED [ 35%]
+tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[update cases set risk_score = 1 where id = :id-verdict or risk] PASSED [ 41%]
+tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[statement6-investigation record] PASSED [ 47%]
+tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[update cases set investigation = jsonb_set(investigation, '{evidence}', '[]') where id = :id-investigation record] PASSED [ 52%]
+tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[update cases set event_time = event_time + interval '1 day' where id = :id-case summary] PASSED [ 58%]
+tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[update cases set degraded = not degraded where id = :id-investigation record] PASSED [ 64%]
+tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[update cases set status = 'CONTAINMENT_APPROVED' where id = :id-status] PASSED [ 70%]
+tests/integration/test_record_consistency.py::test_rewritten_records_are_reported[statement11-analyst decisions] PASSED [ 76%]
+tests/integration/test_record_consistency.py::test_a_broken_chain_is_also_reported_on_the_case PASSED [ 82%]
+tests/integration/test_worker_lease.py::test_an_abandoned_case_is_reclaimable_within_two_minutes PASSED [ 88%]
+tests/integration/test_worker_lease.py::test_a_working_worker_keeps_its_lease PASSED [ 94%]
+tests/integration/test_api.py::test_a_long_queue_says_how_many_cases_are_waiting PASSED [100%]
+
+============================= 17 passed in 19.83s =============================
+exit 0

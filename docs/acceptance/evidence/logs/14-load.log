@@ -1,0 +1,11 @@
+PASS  150 simultaneous alerts across two processes are all accepted  :: codes=[202] cases=150 in 1.4s
+PASS  every case reaches a final state  :: {'AWAITING_APPROVAL': 150} after 8s
+PASS  each case was decided exactly once (no double processing)  :: decisions-per-case histogram {1: 150}
+INFO  attempts per case  :: {1: 150}
+PASS  no errors logged by either process  :: {'14-api-B8000': 0, '14-api-B8001': 0}
+PASS  concurrent quota: VirusTotal never exceeds 4 requests in any 60 s  :: peak=4
+PASS  concurrent quota: AbuseIPDB daily limit 7 is not overshot  :: day_count=7 logged=7
+INFO  evidence marked degraded, by reason  :: {'daily_limit': 143, 'window_limit': 289}
+PASS  no case with exhausted quota was closed  :: closed=0
+
+7 pass, 0 fail

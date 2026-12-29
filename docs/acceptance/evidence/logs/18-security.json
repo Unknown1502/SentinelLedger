@@ -1,0 +1,308 @@
+[
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "all 15 API operations refuse anonymous and invalid tokens with 401",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "role matrix POST /api/v1/ingest",
+  "ok": null,
+  "detail": "{'ingest': 422, 'viewer': 403, 'analyst': 403}"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "role matrix GET /api/v1/cases",
+  "ok": null,
+  "detail": "{'ingest': 403, 'viewer': 200, 'analyst': 200}"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "role matrix GET /api/v1/cases/{case_id}",
+  "ok": null,
+  "detail": "{'ingest': 403, 'viewer': 200, 'analyst': 200}"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "role matrix GET /api/v1/cases/{case_id}/ledger",
+  "ok": null,
+  "detail": "{'ingest': 403, 'viewer': 200, 'analyst': 200}"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "role matrix GET /api/v1/cases/{case_id}/verify-chain",
+  "ok": null,
+  "detail": "{'ingest': 403, 'viewer': 200, 'analyst': 200}"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "role matrix GET /api/v1/cases/{case_id}/replay",
+  "ok": null,
+  "detail": "{'ingest': 403, 'viewer': 200, 'analyst': 200}"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "role matrix POST /api/v1/cases/{case_id}/approve",
+  "ok": null,
+  "detail": "{'ingest': 403, 'viewer': 403, 'analyst': 422}"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "role matrix GET /api/v1/approvals",
+  "ok": null,
+  "detail": "{'ingest': 403, 'viewer': 200, 'analyst': 200}"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "role matrix GET /api/v1/stats",
+  "ok": null,
+  "detail": "{'ingest': 403, 'viewer': 200, 'analyst': 200}"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "role matrix GET /api/v1/quota-health",
+  "ok": null,
+  "detail": "{'ingest': 403, 'viewer': 200, 'analyst': 200}"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "role matrix GET /api/v1/providers/health",
+  "ok": null,
+  "detail": "{'ingest': 403, 'viewer': 200, 'analyst': 200}"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "role matrix GET /api/v1/me",
+  "ok": null,
+  "detail": "{'ingest': 200, 'viewer': 200, 'analyst': 200}"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "role matrix POST /api/v1/benchmark/run",
+  "ok": null,
+  "detail": "{'ingest': 403, 'viewer': 403, 'analyst': 403}"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "role matrix GET /api/v1/benchmark",
+  "ok": null,
+  "detail": "{'ingest': 403, 'viewer': 200, 'analyst': 200}"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "role matrix GET /api/v1/benchmark/{run_id}",
+  "ok": null,
+  "detail": "{'ingest': 403, 'viewer': 404, 'analyst': 404}"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "ingest token cannot read cases, ledger or approvals",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "viewer and ingest cannot decide",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "only admin can run the benchmark",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "viewer and analyst cannot ingest",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "CORS preflight from another origin gets no allow-origin header",
+  "ok": true,
+  "detail": "405"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "CORS simple request from another origin gets no allow-origin header",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "300 KB body is refused (413)",
+  "ok": true,
+  "detail": "300045"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "the same body sent chunked, without a length, is refused (413)",
+  "ok": true,
+  "detail": "413"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "100-level nesting is rejected cleanly (4xx, no traceback)",
+  "ok": true,
+  "detail": "422 {'error': {'code': 'validation_error', 'message': 'payload is nested too deeply', 'request_id': 'e2daa56a-22a6-4ef1-9cd7"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "5,000 keys is rejected cleanly (4xx, no traceback)",
+  "ok": true,
+  "detail": "422 {'error': {'code': 'validation_error', 'message': 'payload has too many elements', 'request_id': '946cadfb-fed7-4374-9b2"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "malformed JSON is rejected cleanly (4xx, no traceback)",
+  "ok": true,
+  "detail": "422 {'error': {'code': 'validation_error', 'message': 'body.32: JSON decode error', 'request_id': '00ad87a9-5587-4126-9722-d"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "NaN is rejected cleanly (4xx, no traceback)",
+  "ok": true,
+  "detail": "422 {'error': {'code': 'validation_error', 'message': 'non-finite number', 'request_id': '225a09be-a631-4169-abf5-3e1d8b6e08"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "unknown top-level field is rejected cleanly (4xx, no traceback)",
+  "ok": true,
+  "detail": "422 {'error': {'code': 'validation_error', 'message': 'body.status: Extra inputs are not permitted', 'request_id': '7ecc042d"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "unknown source is rejected cleanly (4xx, no traceback)",
+  "ok": true,
+  "detail": "422 {'error': {'code': 'validation_error', 'message': \"body.source: Input should be 'wazuh', 'sigma' or 'generic'\", 'request"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "SQL in status filter is rejected",
+  "ok": true,
+  "detail": "422"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "SQL in case id is rejected",
+  "ok": true,
+  "detail": "422"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "negative limit is rejected",
+  "ok": true,
+  "detail": "422"
+ },
+ {
+  "at": "2026-12-29T11:02:37+00:00",
+  "check": "huge limit is rejected",
+  "ok": true,
+  "detail": "422"
+ },
+ {
+  "at": "2026-12-29T11:02:38+00:00",
+  "check": "SQL and HTML in alert text are stored literally; table intact",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "at": "2026-12-29T11:02:39+00:00",
+  "check": "indicators extracted from URL fields",
+  "ok": null,
+  "detail": "[{'type': 'url', 'scope': 'external', 'value': 'http://example.com/a'}, {'type': 'domain', 'scope': 'external', 'value': 'example.com'}, {'type': 'ip', 'scope': 'internal', 'value': '127.0.0.1'}, {'type': 'ip', 'scope': 'internal', 'value': '169.254.169.254'}, {'type': 'url', 'scope': 'internal', 'value': 'http://127.0.0.1:8099/v1'}, {'type': 'url', 'scope': 'internal', 'value': 'http://169.254.169.254/latest/meta-data/'}]"
+ },
+ {
+  "at": "2026-12-29T11:02:39+00:00",
+  "check": "no server banner; request id returned",
+  "ok": true,
+  "detail": "['date', 'content-length', 'content-type', 'x-request-id', 'x-content-type-options', 'cache-control', 'connection']"
+ },
+ {
+  "at": "2026-12-29T11:02:39+00:00",
+  "check": "interactive API docs are off",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "at": "2026-12-29T11:02:39+00:00",
+  "check": "OpenAPI document readable without a token",
+  "ok": null,
+  "detail": "200"
+ },
+ {
+  "at": "2026-12-29T11:02:42+00:00",
+  "check": "an identity is limited after 240 requests in a minute",
+  "ok": true,
+  "detail": "first 429 at request 226"
+ },
+ {
+  "at": "2026-12-29T11:02:42+00:00",
+  "check": "other identities are unaffected",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "at": "2026-12-29T11:02:45+00:00",
+  "check": "bad-token guessing is limited",
+  "ok": true,
+  "detail": "first 429 at 211"
+ },
+ {
+  "at": "2026-12-29T11:02:45+00:00",
+  "check": "a valid token still works while guessing is blocked",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "at": "2026-12-29T11:02:45+00:00",
+  "check": "dashboard security headers",
+  "ok": true,
+  "detail": "default-src 'self'; script-src 'self' 'nonce-MGY3NTlmYTgtODExYi00MDJkLTgyOWMtNzUwYmQ3YTJjYzhh' 'strict-dynamic'; style-s"
+ },
+ {
+  "at": "2026-12-29T11:02:45+00:00",
+  "check": "CSRF: sign-in and write with no Origin are refused",
+  "ok": true,
+  "detail": "403 403"
+ },
+ {
+  "at": "2026-12-29T11:02:45+00:00",
+  "check": "CSRF: sign-in and write with another Origin are refused",
+  "ok": true,
+  "detail": "403 403"
+ },
+ {
+  "at": "2026-12-29T11:02:45+00:00",
+  "check": "CSRF: sign-in and write with cross-site fetch metadata are refused",
+  "ok": true,
+  "detail": "403 403"
+ },
+ {
+  "at": "2026-12-29T11:02:45+00:00",
+  "check": "relay does not reach /api/sentinel/ingest",
+  "ok": true,
+  "detail": "404"
+ },
+ {
+  "at": "2026-12-29T11:02:45+00:00",
+  "check": "relay does not reach /api/sentinel/openapi.json",
+  "ok": true,
+  "detail": "404"
+ },
+ {
+  "at": "2026-12-29T11:02:45+00:00",
+  "check": "relay does not reach /api/sentinel/cases/..%2F..%2Fdocs",
+  "ok": true,
+  "detail": "404"
+ },
+ {
+  "at": "2026-12-29T11:02:45+00:00",
+  "check": "relay does not reach /api/sentinel/../../readyz",
+  "ok": true,
+  "detail": "404"
+ }
+]

@@ -1,0 +1,5 @@
+=== 2026-12-29T12:07:04Z re-capture at API_RATE_PER_MINUTE=240
+XSS: dialogs=0 injected elements=0 heading="'; DROP TABLE cases; --<img src=x onerror=alert(1)>"
+one tab on the command centre: 39 API requests in 60 s, 0 refused
+eight viewers sharing one token: 473 API requests in about 75 s, 118 refused with 429
+what the eighth viewer sees: Simulation is on: threat intelligence and model verdicts come from fixed test rules, not from real services. 232 cases are waiting for a decision. 270 cases recorded. 232 still open, 35 closed as benign, 0 failed. 1% of evidence lookups were answered from cach

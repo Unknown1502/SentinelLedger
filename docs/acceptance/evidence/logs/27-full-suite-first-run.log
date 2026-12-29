@@ -1,0 +1,49 @@
+....F................................................................... [ 24%]
+......................ssss.............................................. [ 48%]
+........................................................................ [ 72%]
+........................................................................ [ 96%]
+.........                                                                [100%]
+================================== FAILURES ===================================
+_____________________ test_detail_ledger_and_verification _____________________
+tests\integration\test_api.py:60: in test_detail_ledger_and_verification
+    assert check == {"valid": True, "broken_at_sequence": None, "expected_hash": None, "actual_hash": None,
+E   AssertionError: assert {'valid': Tru...h': None, ...} == {'valid': Tru...h': None, ...}
+E     
+E     Omitting 6 identical items, use -vv to show
+E     Left contains 2 more items:
+E     {'mismatches': [], 'records_match': True}
+E     Use -v to get more diff
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-29T11:34:15.567279+00:00", "level": "INFO", "logger": "sentinel.app", "msg": "started", "env": "test", "provider_mode": "sim", "providers_configured": ["abuseipdb", "cisa_kev", "nvd", "virustotal", "vulncheck_c2"], "investigator": "simulator:heuristic-v1", "skeptic": "simulator:heuristic-v1", "autoclose_profiles": 1, "workers": 0}
+{"ts": "2026-12-29T11:34:15.567279+00:00", "level": "WARNING", "logger": "sentinel.app", "msg": "simulation_active: results are not real intelligence or model output"}
+----------------------------- Captured log setup ------------------------------
+INFO     sentinel.app:main.py:111 started
+WARNING  sentinel.app:main.py:117 simulation_active: results are not real intelligence or model output
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-29T11:34:15.597993+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "request_id": "a67f9eef-3c7b-49b5-ad64-1ab8ddc70e45", "case_id": "2beee26c-5dfb-45d7-a38c-7ec82c5acd27", "sequence": 1, "head_hash": "3c8d4d57341e8b6599cce11a05facda5d39635df525f16d530736cf166dbbde0"}
+{"ts": "2026-12-29T11:34:15.608988+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "a67f9eef-3c7b-49b5-ad64-1ab8ddc70e45", "method": "POST", "path": "/api/v1/ingest", "status": 202, "latency_ms": 47}
+{"ts": "2026-12-29T11:34:15.650094+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "2beee26c-5dfb-45d7-a38c-7ec82c5acd27", "sequence": 2, "head_hash": "1fdaa9f536b364c93e0e3928c145c2e6f1fa69e280ee2fbb06983c1472cfd9c7"}
+{"ts": "2026-12-29T11:34:15.669664+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "2beee26c-5dfb-45d7-a38c-7ec82c5acd27", "sequence": 3, "head_hash": "04f6db6c8b22db5a87fd7a1c7dc663e00dc2b5dbb12dc30f277c30a564fbe386"}
+{"ts": "2026-12-29T11:34:15.686335+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "2beee26c-5dfb-45d7-a38c-7ec82c5acd27", "sequence": 4, "head_hash": "83e84577f6c0e4b010dab8f86719c55425d33502864a0748888211c75832465f"}
+{"ts": "2026-12-29T11:34:15.698941+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "2beee26c-5dfb-45d7-a38c-7ec82c5acd27", "sequence": 5, "head_hash": "7d676af1792a35b626de03edbfa5d922c9dd59fad1b0a6731a02bbb598ff2766"}
+{"ts": "2026-12-29T11:34:15.708616+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "2beee26c-5dfb-45d7-a38c-7ec82c5acd27", "sequence": 6, "head_hash": "fae5188ddab6e2387070e852f317966806cb8c357d5e1ff0215f5f977ed139c0"}
+{"ts": "2026-12-29T11:34:15.847925+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "10dcf1c6-8a2f-4f39-98d2-f026f3ec028e", "method": "GET", "path": "/api/v1/cases/2beee26c-5dfb-45d7-a38c-7ec82c5acd27", "status": 200, "latency_ms": 125}
+{"ts": "2026-12-29T11:34:15.852903+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "5d5eea41-c78c-4edd-be1c-805f1bbb26bc", "method": "GET", "path": "/api/v1/cases/2beee26c-5dfb-45d7-a38c-7ec82c5acd27/ledger", "status": 200, "latency_ms": 0}
+{"ts": "2026-12-29T11:34:15.859846+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "fe3375b1-d757-41f5-a1a3-41de707498b9", "method": "GET", "path": "/api/v1/cases/2beee26c-5dfb-45d7-a38c-7ec82c5acd27/verify-chain", "status": 200, "latency_ms": 16}
+------------------------------ Captured log call ------------------------------
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.api:middleware.py:42 request
+=========================== short test summary info ===========================
+SKIPPED [1] tests\live\test_live.py:22: set LIVE_TESTS=1
+SKIPPED [1] tests\live\test_live.py:28: set LIVE_TESTS=1
+SKIPPED [1] tests\live\test_live.py:36: set LIVE_TESTS=1
+SKIPPED [1] tests\live\test_live.py:49: set LIVE_TESTS=1
+1 failed, 292 passed, 4 skipped in 84.35s (0:01:24)

@@ -1,0 +1,2 @@
+database is at head; role 'sentinel_app' is ready
+give the service: DATABASE_URL=postgresql+asyncpg://sentinel_app:<APP_DB_PASSWORD>@<database host>:<port>/sentinel_real

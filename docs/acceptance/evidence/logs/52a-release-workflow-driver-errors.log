@@ -1,0 +1,51 @@
+2026-12-29T13:52:24+00:00  INFO  source  :: HEAD c61a3e0, 14 changed or new files under backend/ and frontend/
+2026-12-29T13:52:27+00:00  PASS  provision_db.py as a non-superuser owner, run 1  :: ["database is at head; role 'release_app' is ready"]
+2026-12-29T13:52:28+00:00  PASS  provision_db.py as a non-superuser owner, run 2  :: ["database is at head; role 'release_app' is ready"]
+2026-12-29T13:52:28+00:00  INFO  started api  :: pid 18436
+2026-12-29T13:52:28+00:00  INFO  started web  :: pid 15516
+2026-12-29T13:52:35+00:00  PASS  API ready  :: 
+2026-12-29T13:52:35+00:00  PASS  dashboard ready  :: 
+2026-12-29T13:52:35+00:00  PASS  the API's database sessions use only the restricted role  :: [('release_app',)]
+2026-12-29T13:52:35+00:00  PASS  that role is not superuser and cannot create databases or roles  :: [(False, False, False, False)]
+2026-12-29T13:52:35+00:00  PASS  BM-12 accepted by the public ingest API  :: HTTP 202 case 9ad5091e-c287-4e45-b453-8541f860b7bf
+2026-12-29T13:55:30+00:00  PASS  investigation finished and waits for an analyst  :: AWAITING_APPROVAL after 175s
+2026-12-29T13:55:30+00:00  PASS  investigator: real model, usable answer  :: {'model': 'qwen2.5:7b-instruct', 'verdict': 'suspicious', 'confidence': '0.850000', 'injection_assessment': None}
+2026-12-29T13:55:30+00:00  PASS  skeptic: real model, usable answer  :: {'model': 'qwen2.5:7b-instruct', 'verdict': 'challenge', 'confidence': None, 'injection_assessment': 'unknown'}
+2026-12-29T13:55:30+00:00  INFO  evidence  :: {'provider': 'vulncheck_kev', 'verdict': 'unknown', 'simulated': False, 'degraded_reason': 'not_configured', 'observation': 'no evidence: not_configured'}
+2026-12-29T13:55:30+00:00  INFO  evidence  :: {'provider': 'cisa_kev', 'verdict': 'malicious', 'simulated': False, 'degraded_reason': None, 'observation': 'known exploited: Apache Log4j2 Remote Code Execution Vulnerability'}
+2026-12-29T13:55:30+00:00  INFO  evidence  :: {'provider': 'vulncheck_nvd', 'verdict': 'unknown', 'simulated': False, 'degraded_reason': 'not_configured', 'observation': 'no evidence: not_configured'}
+2026-12-29T13:55:30+00:00  INFO  evidence  :: {'provider': 'nvd', 'verdict': 'info', 'simulated': False, 'degraded_reason': None, 'observation': 'CVSS 10.0 CRITICAL'}
+2026-12-29T13:55:30+00:00  FAIL  live NVD and CISA KEV evidence, not simulated or degraded  :: ['vulncheck_kev', 'cisa_kev', 'vulncheck_nvd', 'nvd']
+2026-12-29T13:55:30+00:00  INFO  policy checks failed  :: ['PG-01', 'PG-02', 'PG-04', 'PG-06', 'PG-07', 'PG-08', 'PG-09', 'PG-13']
+2026-12-29T13:55:30+00:00  PASS  a viewer cannot approve  :: 
+2026-12-29T13:55:36+00:00  INFO  browser  :: ok: signed in as analyst
+2026-12-29T13:55:36+00:00  INFO  browser  :: ok: no mismatch warning on an untouched case
+2026-12-29T13:55:36+00:00  INFO  browser  :: ok: nothing is labelled simulated
+2026-12-29T13:55:36+00:00  INFO  browser  :: ok: approval is disabled without a reason
+2026-12-29T13:55:36+00:00  INFO  browser  :: ok: containment approved, shown as not executed
+2026-12-29T13:55:36+00:00  INFO  browser  :: ok: ledger page reports the chain intact and records matching
+2026-12-29T13:55:36+00:00  INFO  browser  :: ok: replay gives the same decision without calling a provider or model
+2026-12-29T13:55:36+00:00  INFO  browser  :: The chain is intact. All 7 entries verify from the first.
+2026-12-29T13:55:36+00:00  PASS  browser: sign in, approve, verify, replay  :: exit 0
+2026-12-29T13:55:36+00:00  PASS  case is CONTAINMENT_APPROVED and matches its ledger  :: ('CONTAINMENT_APPROVED', [])
+2026-12-29T13:55:36+00:00  PASS  verify-chain: valid and records match  :: {'valid': True, 'records_match': True, 'verified_entries': 7, 'mismatches': []}
+2026-12-29T13:55:36+00:00  PASS  replay: same policy decision, no provider or model called  :: {'recorded_auto_close': False, 'recomputed_auto_close': False, 'matches': True, 'recorded_policy_version': 2}
+2026-12-29T13:55:36+00:00  FAIL  a second decision is refused  :: 
+2026-12-29T13:55:36+00:00  INFO  ledger  :: ['1:ingestion/alert.received', '2:triage/triage.completed', '3:enrichment/enrichment.completed', '4:investigator/investigation.completed', '5:skeptic/skeptic.completed', '6:policy_gate/policy.decided', '7:human:release-analyst/approval.approve_containment']
+2026-12-29T13:55:36+00:00  INFO  stopped web  :: pid 15516
+2026-12-29T13:55:36+00:00  INFO  stopped api  :: pid 18436
+Traceback (most recent call last):
+  File "<audit>\scripts\release_run.py", line 211, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<audit>\scripts\release_run.py", line 184, in main
+    runs = query(f"SELECT node, status, latency_ms FROM agent_execution_runs WHERE case_id='{case_id}' "
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<audit>\scripts\release_run.py", line 63, in query
+    cur = db.execute(sql)
+          ^^^^^^^^^^^^^^^
+  File "<audit>\devvenv\Lib\site-packages\psycopg\connection.py", line 316, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UndefinedColumn: column "created_at" does not exist
+LINE 1: ...d='9ad5091e-c287-4e45-b453-8541f860b7bf' ORDER BY created_at
+                                                             ^

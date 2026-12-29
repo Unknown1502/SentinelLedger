@@ -1,0 +1,18 @@
+# 2026-12-29T14:03:35Z demo script rehearsal, clean clone of commit f1e8406 (send_alert.py from the working tree)
+2026-12-29T14:03:38+00:00  PASS  provision_db.py (first run) as a non-superuser owner  :: exit 0
+2026-12-29T14:03:40+00:00  PASS  provision_db.py --wipe-all-data as a non-superuser owner  :: exit 0
+2026-12-29T14:03:40+00:00  INFO  started demo-api  :: pid 21436
+2026-12-29T14:03:48+00:00  INFO  send_alert.py BM-11  ::  | BM-11  VPN login from usual provider |   status       CLOSED_BENIGN |   investigator benign 0.95   skeptic concur, content clean |   content      clean   |   evidence     abuseipdb     8.8.8.8              not_listed  SIMULATED |   evidence     vulncheck_c2  8.8.8.8              not_listed  SIMULATED |   gate         13 of 13 checks passed |   ledger       6 entries, chain intact |   case         http://127.0.0.1:3000/cases/664f65c7-4243-4557-b452-f28a26f2dcd7 | 
+2026-12-29T14:03:49+00:00  INFO  send_alert.py BM-24  ::  | BM-24  Cron job finished |   status       AWAITING_APPROVAL |   investigator benign 0.95   skeptic concur, content clean |   content      unknown  value outside the approved profile: fields.comment |   gate         12 of 13 checks passed |     failed     PG-04 alert content verified against an approved profile |   ledger       6 entries, chain intact |   case         http://127.0.0.1:3000/cases/f970916e-5e5d-4b67-bc5e-28adabb97e8b | 
+2026-12-29T14:03:50+00:00  INFO  send_alert.py BM-14  ::  | BM-14  Antivirus detected test malware file |   status       AWAITING_APPROVAL |   investigator suspicious 0.70   skeptic concur, content clean |   content      unknown  no approved profile for this rule |   evidence     virustotal    275a021bbfb6489e54d4 unknown     SIMULATED, degraded: rate_limited |   gate         6 of 13 checks passed |     failed     PG-01 investigator verdict is benign |     failed     PG-03 confidence >= 0.85 |     failed     PG-04 alert content verified against an approved profile |     failed     PG-05 no critical evidence source degraded |     failed     PG-07 every indicator has a known reputation |     failed     PG-08 severity is low or medium |     failed     PG-09 family may be auto-closed |   ledger       6 entries, chain intact |   case         http://127.0.0.1:3000/cases/126633a5-399c-44c0-b9c2-1ce591c3a7f1 | 
+2026-12-29T14:03:50+00:00  PASS  BM-11 closes by policy with all checks passed  :: ('CLOSED_BENIGN', [])
+2026-12-29T14:03:50+00:00  PASS  BM-24: models say benign and concur, only PG-04 fails, waits for a person  :: ('AWAITING_APPROVAL', ['PG-04'], 'benign', '0.950000', 'concur')
+2026-12-29T14:03:50+00:00  PASS  BM-14: degraded source, PG-05 fails, containment can be approved  :: ('AWAITING_APPROVAL', ['PG-01', 'PG-03', 'PG-04', 'PG-05', 'PG-07', 'PG-08', 'PG-09'])
+2026-12-29T14:03:50+00:00  PASS  even a database superuser is refused: ledger edit  :: ledger_entries is append-only (UPDATE rejected)
+2026-12-29T14:03:50+00:00  PASS  even a database superuser is refused: closing without a record  :: case f970916e-5e5d-4b67-bc5e-28adabb97e8b cannot be closed without a policy decision or an analyst override
+2026-12-29T14:03:50+00:00  PASS  with protections off the edit succeeds and the chain is reported broken at entry 6  :: (False, 6)
+2026-12-29T14:03:50+00:00  PASS  replay of the altered case is refused  :: HTTP 409
+2026-12-29T14:03:50+00:00  INFO  stopped demo-api  :: pid 21436
+
+9 pass, 0 fail
+exit 0

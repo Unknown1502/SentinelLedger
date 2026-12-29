@@ -1,0 +1,63 @@
+=== RED 2026-12-29T11:47:54Z
+F                                                                        [100%]
+================================== FAILURES ===================================
+______________ test_a_long_queue_says_how_many_cases_are_waiting ______________
+tests\integration\test_api.py:134: in test_a_long_queue_says_how_many_cases_are_waiting
+    assert len(queue["items"]) == 2 and queue["total"] == 3
+E   AssertionError: assert (3 == 2)
+E    +  where 3 = len([{'case_id': 'f4bee5ba-08f4-4fa1-8c1e-5a81f972bb2c', 'title': 'sshd: Attempt to login using a non-existent user', 'sta...'title': 'sshd: Attempt to login using a non-existent user', 'status': 'AWAITING_APPROVAL', 'severity': 'medium', ...}])
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-29T11:48:02.839808+00:00", "level": "INFO", "logger": "sentinel.app", "msg": "started", "env": "test", "provider_mode": "sim", "providers_configured": ["abuseipdb", "cisa_kev", "nvd", "virustotal", "vulncheck_c2"], "investigator": "simulator:heuristic-v1", "skeptic": "simulator:heuristic-v1", "autoclose_profiles": 1, "workers": 0}
+{"ts": "2026-12-29T11:48:02.840765+00:00", "level": "WARNING", "logger": "sentinel.app", "msg": "simulation_active: results are not real intelligence or model output"}
+----------------------------- Captured log setup ------------------------------
+INFO     sentinel.app:main.py:111 started
+WARNING  sentinel.app:main.py:117 simulation_active: results are not real intelligence or model output
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-29T11:48:02.876838+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "request_id": "3cf6159f-762e-495e-b0a0-3aea93e5fba5", "case_id": "f4bee5ba-08f4-4fa1-8c1e-5a81f972bb2c", "sequence": 1, "head_hash": "65989f20f71591d7f0107136a664435a116e2bde36ae0f4200d0619bab07832d"}
+{"ts": "2026-12-29T11:48:02.878858+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "3cf6159f-762e-495e-b0a0-3aea93e5fba5", "method": "POST", "path": "/api/v1/ingest", "status": 202, "latency_ms": 30}
+{"ts": "2026-12-29T11:48:02.930785+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "f4bee5ba-08f4-4fa1-8c1e-5a81f972bb2c", "sequence": 2, "head_hash": "10ed15e8f34ea75609e3a104755d226ee92c29a24f7d14ced4a22aa43beba659"}
+{"ts": "2026-12-29T11:48:03.001089+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "f4bee5ba-08f4-4fa1-8c1e-5a81f972bb2c", "sequence": 3, "head_hash": "944aaaa0ef658c7415d5d03949dc659a7f6746201168486811ed46082dacec1a"}
+{"ts": "2026-12-29T11:48:03.027686+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "f4bee5ba-08f4-4fa1-8c1e-5a81f972bb2c", "sequence": 4, "head_hash": "2525150bc584ab09b58290ee7bce9d850b4b1c01d1d63f18c7c315c5e47bc70b"}
+{"ts": "2026-12-29T11:48:03.047229+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "f4bee5ba-08f4-4fa1-8c1e-5a81f972bb2c", "sequence": 5, "head_hash": "762343741f02b7bca10dd855f28c33a0d80d33b78197234bb67e4335bd86c4bf"}
+{"ts": "2026-12-29T11:48:03.061968+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "f4bee5ba-08f4-4fa1-8c1e-5a81f972bb2c", "sequence": 6, "head_hash": "f1adfb6d0943be12baec2c2cdfa310dd06aa3b36d21f6e4999b6ccf3c0cbcd64"}
+{"ts": "2026-12-29T11:48:03.083260+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "request_id": "300f4a7b-3330-4ea4-8337-4b92bdc1c6ae", "case_id": "c58c14aa-5b05-48fe-a118-009855340c6d", "sequence": 1, "head_hash": "02e45901eff45425f91c2c60ae4f2259cb7dab1deac4133af01ae282aaa94c35"}
+{"ts": "2026-12-29T11:48:03.084879+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "300f4a7b-3330-4ea4-8337-4b92bdc1c6ae", "method": "POST", "path": "/api/v1/ingest", "status": 202, "latency_ms": 0}
+{"ts": "2026-12-29T11:48:03.112054+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "c58c14aa-5b05-48fe-a118-009855340c6d", "sequence": 2, "head_hash": "9cda165594ae3247d089934d30f79d3a76d66f7d1e37003bbeab84236337c072"}
+{"ts": "2026-12-29T11:48:03.125947+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "c58c14aa-5b05-48fe-a118-009855340c6d", "sequence": 3, "head_hash": "f5275d205438f4ccd16e24145f5c2be030b1b183aa738f86159cc5986a03d950"}
+{"ts": "2026-12-29T11:48:03.140903+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "c58c14aa-5b05-48fe-a118-009855340c6d", "sequence": 4, "head_hash": "c7384765914d690f41de0bfeff9df37fbb92f7c0fd26bc3aee964bea7081c3b2"}
+{"ts": "2026-12-29T11:48:03.153996+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "c58c14aa-5b05-48fe-a118-009855340c6d", "sequence": 5, "head_hash": "4cb67d6f811918b5da3756784279e81fb42d135760dafb3884fe1971a364b0c6"}
+{"ts": "2026-12-29T11:48:03.168059+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "c58c14aa-5b05-48fe-a118-009855340c6d", "sequence": 6, "head_hash": "c5431e0eacdcd4b22d3f7cd5ca5b988de8a76d9555c90bea2866ec48804ccc24"}
+{"ts": "2026-12-29T11:48:03.191957+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "request_id": "7f7ee94f-bc57-4812-bb48-6c63d416d721", "case_id": "f4b4cdb3-f43d-4d57-99a2-11ddcb1aa782", "sequence": 1, "head_hash": "179e8a72270e089279d70288714eddecd14ecc83ddec8d291d04c7b6944dbbc2"}
+{"ts": "2026-12-29T11:48:03.192956+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "7f7ee94f-bc57-4812-bb48-6c63d416d721", "method": "POST", "path": "/api/v1/ingest", "status": 202, "latency_ms": 15}
+{"ts": "2026-12-29T11:48:03.213951+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "f4b4cdb3-f43d-4d57-99a2-11ddcb1aa782", "sequence": 2, "head_hash": "29b1f563b3ebc6fbe423646eed8de0757f8bf602e2a841a19d07c7936c7d96d8"}
+{"ts": "2026-12-29T11:48:03.229887+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "f4b4cdb3-f43d-4d57-99a2-11ddcb1aa782", "sequence": 3, "head_hash": "1ca6f63bd7994d789db5e63d085d6c284a4b24c11934bbcec1aec7bda61a7982"}
+{"ts": "2026-12-29T11:48:03.243750+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "f4b4cdb3-f43d-4d57-99a2-11ddcb1aa782", "sequence": 4, "head_hash": "1a0e49ac8caed0f6dbac34c5628f091d3965d57ccfcfdc828d3a50e40a68f381"}
+{"ts": "2026-12-29T11:48:03.254698+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "f4b4cdb3-f43d-4d57-99a2-11ddcb1aa782", "sequence": 5, "head_hash": "29913271eb59d0e188e6ba57ef1a38ea12f23af9c636a473efc0788acf3b9e0c"}
+{"ts": "2026-12-29T11:48:03.264736+00:00", "level": "INFO", "logger": "sentinel.ledger", "msg": "ledger_head", "case_id": "f4b4cdb3-f43d-4d57-99a2-11ddcb1aa782", "sequence": 6, "head_hash": "d03633a00aa9a3b1e6f8fe3bb794b084cf012f641765c80596db9b719c5ac231"}
+{"ts": "2026-12-29T11:48:03.279642+00:00", "level": "INFO", "logger": "sentinel.api", "msg": "request", "request_id": "591ab5a6-0ea3-4c83-80ce-85ab55c1fd72", "method": "GET", "path": "/api/v1/approvals", "status": 200, "latency_ms": 15}
+------------------------------ Captured log call ------------------------------
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.ledger:service.py:57 ledger_head
+INFO     sentinel.api:middleware.py:42 request
+=========================== short test summary info ===========================
+FAILED tests/integration/test_api.py::test_a_long_queue_says_how_many_cases_are_waiting
+1 failed, 15 deselected in 7.90s

@@ -1,0 +1,18 @@
+# 2026-12-29T14:01:21Z playwright, clean clone of commit f1e8406, demo mode, restricted role
+2026-12-29T14:01:24+00:00  INFO  started e2e-api  :: pid 2792
+2026-12-29T14:01:24+00:00  INFO  started e2e-web  :: pid 7884
+
+Running 6 tests using 1 worker
+
+  ok 1 e2e\dashboard.spec.ts:46:1 � pages need a sign-in and a wrong token is refused (791ms)
+  ok 2 e2e\dashboard.spec.ts:54:1 � an analyst investigates, decides, verifies and replays a case (1.9s)
+  ok 3 e2e\dashboard.spec.ts:90:1 � a viewer can read everything but cannot decide or start a benchmark (1.3s)
+  ok 4 e2e\dashboard.spec.ts:108:1 � an admin runs the benchmark from the dashboard (7.3s)
+  ok 5 e2e\dashboard.spec.ts:125:1 � security headers are set and cross-site writes are refused (819ms)
+  ok 6 e2e\dashboard.spec.ts:142:1 � the dashboard server refuses oversized request bodies (653ms)
+
+  6 passed (15.1s)
+
+2026-12-29T14:01:51+00:00  INFO  stopped e2e-web  :: pid 7884
+2026-12-29T14:01:52+00:00  INFO  stopped e2e-api  :: pid 2792
+exit 0
