@@ -2,6 +2,15 @@
 
 Last updated 2026-12-29, after the end-to-end acceptance audit and release verification.
 
+## The hosted demonstration (2026-12-30)
+
+| Limit | Consequence |
+|---|---|
+| The free API sleeps after 15 idle minutes and takes about a minute to wake | The dashboard waits 10 s for sign-in, so a first attempt can fail. Open https://sentinelledger-api.onrender.com/readyz first |
+| Workers stop while the service sleeps | A queued alert waits for the next request |
+| The free database expires on 28 January 2027 | The demonstration ends then unless it is moved |
+| Tamper detection was not exercised on the hosted database | It is covered by the test suite in CI |
+
 ## Found by the end-to-end audit (2026-12-29)
 
 Details and evidence: [END_TO_END_ACCEPTANCE_REPORT](END_TO_END_ACCEPTANCE_REPORT.md).

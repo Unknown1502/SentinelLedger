@@ -10,7 +10,7 @@ Containment is **dry-run only**. Nothing in this repository executes an action a
 |---|---|
 | Backend, ledger, quota broker, policy gate, approvals, dashboard | Implemented, tested against PostgreSQL 17 |
 | `docker compose up --build` | Verified on Linux by the [`verify` workflow](https://github.com/Unknown1502/SentinelLedger/actions/runs/52599211069), in demo mode. Not run on the development machine, which cannot run Docker |
-| Hosted demonstration | Not deployed. Steps in [deploy/DEPLOY.md](deploy/DEPLOY.md) |
+| Hosted demonstration | https://sentinelledger.vercel.app (simulated intelligence and model answers; needs a token). The API is on a free plan and sleeps when idle: open https://sentinelledger-api.onrender.com/readyz and wait for `ready` before signing in. [Acceptance record](docs/DEPLOYED_ACCEPTANCE_REPORT.md) |
 | Live providers | NVD, CISA KEV and a local Ollama model verified. AbuseIPDB, VulnCheck, VirusTotal and Claude are **not verified** (no credentials) |
 | Benchmark with the simulated model | No injection case closes. One of five did before the closure rule was changed ([ADR-006](docs/adr/ADR-006-verified-clean-before-closure.md)); see [known limitations](docs/KNOWN_LIMITATIONS.md) |
 

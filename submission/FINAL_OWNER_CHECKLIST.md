@@ -15,15 +15,14 @@ Done: the [`verify` run](https://github.com/Unknown1502/SentinelLedger/actions/r
 
 ## 2. Confirm eligibility (before anything is submitted)
 
-- [ ] You and every teammate are students, above the legal age of majority where you live
-- [ ] At most four people, each on this entry only; names of all teammates known
+- [x] A student above the legal age of majority, entering alone
 - [ ] You have read the [rules](https://zyrelyx-global-ai-hackathon.devpost.com/rules)
 
 ## 3. Deploy (30 December)
 
-- [ ] Sign in to Railway and Vercel through their own sign-in pages. A Railway trial needs no card; do not add one unless you accept charges
-- [ ] Follow [DEPLOY](../deploy/DEPLOY.md) with `BENCHMARK_ENABLED=false`
-- [ ] `smoke_test.py` ends with `every check passed`; record the run in [DEPLOYED_ACCEPTANCE_REPORT](../docs/DEPLOYED_ACCEPTANCE_REPORT.md)
+- [x] Sign in to Render and Vercel through their own sign-in pages; free plans, no card
+- [x] Follow [DEPLOY](../deploy/DEPLOY.md) with `BENCHMARK_ENABLED=false`
+- [x] `smoke_test.py` ends with `every check passed`; record the run in [DEPLOYED_ACCEPTANCE_REPORT](../docs/DEPLOYED_ACCEPTANCE_REPORT.md)
 
 ## 4. Video (30 December)
 
@@ -33,7 +32,7 @@ Done: the [`verify` run](https://github.com/Unknown1502/SentinelLedger/actions/r
 
 - [ ] Register for the hackathon on Devpost
 - [ ] Copy the text from [SUBMISSION_DESCRIPTION](SUBMISSION_DESCRIPTION.md), with the three links filled in
-- [ ] List every team member
+- [ ] Enter as a solo developer
 - [ ] Give judges the **viewer** token only, in the private testing instructions field if there is one
 - [ ] Upload the source ZIP built from the published commit, if the form asks for one
 - [ ] Keep the AI-assistance disclosure
@@ -41,4 +40,4 @@ Done: the [`verify` run](https://github.com/Unknown1502/SentinelLedger/actions/r
 
 ## After judging (after 9 January)
 
-- [ ] Delete the Railway and Vercel projects, or change every demonstration token
+- [ ] Delete the Render and Vercel projects, or change every demonstration token

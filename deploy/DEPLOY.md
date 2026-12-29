@@ -2,7 +2,19 @@
 
 A demo-mode deployment with **simulated intelligence and model verdicts** and synthetic alerts only. It is not a production setup.
 
-**Status: not yet deployed.** The steps were written from the source code and the platforms' documentation on 28 December 2026. The database provisioning and the end-to-end check were run on Windows against PostgreSQL 17; on 29 December provisioning was fixed for owners that are not superusers and rerun, including `--wipe-all-data`. The repository is published and its [`verify` run](https://github.com/Unknown1502/SentinelLedger/actions/runs/52599211069) passed on 30 December. Nothing here has run on Railway or Vercel. Plan limits below were checked against the platforms' pages on 29 December 2026.
+**Status: deployed on 30 December 2026 on Render (API and PostgreSQL) and Vercel (dashboard), both free plans.** Results: [DEPLOYED_ACCEPTANCE_REPORT](../docs/DEPLOYED_ACCEPTANCE_REPORT.md). The sections from "Cost" onwards describe the Railway alternative, which has **not** been run; steps 2 and 5 there apply to both.
+
+## What the demonstration runs on: Render and Vercel
+
+1. Generate the secrets: `python scripts/make_env.py --demo --out <a file outside any synced folder>`.
+2. Database: `render pg create --name sentinelledger-db --database-name sentinelledger --database-user sentinel_owner --plan free --version 17 --region virginia`. It starts with no outside access.
+3. Allow only your address (`render pg update <id> --ip-allow-list "cidr=<address>/32,description=setup"`), run step 2 below with the external connection string as `OWNER_DATABASE_URL`, then close it (`render pg update <id> --clear-ip-allow-list`).
+4. API: `render services create --type web_service --repo <this repository> --branch main --runtime docker --plan free --region virginia --health-check-path /readyz --auto-deploy=false`, with the variables of step 3 below except `RAILWAY_DOCKERFILE_PATH`, and `DATABASE_URL` built from the **internal** host. In Git Bash set `MSYS_NO_PATHCONV=1`, or `/readyz` is rewritten into a Windows path.
+5. In the Render dashboard set **Dockerfile Path** to `./backend/Dockerfile` and leave **Docker Build Context Directory** at `.`; the command-line tool cannot set it. Deploy.
+6. Dashboard: from `frontend/` of a clean checkout, `vercel link`, `vercel env add API_URL production` with the Render address, `vercel deploy --prod`.
+7. Run step 5 below against the two addresses.
+
+A free Render service sleeps after 15 idle minutes, and the free database expires 30 days after it is created ([Render free](https://render.com/docs/free)). To reset the demonstration, repeat step 3 with `--wipe-all-data`, restart the service and run step 5.
 
 ```
 browser ──https──> Vercel: dashboard (frontend/)  ──https + bearer──> Railway: API + workers ──private──> Railway: PostgreSQL

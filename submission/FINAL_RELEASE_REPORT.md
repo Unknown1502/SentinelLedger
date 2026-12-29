@@ -1,6 +1,6 @@
 # Final release report
 
-As of 30 December 2026. **Not ready to submit:** the source is public and CI passes, but nothing is deployed and there is no video.
+As of 30 December 2026. **Not ready to submit:** the source is public, CI passes and the demonstration is deployed, but there is no video.
 
 Deadline: **31 December 2026, 10:15 EST (20:45 IST)**, confirmed on the [event page](https://zyrelyx-global-ai-hackathon.devpost.com/). Judging 1 to 8 January 2027.
 
@@ -10,24 +10,24 @@ States: **PASS** (run and passed), **FAIL** (run and failed), **BLOCKED** (needs
 
 | # | Deliverable | State | Evidence or what is missing |
 |---|---|---|---|
-| 1 | Eligibility confirmed | PENDING OWNER | Students only, of legal age, at most four, one entry each |
+| 1 | Eligibility confirmed | CONFIRMED BY OWNER | A student of legal age, entering alone (30 December) |
 | 2 | Licence selected | PASS | Apache-2.0, chosen by the owner on 30 December: [LICENSE](../LICENSE) |
 | 3 | GitHub authentication | PASS | `gh` signed in as the repository owner, with `repo` and `workflow` access (30 December) |
 | 4 | Public repository published | PASS | https://github.com/Unknown1502/SentinelLedger, `main`; remote history read back after the push: 16 commits, one author, no co-author line |
 | 5 | GitHub CI passed | PASS | [Run 52599211069](https://github.com/Unknown1502/SentinelLedger/actions/runs/52599211069) on `730c62e`, first attempt (E21) |
 | 6 | Linux build passed | PASS | 310 tests passed, 4 skipped; dashboard built (E21) |
 | 7 | Docker build and Compose smoke test passed | PASS | API, migration and dashboard images; smoke test and 6 browser tests (E21). There is no worker image |
-| 8 | Cloud database deployed | BLOCKED | No Railway account connected |
-| 9 | Backend deployed | BLOCKED | Same |
-| 10 | Worker deployed | BLOCKED | Same. Workers run inside the API process |
-| 11 | Frontend deployed | BLOCKED | No Vercel account connected |
-| 12 | Live end-to-end workflow passed | NOT TESTED | [DEPLOYED_ACCEPTANCE_REPORT](../docs/DEPLOYED_ACCEPTANCE_REPORT.md) |
-| 13 | Public judge access verified | NOT TESTED | Locally, a viewer cannot send alerts, decide, benchmark or see raw alerts |
+| 8 | Cloud database deployed | PASS | Render free PostgreSQL 17, restricted service role |
+| 9 | Backend deployed | PASS | Render free web service, https://sentinelledger-api.onrender.com |
+| 10 | Worker deployed | PASS | Workers run inside the API process; BM-11 was investigated and closed |
+| 11 | Frontend deployed | PASS | Vercel, https://sentinelledger.vercel.app |
+| 12 | Live end-to-end workflow passed | PASS | 19 of 20 checks; tamper detection not run on the deployment ([report](../docs/DEPLOYED_ACCEPTANCE_REPORT.md)) |
+| 13 | Public judge access verified | PASS | A viewer can sign in and read; cannot send, decide or benchmark. First sign-in after a sleep can fail |
 | 14 | Final ZIP validated | NOT TESTED | This file is inside the archive, so the result for the built archive is recorded in the verification file beside it |
 | 15 | Video recorded and uploaded | PENDING OWNER | [VIDEO_RECORDING_GUIDE](VIDEO_RECORDING_GUIDE.md) |
 | 16 | Devpost submission completed | PENDING OWNER | Text drafted in [SUBMISSION_DESCRIPTION](SUBMISSION_DESCRIPTION.md). Nothing entered |
 
-Live model: the local `qwen2.5:7b-instruct` passed on this machine (E13, E17); the hosted demonstration will use the labelled simulator. Live intelligence: NVD and CISA KEV verified locally on `f1e8406` (E17, E18), adapters unchanged since; AbuseIPDB, VulnCheck, VirusTotal and Claude are BLOCKED for lack of credentials.
+Live model: the local `qwen2.5:7b-instruct` passed on this machine (E13, E17); the hosted demonstration uses the labelled simulator. Live intelligence: NVD and CISA KEV verified locally on `f1e8406` (E17, E18), adapters unchanged since; AbuseIPDB, VulnCheck, VirusTotal and Claude are BLOCKED for lack of credentials.
 
 ## Source
 
@@ -56,15 +56,15 @@ Details: [TEST_EVIDENCE](../docs/TEST_EVIDENCE.md) E19 and E20.
 |---|---|
 | Public repository | https://github.com/Unknown1502/SentinelLedger |
 | CI run | https://github.com/Unknown1502/SentinelLedger/actions/runs/52599211069 (passed) |
-| Dashboard | NOT TESTED |
-| API health | NOT TESTED |
+| Dashboard | https://sentinelledger.vercel.app |
+| API health | https://sentinelledger-api.onrender.com/readyz |
 | Video | PENDING |
 
 ## Event requirements
 
 | Requirement on the event page | State |
 |---|---|
-| Working build in a live or inspectable environment | NOT TESTED hosted |
+| Working build in a live or inspectable environment | Deployed: https://sentinelledger.vercel.app |
 | Source code or architecture documentation | Published |
 | Technical walkthrough video | PENDING OWNER |
 | Architecture and setup summary | Ready: [ARCHITECTURE_PRESENTATION](ARCHITECTURE_PRESENTATION.md), [README](../README.md) |
@@ -79,20 +79,20 @@ The public pages do not mention a ZIP upload; check the submission form. The pag
 | Technical architecture | 35% | LangGraph with PostgreSQL checkpoints, quota broker, policy gate, restricted role, hash-chained ledger, recovery tests | Two model stages only; one API instance |
 | Innovation | 25% | Closure needs proof that an alert is routine, not detection of attacks; forced-benign test | Shown on a small, self-written set |
 | Real-world utility | 25% | Analyst queue with evidence, reasons and approvals | No SIEM connector, no per-user sign-in, alerts cannot be submitted from the dashboard |
-| Execution and demo | 15% | Documentation, browser tests, recording guide | **No deployment and no video yet. This is the largest gap** |
+| Execution and demo | 15% | Documentation, browser tests, recording guide | **No video yet.** The free API sleeps when idle, so a first visit is slow |
 
 ## Remaining limitations
 
 - Not production ready; production approval was denied; no independent security review.
 - The application's database password can be used to add forged ledger entries.
 - The screenshots in `submission/screenshots/` were taken before the 29 December fixes.
-- The hosted demonstration will use simulated intelligence and model answers.
+- The hosted demonstration uses simulated intelligence and model answers, on free plans that sleep and expire.
 - Full list: [LIMITATIONS_AND_DISCLOSURES](LIMITATIONS_AND_DISCLOSURES.md) and [KNOWN_LIMITATIONS](../docs/KNOWN_LIMITATIONS.md).
 
 ## Deviations from the release plan
 
 - No separate worker service: the code has no standalone worker program, and adding one was not needed to deploy.
-- Configuration is set in the platform dashboards, not in a config file: Railway has deprecated its config files.
+- Deployed on Render rather than Railway, to avoid a paid subscription. Configuration is set on the platform, not in a config file.
 - No CORS setting: the browser never calls the API directly.
 
 ## Checklist
@@ -105,7 +105,7 @@ Release checks:
 - [x] Third-party components and licences disclosed
 - [x] Publication copy rebuilt, then secret scan and attribution audit, immediately before the first push
 - [x] `verify` workflow green on GitHub
-- [ ] Hosted deployment passes `smoke_test.py`
+- [x] Hosted deployment passes `smoke_test.py`
 - [ ] All links checked from a private browser window
 - [ ] Video link plays without signing in
 - [ ] Submitted

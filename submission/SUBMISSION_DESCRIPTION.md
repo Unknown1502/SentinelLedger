@@ -126,9 +126,9 @@ Details, including Docker and Linux status: [LIMITATIONS_AND_DISCLOSURES](LIMITA
 | Item | Value |
 |---|---|
 | Public repository | https://github.com/Unknown1502/SentinelLedger |
-| Live demonstration | PENDING |
+| Live demonstration | https://sentinelledger.vercel.app (open https://sentinelledger-api.onrender.com/readyz first: the free API takes about a minute to wake) |
 | Walkthrough video | PENDING |
-| Team members | PENDING: list every member on Devpost (at most four) |
+| Team | Solo developer |
 | Setup documentation | [README](../README.md), [deployment](../deploy/DEPLOY.md) |
 | Architecture summary | [ARCHITECTURE_PRESENTATION](ARCHITECTURE_PRESENTATION.md) |
 

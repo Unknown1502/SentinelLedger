@@ -188,14 +188,14 @@ flowchart LR
 
 [docker-compose.yml](../docker-compose.yml) was built and run on Linux, in demo mode, by the [`verify` workflow](https://github.com/Unknown1502/SentinelLedger/actions/runs/52599211069). The API connects as the restricted role `sentinel_app`; only the one-off `migrate` service uses the database owner. It provides no TLS.
 
-### Prepared but not deployed: hosted demonstration
+### Hosted demonstration
 
 ```mermaid
 flowchart LR
     b["Browser"] -->|"https"| v["Vercel: Next.js dashboard"]
-    v -->|"https + bearer token"| a["Railway: API + workers<br/>one instance, demo mode"]
-    a -->|"private network<br/>restricted role"| db[("Railway: PostgreSQL")]
+    v -->|"https + bearer token"| a["Render: API + workers<br/>one instance, demo mode"]
+    a -->|"private network<br/>restricted role"| db[("Render: PostgreSQL")]
     o["Operator's machine<br/>provision_db.py"] -->|"owner, migrations only"| db
 ```
 
-Steps: [DEPLOY](../deploy/DEPLOY.md). The restricted role was tested on Windows; nothing has run on Railway or Vercel.
+Running at https://sentinelledger.vercel.app. Steps: [DEPLOY](../deploy/DEPLOY.md); results: [acceptance record](../docs/DEPLOYED_ACCEPTANCE_REPORT.md).

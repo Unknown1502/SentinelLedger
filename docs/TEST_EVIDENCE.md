@@ -389,3 +389,18 @@ None of this is Docker or Linux evidence: no image has been built.
 | Browser tests (Chromium) | 6 passed |
 
 **Not covered:** any hosted deployment, a real model or live provider in containers, Docker 29, independent review.
+
+## E22 · Hosted demonstration, 2026-12-30
+
+Commit `a1fd2da` on Render (free web service and PostgreSQL 17) and Vercel. Simulated intelligence and model.
+
+| Check | Result |
+|---|---|
+| `deploy/smoke_test.py` against https://sentinelledger.vercel.app and https://sentinelledger-api.onrender.com | `every check passed` (29 checks) |
+| API restart, then `smoke_test.py --verify-only` | six stored cases verify and replay |
+| Browser tests against the deployment (Edge) | 5 passed; the benchmark test was left out because the benchmark is switched off |
+| Every case page and ledger page in Chrome and Edge | stages shown, chain intact, no decision buttons for a viewer |
+| Cited evidence identifiers | every one exists on its case |
+| Service role on the hosted database | no update, delete or truncate on the ledger; cannot create objects |
+
+**Not covered:** altering a stored entry on the hosted database, a real model or live provider, load, independent review.
