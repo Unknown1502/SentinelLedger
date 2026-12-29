@@ -1,0 +1,5 @@
+present before setup: 10 | all unchanged: True
+added since: ['database sentinelledger', 'database sentinelledger_test', 'role sentinel_app', 'role sentinel_owner', 'role sentinel_test']
+anything added that is not SentinelLedger's: []
+other databases the runtime role may open under PostgreSQL's defaults: 6 of 6 (never opened)
+open application sessions: 0

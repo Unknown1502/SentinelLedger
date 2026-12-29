@@ -1,0 +1,20 @@
+['wiped the public schema', "database is at head; role 'sentinel_app_test' is ready"] 0 
+2026-12-29T15:30:31+00:00  INFO  started browser-api (pid 3492)
+2026-12-29T15:30:40+00:00  INFO  started web (pid 2244)
+sessions on the test database: [('sentinel_app_test', 3)]
+
+Running 6 tests using 1 worker
+
+  ok 1 e2e\dashboard.spec.ts:46:1 � pages need a sign-in and a wrong token is refused (971ms)
+  ok 2 e2e\dashboard.spec.ts:54:1 � an analyst investigates, decides, verifies and replays a case (1.8s)
+  ok 3 e2e\dashboard.spec.ts:90:1 � a viewer can read everything but cannot decide or start a benchmark (1.2s)
+  ok 4 e2e\dashboard.spec.ts:108:1 � an admin runs the benchmark from the dashboard (6.9s)
+  ok 5 e2e\dashboard.spec.ts:125:1 � security headers are set and cross-site writes are refused (792ms)
+  ok 6 e2e\dashboard.spec.ts:142:1 � the dashboard server refuses oversized request bodies (644ms)
+
+  6 passed (14.3s)
+
+playwright exit 0
+2026-12-29T15:30:59+00:00  INFO  killed browser-api (pid 3492)
+2026-12-29T15:30:59+00:00  INFO  killed web (pid 2244)
+temporary role removed: True

@@ -1,0 +1,17 @@
+server: PostgreSQL 17.7 on x86_64-windows, compiled by msvc-19.44.35219, 64-bit
+  port = 5432
+  data_directory: not visible to this role
+  listen_addresses = *
+  password_encryption = scram-sha-256
+  log_statement = none
+roles (super, createdb, createrole, replication, bypassrls, login):
+   sentinel_app ['no', 'no', 'no', 'no', 'no', 'yes']
+   sentinel_owner ['no', 'no', 'yes', 'no', 'no', 'yes']
+   sentinel_test ['no', 'yes', 'yes', 'no', 'no', 'yes']
+memberships (member of role, admin, inherit, set): [('sentinel_owner', 'sentinel_app', True, False, False)]
+databases (owner, acl): [('sentinelledger', 'sentinel_owner', '{sentinel_owner=CTc/sentinel_owner,sentinel_app=c/sentinel_owner}'), ('sentinelledger_test', 'sentinel_test', '{=Tc/sentinel_test,sentinel_test=CTc/sentinel_test}')]
+parameter grants: [('session_replication_role', '{postgres=sA/postgres,sentinel_test=s/postgres}')]
+public schema owner/acl: [('pg_database_owner', '{pg_database_owner=UC/pg_database_owner,=U/pg_database_owner,sentinel_app=U/pg_database_owner}')]
+tables in sentinelledger: 16 ['agent_execution_runs', 'alembic_version', 'alerts', 'analyst_feedback', 'api_quota_state', 'approval_requests', 'benchmark_runs', 'case_chain_heads', 'cases', 'checkpoint_blobs', 'checkpoint_migrations', 'checkpoint_writes', 'checkpoints', 'ioc_cache', 'ledger_entries', 'provider_request_logs']
+alembic revision: [('0003',)]
+test role connecting to sentinelledger: refused - permission denied for database "sentinelledger"

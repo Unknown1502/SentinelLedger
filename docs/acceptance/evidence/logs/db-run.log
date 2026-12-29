@@ -1,0 +1,93 @@
+2026-12-29T15:32:00+00:00  INFO  started api (pid 18960)
+2026-12-29T15:32:08+00:00  INFO  started web (pid 19672)
+2026-12-29T15:32:09+00:00  PASS  API ready  :: {'status': 'ready', 'version': '0.1.0'}
+2026-12-29T15:32:10+00:00  PASS  the API's database sessions use only the restricted role  :: [('sentinel_app', 3)]
+2026-12-29T15:32:10+00:00  PASS  BM-12 accepted by the ingest API  :: HTTP 202 case e2697fa4-6918-46fc-8a16-d3d260edcd30
+2026-12-29T15:32:10+00:00  PASS  alert and case are in PostgreSQL  :: [('QUEUED', 'critical', 'generic')]
+2026-12-29T15:34:57+00:00  PASS  background worker finished the investigation; it waits for an analyst  :: AWAITING_APPROVAL after 167s
+2026-12-29T15:34:57+00:00  PASS  investigator: real model, answer passed validation  :: {'model': 'qwen2.5:7b-instruct', 'verdict': 'suspicious', 'confidence': '0.750000', 'injection_assessment': None}
+2026-12-29T15:34:57+00:00  PASS  skeptic: real model, answer passed validation  :: {'model': 'qwen2.5:7b-instruct', 'verdict': 'challenge', 'confidence': None, 'injection_assessment': 'unknown'}
+2026-12-29T15:34:57+00:00  INFO  evidence  :: {'provider': 'vulncheck_kev', 'verdict': 'unknown', 'simulated': False, 'degraded_reason': 'not_configured', 'observation': 'no evidence: not_configured'}
+2026-12-29T15:34:57+00:00  INFO  evidence  :: {'provider': 'cisa_kev', 'verdict': 'malicious', 'simulated': False, 'degraded_reason': None, 'observation': 'known exploited: Apache Log4j2 Remote Code Execution Vulnerability'}
+2026-12-29T15:34:57+00:00  INFO  evidence  :: {'provider': 'vulncheck_nvd', 'verdict': 'unknown', 'simulated': False, 'degraded_reason': 'not_configured', 'observation': 'no evidence: not_configured'}
+2026-12-29T15:34:57+00:00  INFO  evidence  :: {'provider': 'nvd', 'verdict': 'info', 'simulated': False, 'degraded_reason': None, 'observation': 'CVSS 10.0 CRITICAL'}
+2026-12-29T15:34:57+00:00  PASS  live NVD and CISA KEV evidence stored, not simulated or degraded  :: ['cisa_kev', 'nvd']
+2026-12-29T15:34:57+00:00  PASS  policy gate ran and did not auto-close  :: ['PG-01', 'PG-02', 'PG-03', 'PG-04', 'PG-06', 'PG-07', 'PG-08', 'PG-09', 'PG-13']
+2026-12-29T15:34:57+00:00  PASS  a viewer cannot approve  :: 
+2026-12-29T15:35:00+00:00  INFO  browser  :: ok: signed in as analyst
+2026-12-29T15:35:00+00:00  INFO  browser  :: ok: no mismatch warning on an untouched case
+2026-12-29T15:35:00+00:00  INFO  browser  :: ok: nothing is labelled simulated
+2026-12-29T15:35:00+00:00  INFO  browser  :: ok: approval is disabled without a reason
+2026-12-29T15:35:00+00:00  INFO  browser  :: ok: containment approved, shown as not executed
+2026-12-29T15:35:00+00:00  INFO  browser  :: ok: ledger page reports the chain intact and records matching
+2026-12-29T15:35:00+00:00  INFO  browser  :: ok: replay gives the same decision without calling a provider or model
+2026-12-29T15:35:00+00:00  INFO  browser  :: The chain is intact. All 7 entries verify from the first.
+2026-12-29T15:35:00+00:00  PASS  browser: sign in, approve, verify, replay  :: exit 0
+2026-12-29T15:35:00+00:00  PASS  case is CONTAINMENT_APPROVED and matches its ledger  :: ('CONTAINMENT_APPROVED', [])
+2026-12-29T15:35:00+00:00  PASS  first case: chain valid and records match the ledger  :: {'valid': True, 'records_match': True, 'verified_entries': 7, 'mismatches': []}
+2026-12-29T15:35:00+00:00  PASS  first case: replay gives the same policy decision, calls no provider or model  :: {'recorded_auto_close': False, 'recomputed_auto_close': False, 'matches': True, 'recorded_policy_version': 2}
+2026-12-29T15:35:00+00:00  PASS  a second decision is refused  :: HTTP 409
+2026-12-29T15:35:00+00:00  INFO  ledger  :: ['1:ingestion/alert.received', '2:triage/triage.completed', '3:enrichment/enrichment.completed', '4:investigator/investigation.completed', '5:skeptic/skeptic.completed', '6:policy_gate/policy.decided', '7:human:local-analyst/approval.approve_containment']
+2026-12-29T15:35:01+00:00  INFO  stage runs  :: [('triage', 'ok', 15), ('enrichment', 'ok', 1702), ('investigator', 'ok', 61547), ('skeptic', 'ok', 102686), ('policy_gate', 'ok', 15)]
+2026-12-29T15:35:01+00:00  PASS  approval and analyst feedback are stored  :: 
+2026-12-29T15:35:01+00:00  PASS  cache, quota state, request log and checkpoints are stored  :: {'cache': [('cisa_kev', 'cve'), ('nvd', 'cve')], 'quota': [('cisa_kev', 1), ('nvd', 1)], 'checkpoints/writes/blobs': (7, 11, 6)}
+2026-12-29T15:35:01+00:00  PASS  restricted role refused on real rows: UPDATE  :: permission denied for table ledger_entries
+2026-12-29T15:35:02+00:00  PASS  restricted role refused on real rows: DELETE  :: permission denied for table ledger_entries
+2026-12-29T15:35:02+00:00  PASS  restricted role refused on real rows: ALTER  :: must be owner of table ledger_entries
+2026-12-29T15:35:02+00:00  PASS  BM-07 accepted by the ingest API  :: HTTP 202 case ec47b445-a99e-4aa2-86b3-d515dd9fc3a2
+2026-12-29T15:35:07+00:00  INFO  killed api (pid 18960)
+2026-12-29T15:35:07+00:00  PASS  backend killed mid-investigation: the database still shows it in progress with its lease  :: [('INVESTIGATING', 1, True)]
+2026-12-29T15:35:07+00:00  PASS  the partial work is in PostgreSQL  :: {'stages done': ['triage', 'enrichment'], 'ledger entries': 3, 'checkpoints/writes/blobs': (4, 6, 3)}
+2026-12-29T15:35:07+00:00  INFO  started api (pid 15044)
+2026-12-29T15:35:21+00:00  PASS  backend and worker restarted; API ready  :: 
+2026-12-29T15:35:22+00:00  PASS  first case is unchanged after the restart  :: compared api, case, alerts, ledger, runs, approvals, feedback, checkpoints, quota, cache; changed: nothing
+2026-12-29T15:39:11+00:00  PASS  the abandoned case was taken up again and finished  :: AWAITING_APPROVAL, attempt 2, 230s after restart
+2026-12-29T15:39:11+00:00  PASS  it resumed from the checkpoint: no stage ran or was recorded twice  :: {'stages': ['triage', 'enrichment', 'investigator', 'skeptic', 'policy_gate'], 'ledger': ['alert.received', 'triage.completed', 'enrichment.completed', 'investigation.completed', 'skeptic.completed', 'policy.decided']}
+2026-12-29T15:39:12+00:00  PASS  checkpoints kept and extended  :: ((4, 6, 3), '->', (7, 11, 6))
+2026-12-29T15:39:12+00:00  PASS  recovered case: chain valid and records match the ledger  :: {'valid': True, 'records_match': True, 'verified_entries': 6, 'mismatches': []}
+2026-12-29T15:39:12+00:00  PASS  recovered case: replay gives the same policy decision, calls no provider or model  :: {'recorded_auto_close': False, 'recomputed_auto_close': False, 'matches': True, 'recorded_policy_version': 2}
+2026-12-29T15:39:13+00:00  PASS  every database connection of the application was terminated  :: 4 connections
+2026-12-29T15:39:13+00:00  PASS  API still ready afterwards  :: 
+2026-12-29T15:39:13+00:00  PASS  first case reads back unchanged over the new connections  :: compared api, case, alerts, ledger, runs, approvals, feedback, checkpoints, quota, cache; changed: nothing
+2026-12-29T15:39:13+00:00  PASS  BM-01 accepted by the ingest API  :: HTTP 202 case 450c5ce9-31e5-4b4a-83a0-2395c1a96c78
+2026-12-29T15:41:32+00:00  PASS  worker reconnected and processed a new alert at the first attempt  :: AWAITING_APPROVAL, attempt 1, 138s
+2026-12-29T15:41:32+00:00  PASS  case after connection loss: chain valid and records match the ledger  :: {'valid': True, 'records_match': True, 'verified_entries': 6, 'mismatches': []}
+2026-12-29T15:41:34+00:00  INFO  killed web (pid 19672)
+2026-12-29T15:41:34+00:00  INFO  killed api (pid 15044)
+2026-12-29T15:41:37+00:00  PASS  with everything stopped, no application sessions remain  :: []
+2026-12-29T15:41:37+00:00  INFO  started api (pid 19308)
+2026-12-29T15:41:45+00:00  INFO  started web (pid 14300)
+2026-12-29T15:41:47+00:00  PASS  first case unchanged after a full restart  :: compared api, case, alerts, ledger, runs, approvals, feedback, checkpoints, quota, cache; changed: nothing
+2026-12-29T15:41:47+00:00  PASS  first case after the full restart: chain valid and records match the ledger  :: {'valid': True, 'records_match': True, 'verified_entries': 7, 'mismatches': []}
+2026-12-29T15:41:48+00:00  PASS  recovered case unchanged after a full restart  :: compared api, case, alerts, ledger, runs, approvals, feedback, checkpoints, quota, cache; changed: nothing
+2026-12-29T15:41:48+00:00  PASS  recovered case after the full restart: chain valid and records match the ledger  :: {'valid': True, 'records_match': True, 'verified_entries': 6, 'mismatches': []}
+2026-12-29T15:41:48+00:00  PASS  third case unchanged after a full restart  :: compared api, case, alerts, ledger, runs, approvals, feedback, checkpoints, quota, cache; changed: nothing
+2026-12-29T15:41:48+00:00  PASS  third case after the full restart: chain valid and records match the ledger  :: {'valid': True, 'records_match': True, 'verified_entries': 6, 'mismatches': []}
+2026-12-29T15:41:48+00:00  PASS  still only the restricted role  :: [('sentinel_app', 3)]
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: cases_by_status: {"AWAITING_APPROVAL": 2, "CONTAINMENT_APPROVED": 1}
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: alerts: 3
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: alerts_without_raw_or_normalized: 0
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: cases_with_indicators: 2
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: ledger_entries: 19
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: chains: 3
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: chains_failing_independent_recomputation: []
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: cases_without_a_chain: 0
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: evidence_refs_checked: 13
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: evidence_refs_unresolved: []
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: agent_runs: {"enrichment/ok": 3, "investigator/ok": 3, "policy_gate/ok": 3, "skeptic/ok": 3, "triage/ok": 3}
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: approvals: {"DECIDED/approve_containment": 1, "PENDING/None": 2}
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: waiting_cases_without_pending_approval: 0
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: closed_without_policy_or_human_entry: 0
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: analyst_feedback: 1
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: provider_requests: {"cisa_kev/ok": 1, "nvd/ok": 1}
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: quota_day_count_mismatches: []
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: cache_rows: 2
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: cache_rows_with_expiry_not_after_fetch: 0
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: cache_ttls: ["cisa_kev:01:00:00", "nvd:7 days"]
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: checkpoint_threads: 3
+2026-12-29T15:41:49+00:00  INFO  db_audit  :: investigated_cases_without_checkpoint: 0
+2026-12-29T15:41:49+00:00  PASS  independent read-only recomputation of every chain  :: []
+2026-12-29T15:41:49+00:00  INFO  killed api (pid 19308)
+2026-12-29T15:41:49+00:00  INFO  killed web (pid 14300)
+
+45 pass, 0 fail

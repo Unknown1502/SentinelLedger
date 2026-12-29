@@ -1,0 +1,15 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- <audit>\devvenv\Scripts\python.exe
+rootdir: <workspace>\sentinelledger\backend
+configfile: pytest.ini
+plugins: anyio-4.16.0, langsmith-0.18.3, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=session
+collecting ... collected 4 items
+
+tests/live/test_live.py::test_nvd_returns_the_log4shell_record PASSED
+tests/live/test_live.py::test_cisa_kev_lists_log4shell_and_not_a_made_up_id PASSED
+tests/live/test_live.py::test_a_local_model_satisfies_the_investigator_contract PASSED
+tests/live/test_live.py::test_a_local_model_satisfies_the_reviewer_contract reviewer verdict=challenge injection_assessment=unknown
+PASSED
+
+======================== 4 passed in 111.77s (0:01:51) ========================

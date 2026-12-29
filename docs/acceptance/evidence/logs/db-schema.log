@@ -1,0 +1,40 @@
+PASS  all 33 named constraints in the models exist  :: missing []; by type {'c': 10, 'f': 7, 'p': 12, 't': 1, 'u': 5}
+PASS  all 11 indexes in the models exist  :: []
+PASS  the two partial unique indexes keep their conditions  :: [('uq_cases_open_fingerprint', "((status)::text = ANY ((ARRAY['QUEUED'::character varying, 'INVESTIGATING'::character varying])::text[]))"), ('uq_approval_requests_pending', "((state)::text = 'PENDING'::text)")]
+PASS  append-only and closure triggers exist and are enabled  :: [('cases_closure_needs_record', 'cases', 'O'), ('ledger_entries_no_change', 'ledger_entries', 'O'), ('ledger_entries_no_truncate', 'ledger_entries', 'O')]
+PASS  LangGraph checkpoint tables exist  :: (['checkpoint_blobs', 'checkpoint_migrations', 'checkpoint_writes', 'checkpoints'], 'migration rows', 10)
+PASS  every model table exists  :: ['agent_execution_runs', 'alembic_version', 'alerts', 'analyst_feedback', 'api_quota_state', 'approval_requests', 'benchmark_runs', 'case_chain_heads', 'cases', 'checkpoint_blobs', 'checkpoint_migrations', 'checkpoint_writes', 'checkpoints', 'ioc_cache', 'ledger_entries', 'provider_request_logs']
+
+runtime role
+PASS  not superuser, no CREATEDB, CREATEROLE, REPLICATION or BYPASSRLS  :: (False, False, False, False, False)
+PASS  owns no table, schema, function or database  :: 
+PASS  member of no other role  :: 
+  table privileges (select, insert, update, delete, truncate):
+    agent_execution_runs     y y y - -
+    alembic_version          y - - - -
+    alerts                   y y y - -
+    analyst_feedback         y y y - -
+    api_quota_state          y y y y -
+    approval_requests        y y y - -
+    benchmark_runs           y y y - -
+    case_chain_heads         y y y - -
+    cases                    y y y - -
+    checkpoint_blobs         y y y y -
+    checkpoint_migrations    y - - - -
+    checkpoint_writes        y y y y -
+    checkpoints              y y y y -
+    ioc_cache                y y y y -
+    ledger_entries           y y - - -
+    provider_request_logs    y y y y -
+PASS  refused: UPDATE ledger_entries SET agent_name='x'  :: permission denied for table ledger_entries
+PASS  refused: DELETE FROM ledger_entries  :: permission denied for table ledger_entries
+PASS  refused: TRUNCATE ledger_entries  :: permission denied for table ledger_entries
+PASS  refused: ALTER TABLE ledger_entries DISABLE TRIGGER ALL  :: must be owner of table ledger_entries
+PASS  refused: DROP TRIGGER cases_closure_needs_record ON cases  :: must be owner of relation cases
+PASS  refused: SET session_replication_role = replica  :: permission denied to set parameter "session_replication_role"
+PASS  refused: CREATE TABLE intruder (id int)  :: permission denied for schema public
+PASS  refused: UPDATE alembic_version SET version_num='0000'  :: permission denied for table alembic_version
+PASS  refused: DELETE FROM cases  :: permission denied for table cases
+PASS  refused: CREATE ROLE intruder  :: permission denied to create role
+
+19 pass, 0 fail
