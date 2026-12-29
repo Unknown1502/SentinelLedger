@@ -39,22 +39,25 @@ async def quota(broker: QuotaBroker) -> dict:
 
 async def providers(broker: QuotaBroker, investigator, skeptic) -> dict:
     health = {p["provider"]: p for p in (await quota(broker))["providers"]}
+    async with broker.db() as s:
+        rows = {name: await s.get(ApiQuotaState, broker.outcome_key(p)) for name, p in broker.providers.items()}
+    own = {name: row.last_outcome if row else None for name, row in rows.items()}
     out = []
     for name, provider in sorted(broker.providers.items()):
-        state = health[provider.quota_key]
+        state = health[provider.quota_key]  # blocks and open circuits are shared with the quota
         if not provider.configured:
             status = "unconfigured"
         elif state["circuit_open_until"]:
             status = "circuit_open"
         elif state["blocked_until"]:
             status = "rate_limited"
-        elif state["last_outcome"] is None:
+        elif own[name] is None:
             status = "unverified"  # configured but never called
         else:
-            status = "ok" if state["last_outcome"] == "ok" else "failing"
+            status = "ok" if own[name] == "ok" else "failing"
         out.append({"name": name, "status": status, "configured": provider.configured,
                     "simulated": provider.simulated, "types": list(provider.types),
-                    "last_outcome": state["last_outcome"]})
+                    "last_outcome": own[name]})
     names = [getattr(m, "name", None) for m in (investigator, skeptic)]
     return {"mode": broker.namespace, "providers": out, "models": {
         "investigator": names[0], "skeptic": names[1],

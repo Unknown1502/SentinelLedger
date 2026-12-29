@@ -87,6 +87,11 @@ class QuotaBroker:
             await self.sleep(min(4.0, 0.5 * 2 ** (attempt - 1) + random.random() / 4))
         raise AssertionError("unreachable")
 
+    def outcome_key(self, provider: Provider) -> str:
+        """Where this provider's own last outcome is kept; the quota row when the quota is not shared."""
+        key = self.quota_key(provider)
+        return key if provider.name == provider.quota_key else f"{key}/{provider.name}"
+
     async def _reserve(self, provider: Provider, ioc_type: str, case_id) -> uuid.UUID:
         key = self.quota_key(provider)
         limit = self.limits.get(provider.quota_key, Limit())
@@ -123,6 +128,11 @@ class QuotaBroker:
             entry.outcome, entry.http_status = outcome, status
             entry.latency_ms = int((time.monotonic() - started) * 1000)
             state.last_outcome = outcome
+            if provider.name != provider.quota_key:  # shared quota: record who was actually called
+                await s.execute(insert(ApiQuotaState).values(
+                    provider=self.outcome_key(provider), day=func.current_date(), day_count=0,
+                    consecutive_failures=0, last_outcome=outcome,
+                ).on_conflict_do_update(index_elements=["provider"], set_={"last_outcome": outcome}))
             now = datetime.now(timezone.utc)
             if error is None:
                 state.consecutive_failures, state.circuit_open_until = 0, None

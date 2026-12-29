@@ -76,3 +76,11 @@ async def test_benchmark_is_disabled_in_production(api_factory):
     async with api_factory(app_env="production", provider_mode="live", llm_provider="none") as api:
         response = await api.post(f"{API}/benchmark/run", json={}, headers=api.auth("admin"))
         assert response.status_code == 403
+
+
+async def test_a_deployment_can_switch_benchmark_runs_off(api_factory):
+    """A shared demonstration must not let a run clear the cache, quota and request log behind other cases."""
+    async with api_factory(benchmark_enabled=False) as api:
+        refused = await api.post(f"{API}/benchmark/run", json={}, headers=api.auth("admin"))
+        assert refused.status_code == 403 and "disabled on this deployment" in refused.json()["error"]["message"]
+        assert (await api.get(f"{API}/benchmark", headers=api.auth("viewer"))).json()["items"] == []

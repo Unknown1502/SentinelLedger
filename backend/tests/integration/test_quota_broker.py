@@ -5,8 +5,9 @@ import httpx
 import pytest
 from sqlalchemy import select, text
 
-from app.broker.providers.live import AbuseIPDB, VirusTotal
+from app.broker.providers.live import AbuseIPDB, VirusTotal, VulnCheckC2, VulnCheckKEV
 from app.broker.quota_broker import Limit, QuotaBroker
+from app.cases import health
 from app.db.models import ApiQuotaState, ProviderRequestLog
 
 IP = "185.220.101.5"
@@ -129,3 +130,17 @@ async def test_virustotal_requires_terms_acknowledgement(db):
     client = httpx.AsyncClient(transport=httpx.MockTransport(Api(abuse_ok())))
     assert not VirusTotal(client, "key" * 10, acknowledged=False).configured
     assert VirusTotal(client, "key" * 10, acknowledged=True).configured
+
+
+async def test_health_does_not_credit_a_provider_with_a_call_made_by_one_sharing_its_quota(db):
+    """The three VulnCheck indexes share one key and one quota. Only the index asked has been contacted."""
+    client = httpx.AsyncClient(transport=httpx.MockTransport(Api(httpx.Response(200, json={"data": []}))))
+    providers = {p.name: p for p in (VulnCheckKEV(client, "k" * 20), VulnCheckC2(client, "k" * 20))}
+    broker = QuotaBroker(db, providers, {}, namespace="live", sleep=no_sleep)
+    await broker.lookup("vulncheck_c2", "ip", IP)
+
+    by_name = {p["name"]: p for p in (await health.providers(broker, None, None))["providers"]}
+    assert by_name["vulncheck_c2"]["status"] == "ok"
+    assert by_name["vulncheck_kev"]["status"] == "unverified" and by_name["vulncheck_kev"]["last_outcome"] is None
+    quota = (await health.quota(broker))["providers"]
+    assert [(q["provider"], q["day_used"]) for q in quota] == [("vulncheck", 1)]  # still one shared quota

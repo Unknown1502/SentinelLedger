@@ -46,6 +46,7 @@ class Settings(BaseSettings):
     autoclose_profiles: str = ""  # approved routine-alert shapes (ADR-006); empty means nothing auto-closes
     worker_enabled: bool = True
     worker_concurrency: int = 2
+    benchmark_enabled: bool = True  # off on a shared deployment: a run resets shared simulated state
     max_body_bytes: int = 262_144
     api_rate_per_minute: int = 240
 

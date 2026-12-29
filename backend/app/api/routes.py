@@ -170,6 +170,8 @@ async def run_benchmark(request: Request, body: BenchmarkRequest | None = None,
     state = _state(request)
     if state.settings.app_env == "production":
         raise ApiError(403, "benchmark runs are disabled in production")
+    if not state.settings.benchmark_enabled:
+        raise ApiError(403, "benchmark runs are disabled on this deployment")
     configured = body is not None and body.models == "configured"
     try:
         run_id = await benchmark.start(state.db, actor.name)
