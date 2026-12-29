@@ -52,7 +52,7 @@ Deadline: **31 December 2026, 10:15 EST (20:45 IST)**.
 
 Owner actions that nobody else can do:
 
-- [ ] Confirm the GitHub account and its noreply email address for the public commits
+- [ ] Confirm the GitHub account to publish under. The public commits carry the name and address already in the working repository (authorised 29 December); if GitHub refuses the push because of email privacy protection, stop and decide before changing anything
 - [ ] Choose the repository name, and a licence or none
 - [ ] Sign in to GitHub, Railway and Vercel
 - [ ] Confirm that every team member is a student, at most four, on this entry only, and listed on Devpost
@@ -63,9 +63,9 @@ Release checks:
 
 - [x] Dependency audits: no known vulnerabilities (28 December; dependencies unchanged since)
 - [x] Secret and private-detail scan of the working tree and of the publication preview (29 December)
-- [x] Attribution audit of the publication preview: no private address, no assistant identity or co-author line
+- [x] Attribution audit of the publication preview: no assistant identity or co-author line
 - [x] Third-party components and licences disclosed
-- [ ] Publication copy rebuilt with the confirmed noreply identity, and audited again
+- [ ] Publication copy rebuilt from the final commit with the authorised identity, and audited again, immediately before pushing
 - [ ] `verify` workflow green on GitHub
 - [ ] Hosted deployment passes `smoke_test.py`
 - [ ] All links checked from a private browser window

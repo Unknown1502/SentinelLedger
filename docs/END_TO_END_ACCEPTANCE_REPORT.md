@@ -22,7 +22,7 @@
 | 4 | Decide what the demo runs on | With the local 7B model each case took 85 to 183 s and nothing closed automatically. With the simulator it takes seconds, and is labelled as simulated | Owner |
 | 5 | Tell judges how to send an alert | The dashboard has no way to submit one (API or scripts only) | Demo notes |
 
-Done since the audit: the fixes are committed, and the submission documents carry the current test counts.
+Done since the audit: the fixes are committed, and the submission documents carry the current test counts. The owner has also authorised the existing commit name and address for the publication copy, so item 1 no longer needs a noreply address ([PROVENANCE](../PROVENANCE.md)); publishing still needs authorisation. The database was later checked on an existing server: [DATABASE_ACCEPTANCE_REPORT](DATABASE_ACCEPTANCE_REPORT.md).
 
 ## Sources and environments
 

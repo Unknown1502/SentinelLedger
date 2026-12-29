@@ -330,3 +330,17 @@ The product was operated through the browser and public API and checked in the d
 | Alert to approval to verification to replay: production mode, local Qwen, live NVD and CISA KEV, restricted role | 21 of 21 checks; investigated in 118 s; replay agreed |
 
 The workflow ran from the working tree just before the commit was made; its application code is the committed code. Logs `51` to `57` are in [acceptance/evidence/logs](acceptance/evidence/logs/). Not covered: Docker, Linux, hosted deployment, the other live providers, independent review.
+
+## E18 · Database acceptance on an existing PostgreSQL 17.7 server, 2026-12-29
+
+Code of `f1e8406`, run from `ea54e13`, which adds documents only. Full record: [DATABASE_ACCEPTANCE_REPORT](DATABASE_ACCEPTANCE_REPORT.md).
+
+| Check | Result |
+|---|---|
+| Migrations, schema and runtime role privileges | at `0003`, no drift; 19 of 19 checks |
+| Real workflow, backend killed mid-investigation, database connections dropped, full restart | 45 of 45 checks |
+| Backend suite on the server's test database, roles without superuser | 299 passed, 4 skipped |
+| Live tests (NVD, CISA KEV, local model), run separately | 4 passed |
+| Browser tests, demo mode, restricted role (Edge) | 6 passed |
+
+Not covered: a PostgreSQL service restart, backup and restore, load, Docker, Linux, a hosted deployment.

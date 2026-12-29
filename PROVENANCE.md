@@ -11,7 +11,7 @@
 The working repository's history was not rewritten. The published one is a copy in which each commit was recreated with:
 
 - the same file tree, parent order, author date and commit date;
-- the author's name and private email address replaced by their GitHub display name and noreply address. A preview built before those are known keeps the name, leaves the email field empty, and must not be published;
+- the same author and committer name and email address as in the working repository. The owner authorised publishing that personal address on 29 December 2026;
 - the tool co-author line removed from the commit message, at the owner's request. The assistance is disclosed above.
 
 Commit identifiers therefore differ. Documents and reports quote the **original** identifiers.
