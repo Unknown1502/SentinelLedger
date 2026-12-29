@@ -23,7 +23,7 @@ States: **PASS** (run and passed), **FAIL** (run and failed), **BLOCKED** (needs
 | 11 | Judge access | PASS locally, NOT TESTED hosted | A viewer cannot send alerts, decide, benchmark or see raw alerts |
 | 12 | Deployed end-to-end acceptance | NOT TESTED | [DEPLOYED_ACCEPTANCE_REPORT](../docs/DEPLOYED_ACCEPTANCE_REPORT.md) |
 | 13 | Video | PENDING OWNER | [VIDEO_RECORDING_GUIDE](VIDEO_RECORDING_GUIDE.md) |
-| 14 | Source ZIP | NOT TESTED | To be built from the published commit; its name and SHA-256 are kept beside it, not inside it |
+| 14 | Source ZIP | PASS locally | Every file is checked against the commit; an extracted copy of this code passed 308 tests and built the dashboard (29 December). Name and SHA-256 are kept beside the archive. Rebuild after any later commit |
 | 15 | Licence | PENDING OWNER | None in the repository. Apache-2.0 is suggested for its explicit patent grant |
 | 16 | Eligibility | PENDING OWNER | Students only, of legal age, at most four, one entry each |
 | 17 | Devpost submission | PENDING OWNER | Text drafted in [SUBMISSION_DESCRIPTION](SUBMISSION_DESCRIPTION.md). Nothing entered |
