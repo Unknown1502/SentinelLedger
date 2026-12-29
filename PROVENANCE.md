@@ -36,6 +36,7 @@ The publication copy then adds one commit that fills in the table below. It has 
 | `7a3cd0f` | `558a29c` |
 | `1b7d5c6` | `10932ba` |
 | `981425d` | `50262da` |
+| `56079e3` | `27b0726` |
 <!-- mapping:end -->
 
 ## Which revision was tested
