@@ -8,6 +8,7 @@ COPY backend/alembic.ini ./
 COPY backend/alembic ./alembic
 COPY backend/app ./app
 COPY eval /srv/eval
+COPY deploy/provision_db.py /srv/deploy/
 RUN useradd --system --uid 10001 sentinel
 USER sentinel
 EXPOSE 8000

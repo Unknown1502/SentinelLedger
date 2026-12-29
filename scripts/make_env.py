@@ -17,7 +17,7 @@ USERS = (("collector", "ingest"), ("vic", "viewer"), ("ana", "analyst"), ("adam"
 
 
 def render(template: str, *, demo: bool) -> str:
-    values = {"POSTGRES_PASSWORD": secrets.token_hex(24),
+    values = {"POSTGRES_PASSWORD": secrets.token_hex(24), "APP_DB_PASSWORD": secrets.token_hex(24),
               "SENTINEL_API_TOKENS": ",".join(f"{n}:{r}:{secrets.token_hex(32)}" for n, r in USERS),
               **(DEMO if demo else {})}
     for key, value in values.items():

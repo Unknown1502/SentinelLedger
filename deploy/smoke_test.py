@@ -2,6 +2,11 @@
 
     API_URL=https://api.example WEB_URL=https://app.example SENTINEL_API_TOKENS=... python deploy/smoke_test.py
 
+    ... python deploy/smoke_test.py --verify-only
+
+--verify-only sends nothing: it checks that every stored case still verifies and replays, which is what to
+run after restarting a service. It needs only the viewer token.
+
 SENTINEL_API_TOKENS has the same `name:role:token` form the service reads; one token each of ingest,
 viewer and analyst is needed. It sends synthetic alerts, approves one containment recommendation and
 verifies their ledgers, so run it before the demonstration data is put in its starting state, against an
@@ -103,6 +108,15 @@ def check_api(api: httpx.Client, tokens: dict) -> None:
         check_ledger(api, tokens, name, case)
 
 
+def check_stored(api: httpx.Client, tokens: dict) -> None:
+    ready = api.get("/readyz")
+    check("database is migrated and reachable", ready.status_code == 200, f"HTTP {ready.status_code}")
+    listed = api.get("/api/v1/cases", params={"limit": 100}, headers=bearer(tokens["viewer"])).json()
+    check("stored cases are present", listed["total"] > 0, f"{listed['total']} cases")
+    for case in listed["items"]:
+        check_ledger(api, tokens, f"case {case['id'][:8]} ({case['status']})", case)
+
+
 def check_web(web: httpx.Client, url: str, tokens: dict) -> None:
     parts = urlsplit(url)
     origin = {"Origin": f"{parts.scheme}://{parts.netloc}"}
@@ -128,18 +142,20 @@ def check_web(web: httpx.Client, url: str, tokens: dict) -> None:
 
 
 def main() -> int:
+    verify_only = "--verify-only" in sys.argv[1:]
     api_url = os.environ.get("API_URL", "").rstrip("/")
     web_url = os.environ.get("WEB_URL", "").rstrip("/")
     entries = [e.split(":", 2) for e in os.environ.get("SENTINEL_API_TOKENS", "").split(",") if e.count(":") >= 2]
     tokens = {role: token for _, role, token in entries}
-    if not api_url or not {"ingest", "viewer", "analyst"} <= tokens.keys():
-        print("set API_URL and SENTINEL_API_TOKENS (ingest, viewer and analyst)", file=sys.stderr)
+    needed = {"viewer"} if verify_only else {"ingest", "viewer", "analyst"}
+    if not api_url or not needed <= tokens.keys():
+        print(f"set API_URL and SENTINEL_API_TOKENS ({', '.join(sorted(needed))})", file=sys.stderr)
         return 2
     print(f"checked at {datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S} UTC\nAPI {api_url}\nweb {web_url or '(not checked)'}\n")
     try:
         with httpx.Client(base_url=api_url, timeout=60) as api:
-            check_api(api, tokens)
-        if web_url:
+            (check_stored if verify_only else check_api)(api, tokens)
+        if web_url and not verify_only:
             with httpx.Client(base_url=web_url, timeout=60) as web:
                 check_web(web, web_url, tokens)
     except (httpx.HTTPError, ValueError, KeyError) as error:

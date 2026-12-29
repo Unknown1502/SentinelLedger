@@ -1,4 +1,4 @@
-# Context for backend/Dockerfile: only backend/ and eval/ are copied.
+# Context for backend/Dockerfile: only backend/, eval/ and deploy/provision_db.py are copied.
 **/.env
 **/.env.*
 **/__pycache__

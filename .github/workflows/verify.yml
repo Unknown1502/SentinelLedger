@@ -37,12 +37,18 @@ jobs:
       - run: pip install -r backend/requirements-dev.lock
       - name: Backend tests
         working-directory: backend
-        run: pytest -q
+        run: pytest -q --junitxml=../reports/backend-tests.xml
       - name: Adversarial closure check with both models forced to answer benign
         run: |
           PGPASSWORD=ci-only-password createdb -h 127.0.0.1 -U postgres sentinel_adv
           (cd backend && DATABASE_URL="$ADVERSARIAL_DATABASE_URL" python -m app.db.migrate)
           python eval/run_adversarial.py --database-url "$ADVERSARIAL_DATABASE_URL"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: backend-reports
+          path: reports/
+          if-no-files-found: warn
 
   stack:
     runs-on: ubuntu-latest
@@ -59,15 +65,34 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - name: Build and start the stack in demo mode
         run: |
+          mkdir -p reports
           python scripts/make_env.py --demo
           docker compose up --build --detach
           curl --fail --silent --show-error --retry 60 --retry-delay 2 --retry-all-errors http://127.0.0.1:8000/readyz
           curl --fail --silent --show-error --retry 60 --retry-delay 2 --retry-all-errors -o /dev/null http://127.0.0.1:3000/login
+          docker compose images | tee reports/images.txt
+      - name: The service runs as the restricted database role
+        run: |
+          sql() { docker compose exec -T db psql -v ON_ERROR_STOP=1 -U sentinel -d sentinel -Atc "$1"; }
+          rights="$(sql "select rolsuper, rolcreaterole, rolcreatedb, rolbypassrls from pg_roles where rolname = 'sentinel_app'")"
+          test "$rights" = "f|f|f|f"
+          test "$(sql "select distinct usename from pg_stat_activity where datname = 'sentinel' and usename like 'sentinel%' and pid <> pg_backend_pid()")" = "sentinel_app"
+          docker compose exec -T api sh -c 'test -z "$POSTGRES_PASSWORD"'
+          test "$(sql "select has_table_privilege('sentinel_app', 'ledger_entries', 'UPDATE, DELETE, TRUNCATE')")" = "f"
+          echo "sentinel_app: $rights; no update, delete or truncate on the ledger" | tee reports/database-role.txt
       - name: End-to-end check over the network
         run: |
           pip install httpx
-          SENTINEL_API_TOKENS="$(grep '^SENTINEL_API_TOKENS=' .env | cut -d= -f2-)" \
-            API_URL=http://127.0.0.1:8000 WEB_URL=http://localhost:3000 python deploy/smoke_test.py
+          export SENTINEL_API_TOKENS="$(grep '^SENTINEL_API_TOKENS=' .env | cut -d= -f2-)"
+          set -o pipefail
+          API_URL=http://127.0.0.1:8000 WEB_URL=http://localhost:3000 python deploy/smoke_test.py | tee reports/smoke.txt
+      - name: Restart the service and verify every stored case again
+        run: |
+          docker compose restart api
+          curl --fail --silent --show-error --retry 60 --retry-delay 2 --retry-all-errors http://127.0.0.1:8000/readyz
+          export SENTINEL_API_TOKENS="$(grep '^SENTINEL_API_TOKENS=' .env | cut -d= -f2-)"
+          set -o pipefail
+          API_URL=http://127.0.0.1:8000 python deploy/smoke_test.py --verify-only | tee reports/after-restart.txt
       - name: Browser tests
         working-directory: frontend
         run: |
@@ -75,8 +100,18 @@ jobs:
           npm run typecheck
           npx playwright install --with-deps chromium
           token() { grep '^SENTINEL_API_TOKENS=' ../.env | cut -d= -f2- | tr ',' '\n' | grep ":$1:" | cut -d: -f3; }
+          set -o pipefail
           E2E_ADMIN_TOKEN="$(token admin)" E2E_ANALYST_TOKEN="$(token analyst)" E2E_VIEWER_TOKEN="$(token viewer)" \
-            npm run test:e2e
+            npm run test:e2e | tee ../reports/browser.txt
       - name: Container logs
         if: failure()
         run: docker compose logs --no-color --tail 200
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: stack-reports
+          path: reports/
+          if-no-files-found: warn
+      - name: Remove the stack and its data
+        if: always()
+        run: docker compose down --volumes --remove-orphans

@@ -48,3 +48,11 @@ def test_only_the_demo_approves_rules(tmp_path, monkeypatch, demo, approved):
         monkeypatch.delenv(name, raising=False)
     settings = load(tmp_path, demo=demo)
     assert settings.autoclose_profiles == approved and bool(len(Profiles.load(approved))) is demo
+
+
+def test_the_service_role_gets_its_own_password():
+    template = (ROOT / ".env.example").read_text(encoding="utf-8")
+    values = dict(line.split("=", 1) for line in make_env.render(template, demo=False).splitlines()
+                  if "=" in line and not line.startswith("#"))
+    assert len(values["APP_DB_PASSWORD"]) >= 24 and values["APP_DB_PASSWORD"].isalnum()
+    assert values["APP_DB_PASSWORD"] != values["POSTGRES_PASSWORD"]

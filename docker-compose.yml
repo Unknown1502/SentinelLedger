@@ -8,8 +8,10 @@ x-backend: &backend
     dockerfile: backend/Dockerfile
   image: sentinelledger-api
   env_file: .env
-  environment: &backend-env
-    DATABASE_URL: postgresql+asyncpg://sentinel:${POSTGRES_PASSWORD:?run "python scripts/make_env.py" first}@db:5432/sentinel
+  environment:
+    # The restricted role: it cannot create or drop anything, or change or delete ledger entries.
+    DATABASE_URL: postgresql+asyncpg://sentinel_app:${APP_DB_PASSWORD:?run "python scripts/make_env.py" first}@db:5432/sentinel
+    POSTGRES_PASSWORD: ""  # the owner's password is in .env; keep it out of the service
     HOST: 0.0.0.0
 
 services:
@@ -30,7 +32,11 @@ services:
 
   migrate:
     <<: *backend
-    command: ["python", "-m", "app.db.migrate"]
+    # Runs once as the owner: migrates, then creates or updates the role the service connects as.
+    command: ["python", "/srv/deploy/provision_db.py"]
+    environment:
+      OWNER_DATABASE_URL: postgresql+asyncpg://sentinel:${POSTGRES_PASSWORD:?run "python scripts/make_env.py" first}@db:5432/sentinel
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?run "python scripts/make_env.py" first}
     depends_on:
       db:
         condition: service_healthy
