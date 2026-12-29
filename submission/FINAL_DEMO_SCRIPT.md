@@ -93,10 +93,10 @@ Terminal 1:
 cd backend; ..\.venv\Scripts\python.exe -m app.serve
 ```
 
-Terminal 2. It prints a warning about `standalone` output; the pages work.
+Terminal 2:
 
 ```powershell
-cd frontend; npm.cmd run start -- -H 127.0.0.1 -p 3000
+cd frontend; npm.cmd run start
 ```
 
 ### Sign in

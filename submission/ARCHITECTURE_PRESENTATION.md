@@ -171,7 +171,7 @@ Files: [hash_chain.py](../backend/app/ledger/hash_chain.py), [service.py](../bac
 
 ```mermaid
 flowchart LR
-    b["Browser"] -->|"127.0.0.1:3000"| n["node: next start"]
+    b["Browser"] -->|"127.0.0.1:3000"| n["node: standalone server"]
     n -->|"127.0.0.1:8000"| p["python -m app.serve<br/>API + 2 workers"]
     p -->|"127.0.0.1:55432"| d[("PostgreSQL 17")]
 ```

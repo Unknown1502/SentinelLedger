@@ -81,7 +81,7 @@ In a second terminal:
 cd frontend
 npm ci
 npm run build
-npm run start -- -H 127.0.0.1 -p 3000 # http://localhost:3000
+npm run start                         # http://localhost:3000
 ```
 
 Run the demo from the repository root: set `SENTINEL_TOKEN` to the admin token, then `python eval/run_demo.py`.
