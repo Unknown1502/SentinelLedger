@@ -108,24 +108,7 @@ Capture from the **hosted** deployment, for Devpost:
 
 ## Recording the walkthrough video
 
-Record it yourself; nothing here uploads anything.
-
-Before:
-
-- [ ] Hosted deployment passes `deploy/smoke_test.py`, then the database is reset so the demo starts empty
-- [ ] Presenter terminal variables set, `$owner` entered, sign-in done, clipboard cleared, **before** recording starts
-- [ ] Never show: `.env.hosted`, `.env`, the Railway or Vercel variables pages, the database URL, any token
-- [ ] Close other tabs, mute notifications, terminal font at least 18 pt, browser zoom 110 to 125 %
-- [ ] Record a 30-second sample and listen to it: the voice must be clear
-
-The recording must show: the real deployed address in the browser bar, an alert being sent and processed, the gate result, the human approval, ledger verification, and the "Simulation is on" banner.
-
-After:
-
-- [ ] 6 to 7 minutes, or whatever limit the Devpost form states
-- [ ] Watch it once, pausing on every terminal frame, looking for a token or URL with a password
-- [ ] Upload, then open the link in a private window to confirm it plays without signing in
-- [ ] Put the link in [FINAL_RELEASE_REPORT](FINAL_RELEASE_REPORT.md). Until then the video is **PENDING**
+Follow [VIDEO_RECORDING_GUIDE](VIDEO_RECORDING_GUIDE.md): 3 minutes, within the 2 to 4 the event suggests.
 
 ## Backup plan
 

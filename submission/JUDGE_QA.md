@@ -1,6 +1,6 @@
 # SentinelLedger: questions judges may ask
 
-Paths are relative to this folder. Benchmark and local-model figures are from commit `2ee3231`; the current release is `f1e8406`, with 299 backend and 6 browser tests passing and the forced-benign results unchanged ([TEST_EVIDENCE](../docs/TEST_EVIDENCE.md), E17).
+Paths are relative to this folder. Benchmark and local-model figures are from commit `2ee3231`; the current code is `615317f`, with 308 backend and 6 browser tests passing and the forced-benign results unchanged ([TEST_EVIDENCE](../docs/TEST_EVIDENCE.md), E17).
 
 ## Architecture
 
@@ -122,7 +122,7 @@ No. It drafts actions and records approval. No code acts on a firewall, host or 
 
 ### 28. What are the deployment limitations?
 
-Never run in Docker or on Linux. One API instance only, with the workers inside it. The compose file has no TLS and uses the database superuser; for hosting, `deploy/provision_db.py` creates a restricted role. See [LIMITATIONS_AND_DISCLOSURES](LIMITATIONS_AND_DISCLOSURES.md).
+Never run in Docker or on Linux. One API instance only, with the workers inside it. The compose file has no TLS; it runs the service as a restricted database role created by `deploy/provision_db.py`. See [LIMITATIONS_AND_DISCLOSURES](LIMITATIONS_AND_DISCLOSURES.md).
 
 ### 29. What remains before production?
 

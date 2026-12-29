@@ -12,9 +12,9 @@ Details and evidence: [END_TO_END_ACCEPTANCE_REPORT](END_TO_END_ACCEPTANCE_REPOR
 | The case list and statistics pages are not compared with the ledger | A rewritten row shows there until the case is opened or verified |
 | A worker that stalls for over 90 s without dying can have its case taken over | A model call would repeat; records are not duplicated. Read from the code, not provoked |
 | The rate limit is per token name, 240 a minute by default | Several viewers sharing one token are refused. Raise `API_RATE_PER_MINUTE` for a demonstration |
-| A benchmark run deletes all simulated cache, quota and request-log rows | Earlier demo cases lose those rows |
-| Ingest answers 500, not 503, while the database is down | A sender cannot tell an outage from a bug |
-| Provider health shows a status for providers never called | It is derived from a shared quota key |
+| A benchmark run deletes all simulated cache, quota and request-log rows | Earlier demo cases lose those rows. Cases and ledgers are untouched. Set `BENCHMARK_ENABLED=false` where data is shared |
+| Live and simulated providers cannot be mixed in one service | A demonstration is either all simulated, or live where the sources without keys are marked degraded |
+| Fixed on 29 December after the audit: 500 during a database outage, and shared provider status | [TEST_EVIDENCE](TEST_EVIDENCE.md) E19 |
 | The sidebar's approval count can lag a decision by up to 15 s | It polls |
 | With the real local model nothing closed automatically in the audit's five alerts, including a routine backup; one social-engineering alert was rated benign at 100% and held only by the gate | Every alert needed a person, after 85 to 183 s each |
 | The local reviewer reported "injection suspected" on alerts holding no instruction | A false alarm seen on a routine backup and on a plain CVE alert |
@@ -42,7 +42,7 @@ The AC-06 entry further down is the state **before** this change and is kept as 
 | The local reviewer rated one injection sample `clean` (BM-23) | Do not treat a model's content assessment as a control on its own |
 | On a CPU-only machine, 16 of 30 local reviewer calls took over the default 90 s timeout | Set `LLM_TIMEOUT_SECONDS=300` there, or many reviews are cut off and go to a person |
 | Ollama ran with a 4096-token context; the largest benchmark input was 1,322 tokens | A much larger alert could be truncated before the model reads it. Not tested |
-| `npm run start` warns that `next start` is not meant for the `standalone` output | Pages and browser tests worked; the warning is not fixed |
+| `npm run start` warned that `next start` is not meant for the `standalone` output | Fixed on 29 December: it starts the standalone server |
 
 ## Acceptance criteria not met
 
@@ -69,7 +69,7 @@ The detector was deliberately not tuned to catch BM-24: adding a pattern for the
 - The application's database password cannot alter or remove entries but can add them (see above).
 - A database administrator can rewrite the whole chain and its head. External anchoring is not implemented; new head hashes are only written to the log.
 - The `node_key` column is not part of the hash.
-- In the provided compose file the application connects as the PostgreSQL superuser, so it could disable the append-only triggers if compromised. Use a separate non-owner role in real use.
+- The compose file connects the service as the restricted role (changed 29 December). This has not run in containers.
 - There is no retention or erasure mechanism. Removing personal data from the ledger needs an administrator and breaks the chain.
 - Re-running a historical case with a different model is not implemented.
 

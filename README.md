@@ -48,6 +48,8 @@ python scripts/make_env.py --demo     # writes .env: random secrets, simulated p
 docker compose up --build
 ```
 
+The compose file runs the service as a restricted database role: a one-off `migrate` step creates it, and the service never receives the owner's password.
+
 Open <http://localhost:3000> and sign in with a token from the `SENTINEL_API_TOKENS` line in `.env`. Each entry is `name:role:token`; paste only the part after the second colon. `adam` is admin, `ana` analyst, `vic` viewer.
 
 Send the six demonstration alerts:

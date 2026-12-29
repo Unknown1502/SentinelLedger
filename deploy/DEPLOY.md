@@ -2,7 +2,7 @@
 
 A demo-mode deployment with **simulated intelligence and model verdicts** and synthetic alerts only. It is not a production setup.
 
-**Status: not yet deployed.** The steps were written from the source code and the platforms' documentation on 28 December 2026. The database provisioning and the end-to-end check were run on Windows against PostgreSQL 17; on 29 December provisioning was fixed for owners that are not superusers and rerun, including `--wipe-all-data`. Nothing here has run on Railway or Vercel.
+**Status: not yet deployed.** The steps were written from the source code and the platforms' documentation on 28 December 2026. The database provisioning and the end-to-end check were run on Windows against PostgreSQL 17; on 29 December provisioning was fixed for owners that are not superusers and rerun, including `--wipe-all-data`. Nothing here has run on Railway or Vercel. Plan limits below were checked against the platforms' pages on 29 December 2026.
 
 ```
 browser ──https──> Vercel: dashboard (frontend/)  ──https + bearer──> Railway: API + workers ──private──> Railway: PostgreSQL
@@ -63,6 +63,7 @@ Add a service from the GitHub repository. Leave the root directory as the reposi
 | `PORT` | `8000` |
 | `WORKER_CONCURRENCY` | `2` |
 | `API_RATE_PER_MINUTE` | `2400` |
+| `BENCHMARK_ENABLED` | `false` (a run clears the shared cache, quota and request log) |
 
 The rate limit is counted per token name, and everyone who signs in with the viewer token shares it. One open command centre makes about 40 requests a minute, so the default of 240 refuses requests from the seventh viewer on.
 
@@ -94,6 +95,24 @@ $env:SENTINEL_API_TOKENS = (Get-Content .env.hosted | Select-String '^SENTINEL_A
 It must end with `every check passed`. Workers have no health endpoint: the BM-11 check is what shows they are running. Record the output, the deployed commit (Railway and Vercel both show it) and the time in [FINAL_RELEASE_REPORT](../submission/FINAL_RELEASE_REPORT.md).
 
 A passing run leaves four synthetic cases for judges to read: one closed by policy, one with containment approved, two waiting.
+
+After any restart or redeploy, check that the stored cases still verify. This sends nothing:
+
+```powershell
+.\.venv\Scripts\python.exe deploy\smoke_test.py --verify-only
+```
+
+## Choosing the platform and the model
+
+| Option | For | Against |
+|---|---|---|
+| **Railway trial** (chosen) | No card. $5 for 30 days, so it lasts past judging. Services do not sleep | An account Railway cannot verify gets restricted outbound network access. After 30 days or $5 the services stop |
+| Railway free plan | No card, $5 a month | 0.5 GB per service; services sleep when idle |
+| Render free | No card | A web service sleeps after 15 minutes idle and takes about a minute to wake, which pauses the workers. Its free database expires after 30 days |
+
+Sources: [Railway free plan and trial](https://docs.railway.com/pricing/free-plan), [Render free](https://render.com/docs/free).
+
+The demonstration uses the **labelled simulator**, which needs no outbound network and no key. A hosted model is optional and **untested**: the existing `openai_compatible` adapter and schemas fit [Groq's strict structured outputs](https://console.groq.com/docs/structured-outputs) (for example `openai/gpt-oss-120b`), with `LLM_BASE_URL=https://api.groq.com/openai/v1` and the key set only in the platform's variables. It needs an account and key you create, its free [rate limits](https://console.groq.com/docs/rate-limits) are small, and alert content would leave your deployment. Test it locally before using it, and use synthetic alerts only.
 
 ## Putting the data back
 

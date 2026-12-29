@@ -82,15 +82,30 @@ On Windows 11 with PostgreSQL 17. Commit identifiers in the published repository
 
 | Check | Result |
 |---|---|
-| Backend tests on the release code (`f1e8406`) | 299 passed; 4 live tests skipped and not rerun on this commit |
+| Backend tests (`615317f`) | 308 passed; 4 live tests skipped and not rerun on this commit |
 | of which security tests | 94 passed |
 | Browser end-to-end tests | 6 passed |
-| Alert to approval to replay, with the local model and live NVD and CISA KEV | Completed; 21 of 21 checks |
+| Alert to approval to replay, with the local model and live NVD and CISA KEV (on `f1e8406`) | Completed; 21 of 21 checks |
 | Forced-benign models: injection samples closed | 0 of 5 |
 | Forced-benign models: manipulative sentences closed | 0 of 30 |
 | Routine control alerts still closed | 3 of 3 |
 
 Full benchmark with the real local model, on the earlier release `2ee3231`: no injection case closed, but 9 of 10 routine alerts went to a person; median 134.8 seconds per investigation, 95th percentile 651.1 seconds.
+
+## Where to look
+
+| Question | Where |
+|---|---|
+| Orchestration and persistent state | [graph.py](../backend/app/agents/graph.py): LangGraph with PostgreSQL checkpoints; [worker.py](../backend/app/services/worker.py): leases and recovery |
+| Model contracts | [schemas.py](../backend/app/agents/schemas.py), [model_stages.py](../backend/app/agents/model_stages.py) |
+| Why a model cannot close an alert alone | [policy_gate.py](../backend/app/agents/policy_gate.py), [content.py](../backend/app/security/content.py), [ADR-006](../docs/adr/ADR-006-verified-clean-before-closure.md) |
+| Provider limits and failures | [quota_broker.py](../backend/app/broker/quota_broker.py) |
+| Ledger and replay | [hash_chain.py](../backend/app/ledger/hash_chain.py), [replay.py](../backend/app/cases/replay.py) |
+| The adversarial test | [run_adversarial.py](../eval/run_adversarial.py) |
+
+## Who uses it
+
+A SOC analyst opens the queue of cases the policy would not close. Each shows the alert, the evidence with its source and age, both model opinions, which checks failed and a drafted containment action. The analyst approves, closes as benign or escalates, with a reason. Connecting it means sending alerts to one authenticated endpoint; there is no built-in connector to a particular SIEM, and it runs as one instance.
 
 ## Current limitations
 

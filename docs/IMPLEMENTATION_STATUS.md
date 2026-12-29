@@ -103,7 +103,7 @@ Each finding was reproduced by a failing test before it was fixed, except where 
 | S-3 | Medium | The dashboard server buffered sign-in bodies of any size before checking them, without authentication | Fixed |
 | S-4 | Low | A decision reason could contain characters PostgreSQL cannot store | Fixed |
 | S-5 | Test quality | The benchmark browser test could pass on an earlier run's results | Fixed |
-| S-6 | Medium | The compose file connects the application as the database superuser | **Open**, documented |
+| S-6 | Medium | The compose file connects the application as the database superuser | Fixed 2026-12-29 (E19); not run in containers |
 | S-7 | Low | The dashboard cookie holds the long-lived API token | **Open**, documented |
 | S-8 | Low | Base images are not pinned by digest | **Open**, documented |
 

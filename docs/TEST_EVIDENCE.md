@@ -344,3 +344,17 @@ Code of `f1e8406`, run from `ea54e13`, which adds documents only. Full record: [
 | Browser tests, demo mode, restricted role (Edge) | 6 passed |
 
 Not covered: a PostgreSQL service restart, backup and restore, load, Docker, Linux, a hosted deployment.
+
+## E19 · Fixes after the audit (F4 to F7, dashboard start), 2026-12-29
+
+Code at `615317f`. Each fix had a test that was run and failed first (8 new tests failing, then passing).
+
+| Check | Result |
+|---|---|
+| `pytest -q`, scratch PostgreSQL 17 cluster | **308 passed, 4 skipped** (unit 112, integration 101, security 94, API demonstration 1; the skips are the live tests, not rerun) |
+| The same suite on the existing PostgreSQL 17.7 server's test database, roles without superuser | 308 passed, 4 skipped |
+| Rehearsal of the CI stack job without Docker: separate owner, `provision_db.py`, API as `sentinel_app`, dashboard from a clean copy with `npm run start`, `smoke_test.py`, API restart, `smoke_test.py --verify-only`, browser tests (Edge) | 7 of 7 steps; 6 of 6 browser tests |
+
+Fixed: Compose connects as the restricted role (F4); a deployment can refuse benchmark runs (F5); an unreachable database answers 503 (F6); providers sharing a quota report their own status (F7); `npm run start` uses the standalone server.
+
+**Not covered:** Docker, Linux, any hosted deployment, the live providers, independent review.

@@ -1,6 +1,6 @@
 # SentinelLedger: five engineering differentiators
 
-Test counts are from commit `f1e8406`: 299 backend tests passed, including 94 security tests (the 4 live tests were skipped and not rerun), and 6 browser tests passed ([TEST_EVIDENCE](../docs/TEST_EVIDENCE.md), E17). Benchmark and local-model figures were measured on the earlier release `2ee3231` (E12 and E13). The work and the tests were done with the same AI assistant. There has been no independent review.
+Test counts are from commit `615317f`: 308 backend tests passed, including 94 security tests (the 4 live tests were skipped and not rerun), and 6 browser tests passed ([TEST_EVIDENCE](../docs/TEST_EVIDENCE.md), E19). Benchmark and local-model figures were measured on the earlier release `2ee3231` (E12 and E13). The work and the tests were done with the same AI assistant. There has been no independent review.
 
 ## 1. Closure needs positive proof, and code decides
 

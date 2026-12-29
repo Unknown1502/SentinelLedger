@@ -208,7 +208,7 @@ Show the test table in [TEST_EVIDENCE](../docs/TEST_EVIDENCE.md), the workflow d
 
 If the repository's `verify` workflow has passed, show that run too. If it has not, say nothing about Linux here.
 
-> "The claims are checkable. Two hundred and ninety-nine backend tests passed on the release commit, including ninety-four security tests, and six browser tests. NVD and CISA KEV were verified live. These three triggers make the database itself refuse ledger edits and unrecorded closures. On the hosted service the application also runs as a database role that can add ledger entries but cannot change or delete them."
+> "The claims are checkable. Three hundred and eight backend tests passed on this release, including ninety-four security tests, and six browser tests. NVD and CISA KEV were verified live. These three triggers make the database itself refuse ledger edits and unrecorded closures. On a provisioned service the application also runs as a database role that can add ledger entries but cannot change or delete them."
 
 Say the last sentence only when presenting a deployment provisioned with `deploy/provision_db.py`.
 

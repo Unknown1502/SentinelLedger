@@ -66,7 +66,7 @@ The development machine cannot run Docker (WSL 2 is not supported on its configu
 
 - A database administrator can rewrite a whole hash chain and its head. External anchoring is not built.
 - Someone who holds the application's database password cannot alter or remove ledger entries, but can add new ones, such as an approval nobody gave. Such a case verifies.
-- In the compose file the application connects as the PostgreSQL superuser. A hosted deployment provisioned with [deploy/provision_db.py](../deploy/provision_db.py) uses a restricted role instead; this was tested on Windows only.
+- The compose file and a hosted deployment run the service as a restricted database role created by [deploy/provision_db.py](../deploy/provision_db.py). This was tested on Windows only.
 - An analyst can override and close any open case. There is no second approver.
 - Tokens are long-lived; there is no per-user sign-in or multi-factor authentication.
 - No TLS; put a reverse proxy in front.
